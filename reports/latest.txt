@@ -1,33 +1,33 @@
-Generated 2026-11-29T21:21:01.253Z | Hold My Tzoli | overall rank 2323442 | 695 pts
+Generated 2026-11-30T04:31:46.022Z | Hold My Tzoli | overall rank 2323436 | 695 pts
 GW13 deadline 2026-12-01T18:30:00Z | FT 1 (reconstructed; pending transfers already made: 0) bank 0.5 hit 4 | chips wildcard,freehit,bboost,3xc | horizon GW13-18
 SQUAD (GW pts proj next | 6GW wtd | eliteEO | fixtures):
-FWD Haaland MCI 15.7/15.6 a100 | 5.6 | 29.8 | 81% | LEEH BREa CHEH HULH
-MID Tavernier BOU 6.8/6.5 a | 5.2 | 24.0 | 81% | BHAH HULH ARSa COVH
-DEF Van Hecke TOT 5.2/5.1 a100 | 5.7 | 23.1 | 77% | FULH ARSH HULa LIVa
-DEF Gabriel ARS 8.1/8.0 a | 4.5 | 22.9 | 18% | BREa TOTa BOUH MUNH
+FWD Haaland MCI 15.7/15.6 a100 | 5.6 | 29.7 | 81% | LEEH BREa CHEH HULH
+MID Tavernier BOU 6.8/6.5 a | 5.2 | 23.9 | 81% | BHAH HULH ARSa COVH
+DEF Van Hecke TOT 5.3/5.1 a100 | 5.7 | 23.1 | 77% | FULH ARSH HULa LIVa
+DEF Gabriel ARS 8.1/8.0 a | 4.5 | 23.1 | 18% | BREa TOTa BOUH MUNH
 FWD Barry EVE 5.7/5.6 a | 5.0 | 22.2 | 4% | AVLa FULH BHAa NFOa
 DEF Muharemović LEE 5.2/5.1 a | 4.3 | 22.1 | 81% | MCIa IPSH LIVa FULH
 FWD N.Jackson AVL 7.3/7.3 a | 4.8 | 21.4 | 93% | EVEH CRYH COVa CHEa
 MID Groß BHA 6.4/5.9 a | 4.1 | 21.3 | 90% | BOUa NFOa EVEH IPSH
-DEF Konsa ARS 4.9/4.9 a100 | 4.3 | 20.9 | 3% | BREa TOTa BOUH MUNH
+DEF Konsa ARS 4.9/4.9 a100 | 4.3 | 21.0 | 3% | BREa TOTa BOUH MUNH
 GK Verbruggen BHA 4.8/4.6 a | 3.9 | 19.4 | 26% | BOUa NFOa EVEH IPSH
 MID Rogers CHE 8.3/8.2 a | 4.8 | 19.4 | 66% | CRYH LIVH MCIa AVLH
 GK Kinsky TOT 4.5/4.5 a | 4.4 | 18.7 | 37% | FULH ARSH HULa LIVa
 DEF Vuskovic BHA 5.4/5.2 d75 | 2.8 | 18.4 | 31% | BOUa NFOa EVEH IPSH
-MID Mbeumo MUN 7.8/7.8 a | 2.8 | 14.5 | 6% | NEWa COVH CRYa ARSa
+MID Mbeumo MUN 7.7/7.7 a | 2.8 | 14.5 | 6% | NEWa COVH CRYa ARSa
 MID M.Sangaré BRE 5.3/5.3 a | 2.3 | 11.7 | 0% | ARSH MCIH FULa NEWH
 PLANS by net value (squad 6GW wtd value, less hits, plus value of banked FT):
 1T net 288.4 (val 288.4) bank 0.0: Vuskovic(5.2)->Hill(5.7 eEO8%)
-2T net 286.6 (val 290.6) bank 0.7: Vuskovic(5.2)->Hill(5.7 eEO8%), N.Jackson(7.3)->Evanilson(6.6 eEO41%)
+2T net 286.6 (val 290.6) bank 0.6: Vuskovic(5.2)->Hill(5.7 eEO8%), N.Jackson(7.3)->Evanilson(6.7 eEO41%)
 0T net 286.4 (val 284.9) bank 0.5: roll
-3T net 285.2 (val 293.2) bank 0.1: Vuskovic(5.2)->Hill(5.7 eEO8%), N.Jackson(7.3)->Evanilson(6.6 eEO41%), Kinsky(4.5)->Trafford(5.1 eEO23%)
+3T net 285.2 (val 293.2) bank 0.0: Vuskovic(5.2)->Hill(5.7 eEO8%), N.Jackson(7.3)->Evanilson(6.7 eEO41%), Kinsky(4.5)->Trafford(5.1 eEO23%)
 BEST PLAN XI GW13: Kinsky 4.4, Van Hecke 5.7, Hill 4.9, Gabriel 4.5, Tavernier 5.2, Rogers 4.8, Haaland 5.6, Barry 5.0, N.Jackson 4.8, Konsa 4.3, Muharemović 4.3
 C Van Hecke armband 5.8 | VC Haaland 5.6 | bench (autosub order) Verbruggen 3.9 (if plays 4.0), Groß 4.1 (if plays 4.2), Mbeumo 2.8 (if plays 3.2), M.Sangaré 2.3 (if plays 2.8)
 Current squad GW13 XI proj 58.5 (C Van Hecke, VC Haaland) vs best plan 59.3
 Captain options by armband value (projection plus vice cover if he does not play): Van Hecke 5.8 (proj 5.7, plays 98%, vice Haaland) eEO77%, Haaland 5.7 (proj 5.6, plays 98%, vice Van Hecke) eEO81%, Tavernier 5.3 (proj 5.2, plays 98%, vice Van Hecke) eEO81%, Barry 5.1 (proj 5.0, plays 98%, vice Van Hecke) eEO4%
 Current-squad captain options (if no transfers): Van Hecke 5.8 (proj 5.7, plays 98%, vice Haaland), Haaland 5.7 (proj 5.6, plays 98%, vice Van Hecke), Tavernier 5.3 (proj 5.2, plays 98%, vice Van Hecke)
 CHIPS: TC gain GW13 ~5.8; BB gain GW13 ~13.1; WC 6GW gain vs best plan 9.3; FH GW13 gain 2.5
-Best TC GW in horizon: GW15 7.4; best BB GW: GW15 13.8; DGW/BGW: GW13 dbl0/blank0 GW14 dbl0/blank0 GW15 dbl0/blank0 GW16 dbl0/blank0 GW17 dbl0/blank0 GW18 dbl0/blank0
+Best TC GW in horizon: GW15 7.3; best BB GW: GW15 13.8; DGW/BGW: GW13 dbl0/blank0 GW14 dbl0/blank0 GW15 dbl0/blank0 GW16 dbl0/blank0 GW17 dbl0/blank0 GW18 dbl0/blank0
 LEAGUE The Mane 💰 League™ (54818): rank 25/37, 695 pts; leader Busby's Babes 786 (gap 91)
  threats not owned (current squad): De Cuyper EO68% proj3.9, Calvert-Lewin EO54% proj4.1, Palmer EO43% proj4.4, Evanilson EO38% proj5.5, Isak EO32% proj5.5
  threats not owned (after best plan): De Cuyper EO68% proj3.9, Calvert-Lewin EO54% proj4.1, Palmer EO43% proj4.4, Evanilson EO38% proj5.5, Isak EO32% proj5.5 | plan sells: Vuskovic EO14% | plan buys: Hill EO8%
@@ -40,13 +40,13 @@ ELITE threats not owned after best plan (overall-rank risk): De Cuyper BHA eEO87
 SET PIECES (first available taker per FPL order) in squad or plan: Groß pens+direct FKs+corners, Tavernier direct FKs+corners, Barry pens, Haaland pens
 Penalty role inherited because the listed taker is unavailable: Gyökeres ARS, Schade BRE
 Learnt params v4: points calibration GK 0.03+1x DEF 0.14+0.92x MID 0.31+0.84x FWD 0.1+0.97x, minutes mapping on, ep_next blend 0.19. Lessons: model/lessons.md
-Elite sample: top 1000 overall requested, 1000 sampled. Model runtime 18s.
+Elite sample: top 1000 overall requested, 1000 sampled. Model runtime 14s.
 PRICES (pressure = net transfers since last observed change / owners; heuristic, FPL's algorithm is not public)
- changes since previous run (2026-11-29T14:20Z): none
- squad and plan: Hill* +21.2%, Van Hecke +17.2%, Muharemović +15.1%, Mbeumo -14.4%, Barry +13.6%, M.Sangaré -6.0%, Gabriel +5.8%, Tavernier +5.1%, Kinsky +3.8%, N.Jackson +2.6%, Haaland -2.0%, Konsa +1.6%, Vuskovic -1.1%, Rogers -1.0%, Groß -0.2%, Verbruggen +0.1% (* = plan buy)
- strongest rise pressure (owned 0.5%+): Alysson +88.2%, Williams-Barnett +78.5%, Kroupi.Jr +73.9%, Madueke +69.2%, Kluivert +50.0%, Maddison +48.3%
- strongest fall pressure (owned 0.5%+): Shaw -63.9%, Janelt -63.5%, Stach -51.8%, Akpom -45.1%, Affengruber -44.2%, Maitland-Niles -42.6%
- calibration from observed changes (pressure measured at the run before the change): rises n84, pressure at previous run: 25th pct 8.3%, median 15.4% | falls n232, pressure at previous run: 25th pct 8.1%, median 14.7%
+ changes since previous run (2026-11-29T21:21Z): 12 players; Mbeumo fall 7.8->7.7, Van Hecke rise 5.2->5.3
+ squad and plan: Hill* +21.8%, Muharemović +15.4%, Barry +13.4%, M.Sangaré -6.2%, Gabriel +5.8%, Tavernier +5.4%, Kinsky +4.0%, N.Jackson +2.4%, Haaland -1.9%, Vuskovic -1.8%, Konsa +1.5%, Rogers -1.2%, Groß -0.3%, Verbruggen +0.0%, Van Hecke +0.0%, Mbeumo +0.0% (* = plan buy)
+ strongest rise pressure (owned 0.5%+): Alysson +82.2%, Williams-Barnett +78.6%, Kroupi.Jr +74.1%, Madueke +69.6%, Kluivert +48.8%, Maddison +48.5%
+ strongest fall pressure (owned 0.5%+): Shaw -64.0%, Janelt -63.7%, Stach -52.1%, Akpom -45.3%, Affengruber -44.5%, Xhaka -37.7%
+ calibration from observed changes (pressure measured at the run before the change): rises n86, pressure at previous run: 25th pct 8.3%, median 15.4% | falls n242, pressure at previous run: 25th pct 8.4%, median 15.0%
 BACKTEST GW8,9,10,11 | players projected 0.5+: n1302, mean proj 2.39 vs actual 2.62, MAE 1.97, slope 0.78 (above 1 means projections too compressed, below 1 too spread)
  calibration by projection band: 0.5-2: n566 proj 1.17 actual 1.63 | 2-4: n581 proj 2.94 actual 3.07 | 4-6: n143 proj 4.63 actual 4.56 | 6-+: n12 proj 6.45 actual 3.83
  recommended XI incl. armband: proj 259.4 vs actual 200 over 4 GW; armband proj 28.4 vs actual 19
