@@ -1,0 +1,21 @@
+{
+  "gw": 13,
+  "entry": 531300,
+  "apply": true,
+  "created": "2026-11-30T13:10:16Z",
+  "source": "GW13 early execution from DRAFT brief 30 Nov: 1FT Vuskovic (ankle, 75%) to Hill, net 288.4 vs 286.4 roll; Hill rise pressure 21.8% above calibrated median",
+  "max_hits": 0,
+  "chip": null,
+  "transfers": [
+    { "out": "Vuskovic|BHA", "in": "Hill|BOU" }
+  ],
+  "starting_xi": [
+    "Kinsky|TOT",
+    "Van Hecke|TOT", "Hill|BOU", "Gabriel|ARS", "Konsa|ARS", "Muharemović|LEE",
+    "Tavernier|BOU", "Rogers|CHE",
+    "Haaland|MCI", "Barry|EVE", "N.Jackson|AVL"
+  ],
+  "bench": ["Verbruggen|BHA", "Groß|BHA", "Mbeumo|MUN", "M.Sangaré|BRE"],
+  "captain": "Van Hecke|TOT",
+  "vice": "Haaland|MCI"
+}
