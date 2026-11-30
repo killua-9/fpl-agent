@@ -17,6 +17,16 @@ Regenerated after every review from reports/reviews/.
 
 Written by the deadline agent after each review, newest first. Each entry names what went wrong in its own judgement, the evidence, and the rule it will apply from now on. Rules here are advisory to the judgement layer; they do not change model code.
 
+### GW12 reflection (30 November 2026)
+
+Result: 47 (no hit) against 60.7 projected for the side fielded (minus 1.1 standard deviations, plausibly variance); gameweek average 46; overall rank 2,280,141 to 2,396,546; Mane League 27th to 25th, 91 behind the leader.
+
+Judgement layer: one free transfer (Calvert-Lewin to N.Jackson). The two-transfer plan with a hit gained 0.0 over the best free plan, so the threshold ruled it out. The model's last pre-deadline view (Mbeumo to Le Fee, Calvert-Lewin to Isak) would have scored no better: Le Fee 1, Isak 2, and the model's recommended XI would have scored 39 against our 47, so the recorded departure was worth 0 this week and positive against the model's full alternative. The transfer itself lost 5 (Calvert-Lewin 7 after sale, Jackson 2), against a projected gain of 0.9; that is noise on a marginal move. Captaincy followed the armband arithmetic in a flat field (Barry 5.6, Jackson 5.5, Vuskovic 5.4); Barry scored 2. The hindsight best, Tavernier (10), projected 4.6 and was not a foreseeable armband pick. Bench order was the model's; the 12 unused were Kinsky 6 (projected 4.1 against Verbruggen 5.0, not a coin-flip this time), Sangare 3, Rogers 2, Mbeumo 1.
+
+Evidence: every starter played (Vuskovic 43 minutes was the only short shift, with no pre-deadline warning), so there was no news or minutes miss. Brighton again provided three blanking starters (Verbruggen, Vuskovic, Gross) and Arsenal two (Gabriel, Konsa), the same defensive concentration noted in GW11. The automated finding of 6+ armband regret in four successive gameweeks reflects flat captaincy projections, where hindsight regret is structurally large; in none of the four was a higher-scoring alternative ahead on armband value at the deadline.
+
+No rule change: variance, with sound decisions. Watch: Brighton and Arsenal defensive stacks have now blanked together in GW11 and GW12; when the model's plan keeps three or more starters from one defence, state the concentration in the brief and prefer the less concentrated plan among those within 1.0 net point. Revisit captaincy only if a review shows a rejected candidate led on armband value and outscored the pick.
+
 ### GW11 reflection (24 November 2026)
 
 Result: 34 (no hit) against 67.9 projected for the side fielded (minus 2.5 standard deviations); overall rank 2,184,887 to 2,280,141; Mane League 25th to 27th, 86 behind the leader.
