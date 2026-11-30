@@ -1,0 +1,15 @@
+{
+  "gw": 13,
+  "decision": "decisions/gw13.json",
+  "applied": true,
+  "at": "2026-11-30T13:10:41.874Z",
+  "log": [
+    "APPLY decisions/gw13.json: GW13, deadline 2026-12-01T18:30:00Z (1759 min left)",
+    "Free transfers left 1, hits 0, bank after £0.0m",
+    "  OUT Vuskovic £5.2m  ->  IN Hill £5.7m",
+    "XI: Kinsky, Van Hecke (C), Hill, Gabriel, Konsa, Muharemović, Tavernier, Rogers, Haaland (V), Barry, N.Jackson",
+    "Bench: Verbruggen, Groß, Mbeumo, M.Sangaré",
+    "Transfers confirmed by FPL.",
+    "Verified on FPL: squad, XI, bench order and armband match. Bank £0.0m."
+  ]
+}
