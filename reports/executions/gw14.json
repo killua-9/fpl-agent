@@ -1,0 +1,15 @@
+{
+  "gw": 14,
+  "decision": "decisions/gw14.json",
+  "applied": true,
+  "at": "2026-12-04T07:09:11.238Z",
+  "log": [
+    "APPLY decisions/gw14.json: GW14, deadline 2026-12-05T11:00:00Z (1671 min left)",
+    "Free transfers left 1, hits 0, bank after £1.5m",
+    "  OUT Mbeumo £7.7m  ->  IN Barnes £6.2m",
+    "XI: Verbruggen, Hill (V), Muharemović, Gabriel, Van Hecke, Barnes, Tavernier, Groß, Haaland (C), Barry, N.Jackson",
+    "Bench: Kinsky, Konsa, Rogers, M.Sangaré",
+    "Transfers confirmed by FPL.",
+    "Verified on FPL: squad, XI, bench order and armband match. Bank £1.5m."
+  ]
+}
