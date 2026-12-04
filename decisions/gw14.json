@@ -1,0 +1,36 @@
+{
+  "gw": 14,
+  "entry": 531300,
+  "apply": true,
+  "created": "2026-12-04T07:25:00Z",
+  "source": "GW14 DRAFT early execution for price protection (Barnes +16% rise, Mbeumo -14.4% fall pressure): model best plan Mbeumo to Barnes (1T net 282.3 vs roll 278.7); C Haaland 6.1, VC Hill; all starters fit per FPL flags",
+  "max_hits": 0,
+  "chip": null,
+  "transfers": [
+    {
+      "out": "Mbeumo|MUN",
+      "in": "Barnes|NEW"
+    }
+  ],
+  "starting_xi": [
+    "Verbruggen|BHA",
+    "Hill|BOU",
+    "Muharemović|LEE",
+    "Gabriel|ARS",
+    "Van Hecke|TOT",
+    "Barnes|NEW",
+    "Tavernier|BOU",
+    "Groß|BHA",
+    "Haaland|MCI",
+    "Barry|EVE",
+    "N.Jackson|AVL"
+  ],
+  "bench": [
+    "Kinsky|TOT",
+    "Konsa|ARS",
+    "Rogers|CHE",
+    "M.Sangaré|BRE"
+  ],
+  "captain": "Haaland|MCI",
+  "vice": "Hill|BOU"
+}
