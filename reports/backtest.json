@@ -4,7 +4,8 @@
   9,
   10,
   11,
-  12
+  12,
+  13
  ],
  "xi": [
   {
@@ -86,7 +87,23 @@
    "actual": 52,
    "armband_proj": 5.61,
    "armband_actual": 2
+  },
+  {
+   "gw": 13,
+   "kind": "recommended",
+   "proj": 58.59,
+   "actual": 40,
+   "armband_proj": 5.71,
+   "armband_actual": 8
+  },
+  {
+   "gw": 13,
+   "kind": "current",
+   "proj": 57.87,
+   "actual": 35,
+   "armband_proj": 5.71,
+   "armband_actual": 8
   }
  ],
- "n_players": 2035
+ "n_players": 2440
 }
