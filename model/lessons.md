@@ -16,6 +16,16 @@ Regenerated after every review from reports/reviews/.
 
 Written by the deadline agent after each review, newest first. Each entry names what went wrong in its own judgement, the evidence, and the rule it will apply from now on. Rules here are advisory to the judgement layer; they do not change model code.
 
+### GW13 reflection (5 December 2026)
+
+Result: 43 (no hit) against 58.5 projected for the side fielded (minus 1.3 standard deviations, plausibly variance); gameweek average 43; overall rank 2,396,546 to 2,572,042; Mane League 25th to 28th, 98 behind the leader.
+
+Judgement layer: one free transfer (Vuskovic to Hill), executed early in the draft run; Hill scored 8 against Vuskovic's 5 (+3, projected +2.2). The FINAL run moved the armband from Van Hecke to Haaland because the fresh report put Haaland ahead (5.7 against 5.4); Haaland scored 8 (16 with the armband), Van Hecke 0 in 45 minutes, so following the latest armband arithmetic rather than the draft gained 8. Captain regret was 0 (Hill, the hindsight best, also scored 8). No hit was considered and no news override was made, so there were no departures from the model. Bench order was the model's.
+
+Evidence: the 12 points of lineup regret and 16 unused on the bench came mainly from Verbruggen (10, projected 3.6) behind Kinsky (3, projected 4.4), a projection gap of 0.8 in the starter's favour, and from Mbeumo (4) behind short-shift starters. Konsa's 0 minutes was not foreseeable as an absence: he was unflagged at 100% with only a watchlist rotation tag at the FINAL check, and Gross (3) came on as autosub, so the minutes-miss cost was 0. Van Hecke's half-time withdrawal and Tavernier's 28 minutes had no pre-deadline warning. The reserve goalkeeper has outscored the starter in four of the last five reviewed gameweeks, but in each case the choice followed the projection and the gaps flipped direction; that is not yet evidence that would have changed a decision. No defence held three starters, so the GW12 concentration watch was not triggered.
+
+No rule change: variance, with sound decisions. The GW12 watch on defensive concentration stays in force. Keep re-checking the armband in the FINAL run against the freshest report, as this week's switch showed.
+
 ### GW12 reflection (30 November 2026)
 
 Result: 47 (no hit) against 60.7 projected for the side fielded (minus 1.1 standard deviations, plausibly variance); gameweek average 46; overall rank 2,280,141 to 2,396,546; Mane League 27th to 25th, 91 behind the leader.
