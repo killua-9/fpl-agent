@@ -1,37 +1,49 @@
 {
- "generated": "2026-12-05T04:44:12Z",
+ "generated": "2026-12-05T14:26:39Z",
  "current": {
-  "gw": 13,
-  "deadline": "2026-12-01T18:30:00Z",
-  "last_kickoff": "2026-12-03T20:00:00Z",
-  "finished": true,
-  "data_checked": true,
-  "review_exists": true
- },
- "next": {
   "gw": 14,
   "deadline": "2026-12-05T11:00:00Z",
-  "deadline_windhoek": "2026-12-05 13:00 Windhoek",
-  "last_kickoff": "2026-12-06T16:30:00Z"
+  "last_kickoff": "2026-12-06T16:30:00Z",
+  "finished": false,
+  "data_checked": false,
+  "review_exists": false
+ },
+ "next": {
+  "gw": 15,
+  "deadline": "2026-12-12T13:30:00Z",
+  "deadline_windhoek": "2026-12-12 15:30 Windhoek",
+  "last_kickoff": "2026-12-14T20:00:00Z"
  },
  "wakes": [
-  {
-   "at": "2026-12-05T07:00:00Z",
-   "windhoek": "2026-12-05 09:00 Windhoek",
-   "purpose": "final",
-   "gw": 14
-  },
-  {
-   "at": "2026-12-05T09:15:00Z",
-   "windhoek": "2026-12-05 11:15 Windhoek",
-   "purpose": "backup",
-   "gw": 14
-  },
   {
    "at": "2026-12-07T08:30:00Z",
    "windhoek": "2026-12-07 10:30 Windhoek",
    "purpose": "review",
    "gw": 14
+  },
+  {
+   "at": "2026-12-11T11:30:00Z",
+   "windhoek": "2026-12-11 13:30 Windhoek",
+   "purpose": "draft",
+   "gw": 15
+  },
+  {
+   "at": "2026-12-12T09:30:00Z",
+   "windhoek": "2026-12-12 11:30 Windhoek",
+   "purpose": "final",
+   "gw": 15
+  },
+  {
+   "at": "2026-12-12T11:45:00Z",
+   "windhoek": "2026-12-12 13:45 Windhoek",
+   "purpose": "backup",
+   "gw": 15
+  },
+  {
+   "at": "2026-12-15T12:00:00Z",
+   "windhoek": "2026-12-15 14:00 Windhoek",
+   "purpose": "review",
+   "gw": 15
   }
  ]
 }
