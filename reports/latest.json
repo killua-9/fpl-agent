@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T21:30:36.557Z",
+ "generated": "2026-12-05T04:44:12.640Z",
  "entry": 531300,
  "gws": [
   14,
@@ -58,7 +58,7 @@
   {
    "id": 4,
    "name": "Gabriel",
-   "sell": 8,
+   "sell": 8.1,
    "proj": [
     4.36,
     4.64,
@@ -184,7 +184,7 @@
   {
    "id": 68,
    "name": "Tavernier",
-   "sell": 6.5,
+   "sell": 6.6,
    "proj": [
     4.6,
     3.54,
@@ -352,14 +352,14 @@
  ],
  "best_plan": {
   "n_transfers": 1,
-  "net": 274.95,
+  "net": 275,
   "out": [
    "Mbeumo"
   ],
   "in": [
    "Barnes"
   ],
-  "bank": 1.5,
+  "bank": 1.4,
   "captain": "Haaland",
   "vice": "Hill",
   "armband_value": 5.92
