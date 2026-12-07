@@ -6,11 +6,10 @@ Read before every deadline decision.
 
 Regenerated after every review from reports/reviews/.
 
-- Season to date over 6 reviewed gameweek(s): lineup regret 51, captain regret 32, bench points unused 81, transfers net +13.0, minutes-miss cost 0.0.
+- Season to date over 7 reviewed gameweek(s): lineup regret 55, captain regret 36, bench points unused 92, transfers net +13.0, minutes-miss cost 0.0.
 - Departures from the model: 4, net +4.0 points. A persistent negative total means judgement overrides are costing points and the bar for overriding should rise; a positive total means the news layer is adding value.
-- Armband missed by 6+ points in 3 of the last 4 gameweeks. Check whether the captain ranking leans too hard on one premium and weigh fixture-driven alternatives more.
-- 10+ points left on the bench in 3 of the last 4 gameweeks. Bench spend may be too high, or the XI selection is not trusting bench players who are starting.
-- Calibration in force: GK a 0.01 b 0.98, DEF a 0.23 b 0.86, MID a 0.44 b 0.8, FWD a 0.19 b 0.92; minutes mapping active; ep_next blend 0.19. 
+- 10+ points left on the bench in 4 of the last 4 gameweeks. Bench spend may be too high, or the XI selection is not trusting bench players who are starting.
+- Calibration in force: GK a 0.01 b 0.99, DEF a 0.3 b 0.83, MID a 0.47 b 0.8, FWD a 0.22 b 0.91; minutes mapping active; ep_next blend 0.2. 
 
 ## Reflections
 
