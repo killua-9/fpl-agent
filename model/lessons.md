@@ -15,6 +15,16 @@ Regenerated after every review from reports/reviews/.
 
 Written by the deadline agent after each review, newest first. Each entry names what went wrong in its own judgement, the evidence, and the rule it will apply from now on. Rules here are advisory to the judgement layer; they do not change model code.
 
+### GW14 reflection (7 December 2026)
+
+Result: 54 (no hit) against 58.4 projected for the side fielded (minus 0.4 standard deviations, variance); gameweek average 48; overall rank 2,572,042 to 2,313,013; Mane League 28th to 30th, 92 behind the leader (gap down from 98).
+
+Judgement layer: one free transfer (Mbeumo to Barnes), executed early in the draft run for price protection (Barnes under strong rise pressure, Mbeumo under strong fall pressure). Both scored 2, so the move returned 0 points against a projected +2.4, while protecting team value. No news override and no hit, so there were no departures from the model; the model's own final XI would also have scored 54, and rolling the transfer 55. The armband followed the arithmetic (Haaland 5.8 projected, 6 points); the hindsight best, Gabriel (10, projected 4.4), was never a credible armband pick. Goalkeeper choice followed the projection and was right this time (Verbruggen 9 against Kinsky 3).
+
+Evidence: lineup regret was only 4 and captain regret 4. The 11 unused bench points were spread evenly (Kinsky 3, Konsa 3, Rogers 3, Sangare 2), so no single ordering or selection call cost more than 2 points; this is the bench simply all playing, not a misjudged starter. The blanks (Hill 1, Jackson 1, Barnes 2, Tavernier 2) had no pre-deadline warning; every starter played. No defence held three starters, so the GW12 concentration watch was not triggered.
+
+No rule change: variance, with sound decisions. The repeated automated bench flag has, across GW11 to GW14, come from goalkeeper coin-flips and evenly scoring benches rather than misordering; revisit bench spend only if a review shows a benched player clearly ahead on projection outscoring a starter.
+
 ### GW13 reflection (5 December 2026)
 
 Result: 43 (no hit) against 58.5 projected for the side fielded (minus 1.3 standard deviations, plausibly variance); gameweek average 43; overall rank 2,396,546 to 2,572,042; Mane League 25th to 28th, 98 behind the leader.
