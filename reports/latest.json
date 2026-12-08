@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T17:07:54.839Z",
+ "generated": "2026-12-08T03:01:33.934Z",
  "entry": 531300,
  "gws": [
   15,
@@ -207,7 +207,7 @@
    "name": "Haaland",
    "sell": 15.6,
    "proj": [
-    6.28,
+    6.43,
     6.4,
     6.03,
     5.92,
@@ -352,16 +352,16 @@
  ],
  "best_plan": {
   "n_transfers": 1,
-  "net": 273.34,
+  "net": 273.7,
   "out": [
    "Rogers"
   ],
   "in": [
    "Gibbs-White"
   ],
-  "bank": 1.6,
+  "bank": 1.5,
   "captain": "Haaland",
   "vice": "Barnes",
-  "armband_value": 6.39
+  "armband_value": 6.53
  }
 }
