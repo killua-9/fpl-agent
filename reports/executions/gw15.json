@@ -1,0 +1,15 @@
+{
+  "gw": 15,
+  "decision": "decisions/gw15.json",
+  "applied": true,
+  "at": "2026-12-12T10:10:11.048Z",
+  "log": [
+    "APPLY decisions/gw15.json: GW15, deadline 2026-12-12T13:30:00Z (200 min left)",
+    "Free transfers left 1, hits 0, bank after £1.5m",
+    "  OUT Rogers £8.0m  ->  IN Gibbs-White £8.0m",
+    "XI: Verbruggen, Hill, Gabriel, Van Hecke, Muharemović, Barnes (V), Gibbs-White, Groß, Tavernier, Haaland (C), Barry",
+    "Bench: Kinsky, N.Jackson, Konsa, M.Sangaré",
+    "Transfers confirmed by FPL.",
+    "Verified on FPL: squad, XI, bench order and armband match. Bank £1.5m."
+  ]
+}
