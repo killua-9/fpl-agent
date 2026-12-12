@@ -1,0 +1,36 @@
+{
+  "gw": 15,
+  "entry": 531300,
+  "apply": true,
+  "created": "2026-12-12T10:20:00Z",
+  "source": "GW15 FINAL: model best plan Rogers to Gibbs-White (1T net 273.5 vs roll 271.1; best hit plan 272.7, below threshold); C Haaland armband 6.5, VC Barnes; all starters unflagged and in predicted line-ups",
+  "max_hits": 0,
+  "chip": null,
+  "transfers": [
+    {
+      "out": "Rogers|CHE",
+      "in": "Gibbs-White|NFO"
+    }
+  ],
+  "starting_xi": [
+    "Verbruggen|BHA",
+    "Hill|BOU",
+    "Gabriel|ARS",
+    "Van Hecke|TOT",
+    "Muharemović|LEE",
+    "Barnes|NEW",
+    "Gibbs-White|NFO",
+    "Groß|BHA",
+    "Tavernier|BOU",
+    "Haaland|MCI",
+    "Barry|EVE"
+  ],
+  "bench": [
+    "Kinsky|TOT",
+    "N.Jackson|AVL",
+    "Konsa|ARS",
+    "M.Sangaré|BRE"
+  ],
+  "captain": "Haaland|MCI",
+  "vice": "Barnes|NEW"
+}
