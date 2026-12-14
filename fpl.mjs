@@ -1,7 +1,8 @@
-// FPL agent model v1.5 (Node 20+). v1.5: reads learnt calibration from model/params.json (written by review.mjs after each gameweek). v1.4: top-1000 elite sample, set-piece takers, price tracking. v1.3: armband value with vice cover, autosub bench order, league threats for current squad and plan, projection backtest. Runs on GitHub Actions from public FPL data; no login needed.
+// FPL agent model v1.6 (Node 20+). v1.6: blends bookmaker-odds expected goals (lib/odds.mjs) into team ratings where fixtures are priced. v1.5: reads learnt calibration from model/params.json (written by review.mjs after each gameweek). v1.4: top-1000 elite sample, set-piece takers, price tracking. v1.3: armband value with vice cover, autosub bench order, league threats for current squad and plan, projection backtest. Runs on GitHub Actions from public FPL data; no login needed.
 // Usage: node fpl.mjs  -> writes reports/latest.txt and reports/latest.json
 import { writeFileSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { applyPoints, applyMinutes, applyTop } from './lib/introspect.mjs';
+import { loadOdds } from './lib/odds.mjs';
 const PARAMS = (() => { try { return JSON.parse(readFileSync('model/params.json', 'utf8')); } catch (x) { return {}; } })();
 const ENTRY = +(process.env.FPL_ENTRY || 531300);
 const LEAGUES = (process.env.FPL_LEAGUES || '54818,392003').split(',').map(Number).filter(Boolean);
@@ -92,8 +93,13 @@ const FPLA = (() => {
     });
     const fxBy = {};
     fx.filter(f => f.event && GWs.includes(f.event)).forEach(f => {
-      [[f.team_h, f.team_a, 1], [f.team_a, f.team_h, 0]].forEach(([t, op, h]) => { (fxBy[t + '_' + f.event] = fxBy[t + '_' + f.event] || []).push({ o: op, h }); });
+      [[f.team_h, f.team_a, 1], [f.team_a, f.team_h, 0]].forEach(([t, op, h]) => { (fxBy[t + '_' + f.event] = fxBy[t + '_' + f.event] || []).push({ o: op, h, id: f.id }); });
     });
+    // Bookmaker odds (lib/odds.mjs): where a fixture is priced, its expected goals are averaged with the model's own
+    // ratings at weight ODDS_W. Unpriced fixtures (usually beyond the coming week) use the ratings alone.
+    const ODDS_W = prm.odds_w ?? 0.5;
+    const ODDS = o.odds === false ? { byFixture: {}, priced: 0, unmatched: [] } : await loadOdds(bs, fx, GWs);
+    const oddsLam = (f, team) => { const g = ODDS.byFixture[f.id]; if (!g || !ODDS_W) return null; return f.h ? { lf: g.lh, la: g.la } : { lf: g.la, la: g.lh }; };
 
     // Set pieces. FPL publishes the taker order per team but not penalties taken, so observed xG already contains
     // whatever penalties a player has taken. The extra value is added only to the prior part of the blend (weight 1 - w),
@@ -142,8 +148,9 @@ const FPLA = (() => {
       let pts = 0; const ppg = +e.points_per_game || 0, wp = 0.3 * w;
       for (const f of fs) { let fp = 0;
         const hf = f.h ? 1.08 : 0.92;
-        const lamF = att[e.team] * (def[f.o] / D) * hf, fac = lamF / att[e.team];
-        const lamA = att[f.o] * (def[e.team] / D) * (2 - hf);
+        let lamF = att[e.team] * (def[f.o] / D) * hf, lamA = att[f.o] * (def[e.team] / D) * (2 - hf);
+        const om = oddsLam(f, e.team); if (om) { lamF = (1 - ODDS_W) * lamF + ODDS_W * om.lf; lamA = (1 - ODDS_W) * lamA + ODDS_W * om.la; }
+        const fac = lamF / att[e.team];
         fp += papp * sc.short_play + p60 * (sc.long_play - sc.short_play);
         fp += xg90 * xMin / 90 * fac * sc.goals_scored[pk] + xa90 * xMin / 90 * fac * sc.assists;
         fp += Math.exp(-lamA) * p60 * sc.clean_sheets[pk];
@@ -302,10 +309,16 @@ const FPLA = (() => {
     lines.push(`SET PIECES (first available taker per FPL order) in squad or plan: ${spSquad.join(', ') || 'none'}`);
     const inh = bs.teams.map(t => firstTaker['pen_' + t.id]).filter(id => id && P[id].penalties_order !== 1).map(id => `${nm(id)} ${tm(id)}`);
     if (inh.length) lines.push(`Penalty role inherited because the listed taker is unavailable: ${inh.join(', ')}`);
+    // Team-level expected goals for the next gameweek, from the ratings alone and from the odds, kept in the snapshot so
+    // the learning step can later test and tune the odds weight against results.
+    const teamLam = fx.filter(f => f.event === n).map(f => { const hf = 1.08;
+      const mh = att[f.team_h] * (def[f.team_a] / D) * hf, ma = att[f.team_a] * (def[f.team_h] / D) * (2 - hf), od = ODDS.byFixture[f.id];
+      return { id: f.id, h: f.team_h, a: f.team_a, mh: +mh.toFixed(2), ma: +ma.toFixed(2), oh: od?.lh ?? null, oa: od?.la ?? null }; });
+    lines.push(`ODDS: ${ODDS.priced} of ${fx.filter(f => GWs.includes(f.event)).length} fixtures in the horizon priced from bookmaker odds (football-data.co.uk average odds), blended at weight ${ODDS_W} with the model's ratings${ODDS.error ? `; odds unavailable: ${ODDS.error}` : ''}${ODDS.unmatched.length ? `; unmatched team names: ${ODDS.unmatched.join(', ')}` : ''}. GW${n}: ${teamLam.filter(x => x.oh != null).map(x => `${T[x.h].short_name}-${T[x.a].short_name} ${x.oh}-${x.oa} (model ${x.mh}-${x.ma})`).join(', ') || 'not yet priced'}`);
     lines.push(`Learnt params v${prm.version ?? 0}: points calibration ${prm.calib ? Object.entries(prm.calib).map(([t, c]) => `${POS[t]} ${c.a}+${c.b}x`).join(' ') : 'none'}, minutes mapping ${prm.minutes ? 'on' : 'off'}, top-end correction ${prm.top ? Object.entries(prm.top).map(([t, c]) => `${POS[t]} ${c.a}${c.b ? `${c.b}x` : ''}`).join(' ') : 'off'}, ep_next blend ${ALPHA}. Lessons: model/lessons.md`);
     lines.push(`Elite sample: top ${eliteN} overall requested, ${EEn} sampled${EEerr ? ' (error: ' + EEerr + ')' : ''}. Model runtime ${Math.round((Date.now() - t0) / 1000)}s.`);
     OUT = lines.join('\n');
-    globalThis.__FPLA_STATE = { ent, mt, EP, PA, U, UPA, RAW, P, GWs, bestPlan, plans, wcBest, fhBest, L, EE, bs, n, deadline: nx.deadline_time, r0, now, squad, EEn };
+    globalThis.__FPLA_STATE = { ent, mt, EP, PA, U, UPA, RAW, P, GWs, bestPlan, plans, wcBest, fhBest, L, EE, bs, n, deadline: nx.deadline_time, r0, now, squad, EEn, teamLam, ODDS, ODDS_W };
     return `done ${OUT.length} chars, ${Math.ceil(OUT.length / 900)} chunks`;
   }
   return { run, J, out: i => OUT.slice(i * 900, (i + 1) * 900), all: () => OUT, append: s => { OUT += '\n' + s; } };
@@ -332,6 +345,7 @@ const snap = { gw: st.n, deadline: st.deadline, generated: json.generated, proj:
 // proj[id] = [uncalibrated, P(play), raw before ep_next blend, ep_next, calibrated, calibrated P(play)]
 for (const id in st.U) if (st.U[id][0] > 0) snap.proj[id] = [r2(st.U[id][0]), r2(st.UPA[id][0]), r2(st.RAW[id]), r2(+st.P[id].ep_next || 0), r2(st.EP[id][0]), r2(st.PA[id][0])];
 snap.params_version = PARAMS.version ?? 0;
+snap.team_lambda = st.teamLam; snap.odds_w = st.ODDS_W;
 writeFileSync(`${HIST}/gw${String(st.n).padStart(2, '0')}.json`, JSON.stringify(snap));
 
 // Backtest step 2: for every finished, data-checked gameweek with a snapshot, compare projections with actual points.
