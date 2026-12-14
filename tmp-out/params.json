@@ -1,0 +1,168 @@
+{
+ "version": 8,
+ "updated": "2026-12-14T07:44:14.012Z",
+ "validation": {
+  "gws": 7,
+  "tested": 4,
+  "mse_base": 8.64,
+  "mse_cal": 8.56,
+  "mse_cal_minutes": 8.42,
+  "mse_in_use": 8.47,
+  "brier_base": 0.1848,
+  "brier_cal": 0.1378,
+  "brier_in_use": 0.137,
+  "minutes_in_ep": true,
+  "points_ok": true,
+  "points_keep": true,
+  "minutes_ok": true,
+  "minutes_keep": true,
+  "ok": true
+ },
+ "evidence": {
+  "points": {
+   "1": {
+    "a": -0.02,
+    "b": 1.02,
+    "n": 165,
+    "ols_a": -0.29,
+    "ols_b": 1.08
+   },
+   "2": {
+    "a": 0.02,
+    "b": 0.91,
+    "n": 897,
+    "ols_a": 0.19,
+    "ols_b": 0.86
+   },
+   "3": {
+    "a": 0.19,
+    "b": 0.83,
+    "n": 1218,
+    "ols_a": 0.48,
+    "ols_b": 0.75
+   },
+   "4": {
+    "a": 0.07,
+    "b": 0.96,
+    "n": 278,
+    "ols_a": 0.43,
+    "ols_b": 0.88
+   }
+  },
+  "minutes": [
+   {
+    "band": "0-0.3",
+    "n": 783,
+    "pred": 0.18,
+    "obs": 0.46,
+    "adj": 0.44
+   },
+   {
+    "band": "0.3-0.6",
+    "n": 662,
+    "pred": 0.44,
+    "obs": 0.73,
+    "adj": 0.72
+   },
+   {
+    "band": "0.6-0.85",
+    "n": 492,
+    "pred": 0.73,
+    "obs": 0.86,
+    "adj": 0.85
+   },
+   {
+    "band": "0.85-1",
+    "n": 912,
+    "pred": 0.98,
+    "obs": 0.96,
+    "adj": 0.96
+   }
+  ],
+  "blend": {
+   "alpha": 0.2,
+   "n": 1765,
+   "ols": 0.19
+  },
+  "top": {
+   "tried": [
+    {
+     "lam": 0,
+     "mse": 10.37
+    },
+    {
+     "lam": 0.5,
+     "mse": 10.32
+    },
+    {
+     "lam": 2,
+     "mse": 10.29
+    }
+   ],
+   "mse_none": 10.27,
+   "n": 365,
+   "lam": null,
+   "reason": "does not beat no correction out of sample"
+  },
+  "odds": {
+   "w": 0.5,
+   "n": 0,
+   "reason": "needs 30 priced, finished fixtures, has 0"
+  }
+ },
+ "calib": {
+  "1": {
+   "a": -0.02,
+   "b": 1.02
+  },
+  "2": {
+   "a": 0.02,
+   "b": 0.91
+  },
+  "3": {
+   "a": 0.19,
+   "b": 0.83
+  },
+  "4": {
+   "a": 0.07,
+   "b": 0.96
+  }
+ },
+ "minutes": [
+  [
+   0,
+   0
+  ],
+  [
+   0.18,
+   0.44
+  ],
+  [
+   0.44,
+   0.72
+  ],
+  [
+   0.73,
+   0.85
+  ],
+  [
+   0.98,
+   0.96
+  ],
+  [
+   1,
+   0.98
+  ]
+ ],
+ "minutes_in_ep": true,
+ "top": null,
+ "ep_blend": 0.2,
+ "odds_w": 0.5,
+ "changes": [
+  "GK points calibration a 0->-0.02, b 1->1.02 (n 165)",
+  "DEF points calibration a 0->0.02, b 1->0.91 (n 897)",
+  "MID points calibration a 0->0.19, b 1->0.83 (n 1218)",
+  "FWD points calibration a 0->0.07, b 1->0.96 (n 278)",
+  "learnt chance of playing now feeds the projections (beat the alternative in date-order testing)"
+ ]
+}

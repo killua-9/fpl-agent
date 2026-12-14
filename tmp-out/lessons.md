@@ -1,0 +1,77 @@
+# FPL agent lessons
+
+Read before every deadline decision.
+
+## Automated findings
+
+Regenerated after every review from reports/reviews/.
+
+- Season to date over 7 reviewed gameweek(s): lineup regret 55, captain regret 36, bench points unused 92, transfers net +13.0, minutes-miss cost 0.0.
+- Projection check over the last 6 gameweeks: the fielded side was projected 371.6 and scored 305 (-11.1 a gameweek; below projection in 5 of 6; combined z -1.97). This is systematic, not variance: the projections of the players the model selects are too high. Do not write a shortfall off as variance while this line says systematic, and treat close calls between a selected player and an alternative with extra scepticism.
+- Departures from the model: 4, net +4.0 points. A persistent negative total means judgement overrides are costing points and the bar for overriding should rise; a positive total means the news layer is adding value.
+- 10+ points left on the bench in 4 of the last 4 gameweeks. Bench spend may be too high, or the XI selection is not trusting bench players who are starting.
+- Calibration in force: GK a -0.02 b 1.02, DEF a 0.02 b 0.91, MID a 0.19 b 0.83, FWD a 0.07 b 0.96; minutes mapping active; ep_next blend 0.2. 
+
+## Reflections
+
+Written by the deadline agent after each review, newest first. Each entry names what went wrong in its own judgement, the evidence, and the rule it will apply from now on. Rules here are advisory to the judgement layer; they do not change model code.
+
+### GW14 reflection (7 December 2026)
+
+Result: 54 (no hit) against 58.4 projected for the side fielded (minus 0.4 standard deviations, variance); gameweek average 48; overall rank 2,572,042 to 2,313,013; Mane League 28th to 30th, 92 behind the leader (gap down from 98).
+
+Judgement layer: one free transfer (Mbeumo to Barnes), executed early in the draft run for price protection (Barnes under strong rise pressure, Mbeumo under strong fall pressure). Both scored 2, so the move returned 0 points against a projected +2.4, while protecting team value. No news override and no hit, so there were no departures from the model; the model's own final XI would also have scored 54, and rolling the transfer 55. The armband followed the arithmetic (Haaland 5.8 projected, 6 points); the hindsight best, Gabriel (10, projected 4.4), was never a credible armband pick. Goalkeeper choice followed the projection and was right this time (Verbruggen 9 against Kinsky 3).
+
+Evidence: lineup regret was only 4 and captain regret 4. The 11 unused bench points were spread evenly (Kinsky 3, Konsa 3, Rogers 3, Sangare 2), so no single ordering or selection call cost more than 2 points; this is the bench simply all playing, not a misjudged starter. The blanks (Hill 1, Jackson 1, Barnes 2, Tavernier 2) had no pre-deadline warning; every starter played. No defence held three starters, so the GW12 concentration watch was not triggered.
+
+No rule change: variance, with sound decisions. The repeated automated bench flag has, across GW11 to GW14, come from goalkeeper coin-flips and evenly scoring benches rather than misordering; revisit bench spend only if a review shows a benched player clearly ahead on projection outscoring a starter.
+
+### GW13 reflection (5 December 2026)
+
+Result: 43 (no hit) against 58.5 projected for the side fielded (minus 1.3 standard deviations, plausibly variance); gameweek average 43; overall rank 2,396,546 to 2,572,042; Mane League 25th to 28th, 98 behind the leader.
+
+Judgement layer: one free transfer (Vuskovic to Hill), executed early in the draft run; Hill scored 8 against Vuskovic's 5 (+3, projected +2.2). The FINAL run moved the armband from Van Hecke to Haaland because the fresh report put Haaland ahead (5.7 against 5.4); Haaland scored 8 (16 with the armband), Van Hecke 0 in 45 minutes, so following the latest armband arithmetic rather than the draft gained 8. Captain regret was 0 (Hill, the hindsight best, also scored 8). No hit was considered and no news override was made, so there were no departures from the model. Bench order was the model's.
+
+Evidence: the 12 points of lineup regret and 16 unused on the bench came mainly from Verbruggen (10, projected 3.6) behind Kinsky (3, projected 4.4), a projection gap of 0.8 in the starter's favour, and from Mbeumo (4) behind short-shift starters. Konsa's 0 minutes was not foreseeable as an absence: he was unflagged at 100% with only a watchlist rotation tag at the FINAL check, and Gross (3) came on as autosub, so the minutes-miss cost was 0. Van Hecke's half-time withdrawal and Tavernier's 28 minutes had no pre-deadline warning. The reserve goalkeeper has outscored the starter in four of the last five reviewed gameweeks, but in each case the choice followed the projection and the gaps flipped direction; that is not yet evidence that would have changed a decision. No defence held three starters, so the GW12 concentration watch was not triggered.
+
+No rule change: variance, with sound decisions. The GW12 watch on defensive concentration stays in force. Keep re-checking the armband in the FINAL run against the freshest report, as this week's switch showed.
+
+### GW12 reflection (30 November 2026)
+
+Result: 47 (no hit) against 60.7 projected for the side fielded (minus 1.1 standard deviations, plausibly variance); gameweek average 46; overall rank 2,280,141 to 2,396,546; Mane League 27th to 25th, 91 behind the leader.
+
+Judgement layer: one free transfer (Calvert-Lewin to N.Jackson). The two-transfer plan with a hit gained 0.0 over the best free plan, so the threshold ruled it out. The model's last pre-deadline view (Mbeumo to Le Fee, Calvert-Lewin to Isak) would have scored no better: Le Fee 1, Isak 2, and the model's recommended XI would have scored 39 against our 47, so the recorded departure was worth 0 this week and positive against the model's full alternative. The transfer itself lost 5 (Calvert-Lewin 7 after sale, Jackson 2), against a projected gain of 0.9; that is noise on a marginal move. Captaincy followed the armband arithmetic in a flat field (Barry 5.6, Jackson 5.5, Vuskovic 5.4); Barry scored 2. The hindsight best, Tavernier (10), projected 4.6 and was not a foreseeable armband pick. Bench order was the model's; the 12 unused were Kinsky 6 (projected 4.1 against Verbruggen 5.0, not a coin-flip this time), Sangare 3, Rogers 2, Mbeumo 1.
+
+Evidence: every starter played (Vuskovic 43 minutes was the only short shift, with no pre-deadline warning), so there was no news or minutes miss. Brighton again provided three blanking starters (Verbruggen, Vuskovic, Gross) and Arsenal two (Gabriel, Konsa), the same defensive concentration noted in GW11. The automated finding of 6+ armband regret in four successive gameweeks reflects flat captaincy projections, where hindsight regret is structurally large; in none of the four was a higher-scoring alternative ahead on armband value at the deadline.
+
+No rule change: variance, with sound decisions. Watch: Brighton and Arsenal defensive stacks have now blanked together in GW11 and GW12; when the model's plan keeps three or more starters from one defence, state the concentration in the brief and prefer the less concentrated plan among those within 1.0 net point. Revisit captaincy only if a review shows a rejected candidate led on armband value and outscored the pick.
+
+### GW11 reflection (24 November 2026)
+
+Result: 34 (no hit) against 67.9 projected for the side fielded (minus 2.5 standard deviations); overall rank 2,184,887 to 2,280,141; Mane League 25th to 27th, 86 behind the leader.
+
+Judgement layer: one transfer (Diop to Konsa) within the free transfer. The model's top plan added Calvert-Lewin to N.Jackson for a -4, but its gain was 0.2 points, far below the 2.0 hit threshold, so declining it followed the rule rather than a news override; the departure was worth +7 (Calvert-Lewin 9 on the bench, Jackson 2, plus the 4 saved). Captaincy followed the armband arithmetic (Gabriel 6.9 against Haaland 6.5); Gabriel scored 1, Haaland 2, so the template alternative would have gained only 2. Tavernier's 8 was not a foreseeable armband pick. Bench order was the model's; the 18 unused came from Calvert-Lewin (9, behind Barry projected 5.7 against 3.6) and Kinsky (7, behind Verbruggen 4.9 against 4.3).
+
+Evidence: every starter played 60+ minutes, so there was no minutes or news miss. The shortfall was correlated defensive failure: Arsenal drew 2-2 at Newcastle (Gabriel as captain and Konsa) and Brighton lost 0-2 at Hull (Verbruggen, Vuskovic, Gross), so five starters and the armband sat in two defences that both conceded. That is concentration risk, not a judgement error that pre-deadline information would have exposed. The reserve goalkeeper has now outscored the starter in three of four reviewed gameweeks, but each choice was a near coin-flip.
+
+No rule change: variance, amplified by correlated defensive stacks. Watch: when the armband goes to a defender, note in the brief how many other starters share his defence; revisit only if stacked-defence blanks recur. Departures from the model now total +11 over 4, so the news layer is adding value.
+
+### GW10 reflection (10 November 2026)
+
+Result: 83 less a 4-point hit (79 net) against 65.4 projected for the side fielded (plus 1.4 standard deviations, plausibly variance); overall rank 3,185,415 to 2,184,887; Mane League 32nd to 25th, top score in the league this week.
+
+Judgement layer: the plan (B.Fernandes to Rogers, Thomas to Van Hecke, one -4) was the model's best plan within one hit, executed early from the DRAFT run on price pressure (Fernandes fall, Van Hecke rise). The hit cleared the threshold (295.8 against 292.6 best no-hit, confirmed at 295.7 against 292.1 in the FINAL report). The recorded departure (-6) is the one-hit cap, not a news override: the model's top plan needed two hits (adding Calvert-Lewin to Isak). Net of the second hit that plan would have scored about 81, two points more than the 79 achieved, which is within noise. Captaincy followed the armband arithmetic: Gabriel 6.8 against Haaland 6.0; Gabriel returned 8 with the armband, Haaland 2. Barry's 16 (projected 5.0) was not a foreseeable armband choice. Bench order was the model's and left 6 points, all from low-scoring reserves.
+
+Evidence: the transfer loss (-8) is Fernandes scoring 10 after his sale against Rogers' 2; Fernandes was projected 3.5 with an 86% start chance and nothing reported before the deadline pointed to a haul. Thomas (calf) did not play, so that sale was correct. Mbeumo has now blanked in three successive gameweeks; the new MID calibration (b 0.92) addresses part of that and it remains an automated watch item, not a rule.
+
+No rule change: decisions were sound and the swing was variance. Watch: the one-hit cap has now cost about 2 net points once; revisit only if two-hit plans keep beating the capped plan over several gameweeks. Check Mbeumo's underlying numbers before keeping or captaining him in GW11.
+
+### GW9 reflection (4 November 2026)
+
+Result: 44 against 60.7 projected for the side fielded (minus 1.3 standard deviations, plausibly variance); overall rank 2,814,721 to 3,185,415.
+
+Judgement layer: no departures from the model. Both transfers were the model's plan and returned +9 net. The armband went to Haaland, the highest armband value at the deadline (7.7); he blanked while Barry scored 9. The no-hit call followed the threshold (best free plan 291.3 against best hit plan 290.4). Bench order was the model's. The one news call, keeping Gabriel through a reported knock with no FPL flag and predicted line-ups still starting him, was correct: 90 minutes, 6 points.
+
+Evidence: the shortfall came from blanks across projected starters (Haaland, Mbeumo, Tavernier, Gross) and Verbruggen's 11 on the bench. Nothing reported before the deadline pointed to these outcomes. The goalkeeper choice (Kinsky 4.1 over Verbruggen 3.8) was a near coin-flip that went the other way in GW8 (Kinsky 9 on the bench); the reserve goalkeeper accounts for 20 of the 29 bench points unused over GW8 and GW9, so the bench finding reflects two near-equal goalkeepers rather than excess outfield bench spend.
+
+No rule change: variance. Watch: revisit bench spend only if 10+ outfield bench points persist over four gameweeks. The backtest showed the recommended XI over-projecting materially over GW8 and GW9, so close calls warrant extra caution until calibration starts.
