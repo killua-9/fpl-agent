@@ -1,7 +1,7 @@
 // FPL agent model v1.5 (Node 20+). v1.5: reads learnt calibration from model/params.json (written by review.mjs after each gameweek). v1.4: top-1000 elite sample, set-piece takers, price tracking. v1.3: armband value with vice cover, autosub bench order, league threats for current squad and plan, projection backtest. Runs on GitHub Actions from public FPL data; no login needed.
 // Usage: node fpl.mjs  -> writes reports/latest.txt and reports/latest.json
 import { writeFileSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
-import { applyPoints, applyMinutes } from './lib/introspect.mjs';
+import { applyPoints, applyMinutes, applyTop } from './lib/introspect.mjs';
 const PARAMS = (() => { try { return JSON.parse(readFileSync('model/params.json', 'utf8')); } catch (x) { return {}; } })();
 const ENTRY = +(process.env.FPL_ENTRY || 531300);
 const LEAGUES = (process.env.FPL_LEAGUES || '54818,392003').split(',').map(Number).filter(Boolean);
@@ -162,7 +162,7 @@ const FPLA = (() => {
     let EP = {}, PA = {}, U = {}, UPA = {}, RAW = {};
     const compute = () => { EP = {}; PA = {}; U = {}; UPA = {}; RAW = {}; el.forEach(e => { EP[e.id] = []; PA[e.id] = []; U[e.id] = []; UPA[e.id] = [];
       GWs.forEach((g, i) => { const v = proj(e, g, i); if (i === 0) RAW[e.id] = lastRaw; U[e.id].push(v); UPA[e.id].push(lastPA);
-        EP[e.id].push(applyPoints(prm.calib, e.element_type, v)); PA[e.id].push(v > 0 ? applyMinutes(prm.minutes, lastPA) : lastPA); }); }); };
+        EP[e.id].push(applyTop(prm.top, e.element_type, applyPoints(prm.calib, e.element_type, v))); PA[e.id].push(v > 0 ? applyMinutes(prm.minutes, lastPA) : lastPA); }); }); };
     const HV = id => EP[id].reduce((s, v, i) => s + W[i] * v, 0);
     compute();
 
@@ -302,7 +302,7 @@ const FPLA = (() => {
     lines.push(`SET PIECES (first available taker per FPL order) in squad or plan: ${spSquad.join(', ') || 'none'}`);
     const inh = bs.teams.map(t => firstTaker['pen_' + t.id]).filter(id => id && P[id].penalties_order !== 1).map(id => `${nm(id)} ${tm(id)}`);
     if (inh.length) lines.push(`Penalty role inherited because the listed taker is unavailable: ${inh.join(', ')}`);
-    lines.push(`Learnt params v${prm.version ?? 0}: points calibration ${prm.calib ? Object.entries(prm.calib).map(([t, c]) => `${POS[t]} ${c.a}+${c.b}x`).join(' ') : 'none'}, minutes mapping ${prm.minutes ? 'on' : 'off'}, ep_next blend ${ALPHA}. Lessons: model/lessons.md`);
+    lines.push(`Learnt params v${prm.version ?? 0}: points calibration ${prm.calib ? Object.entries(prm.calib).map(([t, c]) => `${POS[t]} ${c.a}+${c.b}x`).join(' ') : 'none'}, minutes mapping ${prm.minutes ? 'on' : 'off'}, top-end correction ${prm.top ? Object.entries(prm.top).map(([t, c]) => `${POS[t]} ${c.a}${c.b ? `${c.b}x` : ''}`).join(' ') : 'off'}, ep_next blend ${ALPHA}. Lessons: model/lessons.md`);
     lines.push(`Elite sample: top ${eliteN} overall requested, ${EEn} sampled${EEerr ? ' (error: ' + EEerr + ')' : ''}. Model runtime ${Math.round((Date.now() - t0) / 1000)}s.`);
     OUT = lines.join('\n');
     globalThis.__FPLA_STATE = { ent, mt, EP, PA, U, UPA, RAW, P, GWs, bestPlan, plans, wcBest, fhBest, L, EE, bs, n, deadline: nx.deadline_time, r0, now, squad, EEn };
