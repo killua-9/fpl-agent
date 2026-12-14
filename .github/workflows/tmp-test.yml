@@ -1,0 +1,39 @@
+name: TEMP test chips-fix
+# TEMP-TEST: remove before merging
+on:
+  push:
+    branches: [chips-fix]
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node test-execute.mjs
+      - name: Re-review all gameweeks with the fixed variance maths
+        env:
+          FPL_ENTRY: '531300'
+          FPL_LEAGUES: '54818,392003'
+          FPL_REVIEW_FORCE: '1'
+        run: node review.mjs
+      - name: Model
+        env:
+          FPL_ENTRY: '531300'
+          FPL_LEAGUES: '54818,392003'
+          FPL_ELITE: '200'
+        run: node fpl.mjs
+      - name: Save outputs for inspection
+        run: |
+          mkdir -p tmp-out
+          cp reports/latest.txt reports/latest.json model/lessons.md tmp-out/
+          cp reports/reviews/gw1*.json reports/reviews/gw0*.json tmp-out/ 2>/dev/null || true
+          git config user.name "fpl-agent-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f tmp-out
+          git commit -m "TEMP test output"
+          git push

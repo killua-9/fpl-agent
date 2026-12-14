@@ -78,11 +78,22 @@ for (const s of todo) {
   const check = gross === eh.points ? 'reconciles with FPL' : `does not reconcile (computed ${gross}, FPL ${eh.points}); treat attribution with care`;
 
   // Projection of what was fielded, as the model valued it before the deadline.
-  const projXI = startXI.reduce((a, id) => a + pj(id), 0) + (cap ? (capMult - 1) * (pj(cap) + (1 - pa(cap)) * (vc ? pj(vc) : 0)) : 0);
-  // Variance: residual on the fielded XI only, against the fitted residual-variance model.
-  const sdXI = Math.sqrt(startXI.reduce((a, id) => a + varM.c0 + varM.c1 * pj(id), 0) + (cap ? (capMult - 1) ** 2 * (varM.c0 + varM.c1 * pj(cap)) : 0));
-  const z = sdXI ? (eh.points - projXI) / sdXI : 0;
-  const verdict = Math.abs(z) < 1 ? 'within normal variance' : Math.abs(z) < 2 ? 'a notable deviation, but plausibly variance' : 'outside normal variance; look for a systematic cause';
+  // Like for like: the players selected to score (the XI, or all 15 under Bench Boost) before automatic
+  // substitutions, plus the armband, against what the model projected for exactly that.
+  const fieldIds = chip === 'bboost' ? squad : startXI;
+  const projXI = fieldIds.reduce((a, id) => a + pj(id), 0) + (cap ? (capMult - 1) * (pj(cap) + (1 - pa(cap)) * (vc ? pj(vc) : 0)) : 0);
+  const actualXI = fieldIds.reduce((a, id) => a + pts(id), 0) + armExtra;
+  // Variance against the fitted residual-variance model. A player scored k times has k squared times the variance,
+  // so the captain adds (k squared - 1) times his variance on top of the once already counted in the XI.
+  const sdXI = Math.sqrt(fieldIds.reduce((a, id) => a + varM.c0 + varM.c1 * pj(id), 0) + (cap ? (capMult ** 2 - 1) * (varM.c0 + varM.c1 * pj(cap)) : 0));
+  const z = sdXI ? (actualXI - projXI) / sdXI : 0;
+  // One gameweek can look like variance while several together do not: combine this week's z with the previous
+  // reviews (Stouffer's method, last 6 gameweeks) so a persistent bias is not written off week after week.
+  const prevZ = readdirSync(REV).filter(f => /^gw\d+\.json$/.test(f)).map(f => rd(`${REV}/${f}`)).filter(r => r.gw < g && r.gw >= g - 5 && Number.isFinite(r.z)).map(r => r.z);
+  const zs = [...prevZ, z], rollZ = zs.reduce((a, v) => a + v, 0) / Math.sqrt(zs.length);
+  const rolling = { gws: zs.length, combined_z: +rollZ.toFixed(2), systematic: zs.length >= 3 && Math.abs(rollZ) >= 2 };
+  let verdict = Math.abs(z) < 1 ? 'within normal variance' : Math.abs(z) < 2 ? 'a notable deviation, but plausibly variance' : 'outside normal variance; look for a systematic cause';
+  if (rolling.systematic) verdict += `. Over the last ${zs.length} gameweeks together the gap is ${rollZ < 0 ? 'below' : 'above'} projection by ${f1(Math.abs(rollZ))} combined standard deviations, which is not variance: the projections are systematically ${rollZ < 0 ? 'too high' : 'too low'} for the players selected`;
 
   // Decision attribution, all in hindsight on actual points.
   const hindXI = bestXI(squad, pos, pts), hindXIpts = hindXI.reduce((a, id) => a + pts(id), 0);
@@ -130,7 +141,7 @@ for (const s of todo) {
   }
 
   const rev = { gw: g, generated: new Date().toISOString(), chip, points: eh.points, hits, net, gw_rank: eh.rank, overall_rank: eh.overall_rank, prev_overall_rank: prevOR,
-    average: e.average_entry_score, highest: e.highest_score, reconcile: check, proj_fielded: +f1(projXI), z: +z.toFixed(2), verdict,
+    average: e.average_entry_score, highest: e.highest_score, reconcile: check, proj_fielded: +f1(projXI), actual_fielded: actualXI, z: +z.toFixed(2), rolling, verdict,
     attribution: { lineup_regret: lineupRegret, captain_regret: capRegret, bench_points: benchPts, transfers_net: trNet, minutes_miss_cost: +f1(minsMissCost) },
     captain: { used: cap, effective: effCap, hindsight_best: hindCap }, transfers: trRows, overrides: { captain: capOverride, transfers: trOverride },
     model_view: { recommended_actual: recActual, recommended_proj: R?.xi_proj, current_actual: curActual, current_proj: C?.xi_proj }, players: rows, leagues, variance_model: varM };
@@ -144,7 +155,7 @@ function renderReview(r) {
   const orMove = r.prev_overall_rank ? ` from ${r.prev_overall_rank.toLocaleString('en-GB')}` : '';
   L.push(`# GW${r.gw} review`, '');
   L.push(`Scored ${r.points}${r.hits ? ` less a ${r.hits}-point hit (${r.net} net)` : ''}${r.chip ? ` with ${r.chip} active` : ''}, against a gameweek average of ${r.average} and a high of ${r.highest}. Gameweek rank ${r.gw_rank?.toLocaleString('en-GB')}; overall rank ${r.overall_rank?.toLocaleString('en-GB')}${orMove}. Squad reconstruction ${r.reconcile}.`, '');
-  L.push(`The model projected ${r.proj_fielded} for the side fielded, so the result was ${sgn(r.points - r.proj_fielded)} against projection, ${f1(Math.abs(r.z))} standard deviations ${r.z < 0 ? 'below' : 'above'} expectation. That is ${r.verdict}.`, '');
+  L.push(`The model projected ${r.proj_fielded} for the side fielded, so the result was ${sgn((r.actual_fielded ?? r.points) - r.proj_fielded)} against projection (${r.actual_fielded ?? r.points} before automatic substitutions), ${f1(Math.abs(r.z))} standard deviations ${r.z < 0 ? 'below' : 'above'} expectation. That is ${r.verdict}.`, '');
   const a = r.attribution;
   L.push('## Where the points went', '');
   L.push(`Lineup: the best valid XI from the same 15 would have scored ${a.lineup_regret} more before the armband. Captain: ${nm(r.captain.used)} was the armband${r.captain.effective !== r.captain.used ? `, but did not play, so ${nm(r.captain.effective)} took it` : ''}; the best pick in the fielded XI was ${nm(r.captain.hindsight_best)}, a gap of ${a.captain_regret} armband points. Bench left ${a.bench_points} points unused. Transfers returned ${sgn(a.transfers_net)} this gameweek net of hits${r.transfers.length ? ` (${r.transfers.map(t => `${nm(t.out)} to ${nm(t.in)} ${sgn(t.d)}, projected ${sgn(t.pd)}`).join('; ')})` : ' (none made)'}. Starters the model expected to play who got no minutes cost about ${a.minutes_miss_cost} projected points before autosubs.`, '');
@@ -190,6 +201,14 @@ if (reviews.length) {
   const sum = k => reviews.reduce((a, r) => a + (r.attribution[k] || 0), 0);
   const last4 = reviews.slice(-4), F = [];
   F.push(`Season to date over ${reviews.length} reviewed gameweek(s): lineup regret ${sum('lineup_regret')}, captain regret ${sum('captain_regret')}, bench points unused ${sum('bench_points')}, transfers net ${sgn(sum('transfers_net'))}, minutes-miss cost ${f1(sum('minutes_miss_cost'))}.`);
+  // Projection bias on the side actually fielded: the optimiser picks the players whose projections are highest, so
+  // their errors lean high (the winner's curse). Judge it over several gameweeks, never one at a time.
+  const last6 = reviews.slice(-6).filter(r => Number.isFinite(r.z));
+  if (last6.length >= 3) {
+    const pj = last6.reduce((a, r) => a + r.proj_fielded, 0), ac = last6.reduce((a, r) => a + (r.actual_fielded ?? r.points), 0);
+    const cz = last6.reduce((a, r) => a + r.z, 0) / Math.sqrt(last6.length), under = last6.filter(r => (r.actual_fielded ?? r.points) < r.proj_fielded).length;
+    F.push(`Projection check over the last ${last6.length} gameweeks: the fielded side was projected ${f1(pj)} and scored ${ac} (${sgn(Math.round((ac - pj) / last6.length * 10) / 10)} a gameweek; below projection in ${under} of ${last6.length}; combined z ${f1(cz)}). ${Math.abs(cz) >= 2 ? `This is systematic, not variance: the projections of the players the model selects are ${cz < 0 ? 'too high' : 'too low'}. Do not write a shortfall off as variance while this line says systematic, and treat close calls between a selected player and an alternative with extra scepticism.` : 'Within what variance can explain.'}`);
+  }
   const ov = reviews.flatMap(r => [r.overrides.captain, r.overrides.transfers].filter(Boolean));
   if (ov.length) F.push(`Departures from the model: ${ov.length}, net ${sgn(ov.reduce((a, o) => a + o.d, 0))} points. A persistent negative total means judgement overrides are costing points and the bar for overriding should rise; a positive total means the news layer is adding value.`);
   // Recurring minutes misses by club across the last four reviews.

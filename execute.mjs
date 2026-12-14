@@ -1,5 +1,7 @@
 // FPL executor (Node 20+). Applies a decision file (decisions/gwNN.json) to Hold My Tzoli:
-// transfers, then starting XI, bench order, captain and vice-captain. Never plays a chip.
+// transfers, then starting XI, bench order, captain and vice-captain, and a chip when model/chip-plan.json
+// schedules that chip for that gameweek (Wildcard and Free Hit ride on the transfers; Bench Boost and Triple
+// Captain on the line-up).
 //
 // Usage:
 //   node execute.mjs decisions/gw08.json            dry run: validates and prints, changes nothing
@@ -21,6 +23,9 @@ export const RULES = {
   xiMin: { 1: 1, 2: 3, 3: 2, 4: 1 }, xiMax: { 1: 1, 2: 5, 3: 5, 4: 3 },
   maxPerClub: 3,
 };
+export const CHIPS = ['wildcard', 'freehit', 'bboost', '3xc'];
+export const SQUAD_CHIPS = ['wildcard', 'freehit'];   // played with the transfers: unlimited, no hits
+export const LINEUP_CHIPS = ['bboost', '3xc'];        // played with the line-up
 const POS = { 1: 'GK', 2: 'DEF', 3: 'MID', 4: 'FWD' };
 const AUTHORITY = 'https://account.premierleague.com/as';
 const CLIENT_ID = 'bfcbaf69-aade-4c1b-8f00-c1cb8a193030';
@@ -68,7 +73,9 @@ export function planTransfers(decision, bs, myTeam) {
     out: resolve(t.out, bs, owned),
     in: resolve(t.in, bs),
   }));
-  if (pairs.length > RULES.maxTransfers) throw new Error(`${pairs.length} transfers exceeds the cap of ${RULES.maxTransfers}`);
+  const squadChip = SQUAD_CHIPS.includes(decision.chip);
+  const cap = squadChip ? 15 : RULES.maxTransfers;
+  if (pairs.length > cap) throw new Error(`${pairs.length} transfers exceeds the cap of ${cap}`);
 
   const todo = [];
   for (const p of pairs) {
@@ -92,7 +99,7 @@ export function planTransfers(decision, bs, myTeam) {
   }
 
   const t = myTeam.transfers;
-  const unlimited = t.limit == null;
+  const unlimited = squadChip || t.limit == null;
   const freeLeft = unlimited ? Infinity : Math.max(t.limit - (t.made || 0), 0);
   const hits = Math.max(todo.length - freeLeft, 0);
   const allowed = Math.min(decision.max_hits ?? 0, RULES.maxHits);
@@ -106,6 +113,31 @@ export function planTransfers(decision, bs, myTeam) {
   for (const p of todo) { after.delete(p.out.id); after.add(p.in.id); }
   checkSquad([...after].map((id) => E.get(id)));
   return { todo, hits, freeLeft, bankAfter: bank, squadAfter: after };
+}
+
+// Decides which chip, if any, this run plays, and checks it against the plan and the account. The executor plays a
+// chip only when model/chip-plan.json schedules that exact chip for that gameweek, and refuses a decision that drops
+// a scheduled chip, because an unplayed first-half chip is lost at its stop gameweek. Returns the chip name or null,
+// plus whether it is already active on the account (a safe re-run).
+export function checkChip(decision, plan, team, gw) {
+  const planned = plan?.[String(gw)] ?? null;
+  const chip = decision.chip ?? null;
+  if (chip && !CHIPS.includes(chip)) throw new Error(`Unknown chip "${chip}" (use ${CHIPS.join(', ')})`);
+  if (chip !== planned) {
+    if (!chip) throw new Error(`model/chip-plan.json schedules ${planned} for GW${gw} but the decision has no chip; add "chip": "${planned}" or change the plan`);
+    throw new Error(`Decision plays ${chip} in GW${gw} but model/chip-plan.json schedules ${planned ?? 'no chip'}`);
+  }
+  if (!chip) {
+    const active = (team.chips || []).find((c) => c.status_for_entry === 'active');
+    if (active) throw new Error(`Chip ${active.name} is active on the account but none is planned; leaving the team for you to manage`);
+    return { chip: null, alreadyActive: false };
+  }
+  const mine = (team.chips || []).filter((c) => c.name === chip && (c.start_event ?? 1) <= gw && gw <= (c.stop_event ?? 38));
+  const other = (team.chips || []).find((c) => c.status_for_entry === 'active' && c.name !== chip);
+  if (other) throw new Error(`Chip ${other.name} is already active this gameweek; only one chip can be played`);
+  if (mine.some((c) => c.status_for_entry === 'active')) return { chip, alreadyActive: true };
+  if (!mine.some((c) => c.status_for_entry === 'available')) throw new Error(`${chip} is not available to play in GW${gw}`);
+  return { chip, alreadyActive: false };
 }
 
 export function checkSquad(players) {
@@ -270,11 +302,11 @@ async function main() {
   if (decision.entry !== entry) throw new Error(`Decision is for entry ${decision.entry}`);
   if (decision.gw !== ev.id) throw new Error(`Decision is for GW${decision.gw} but the next deadline is GW${ev.id}`);
   if (minsLeft < RULES.deadlineBufferMin) throw new Error(`Only ${Math.round(minsLeft)} min to the deadline; not starting`);
-  if (decision.chip) throw new Error('The executor never plays chips; play it by hand');
 
   let team = await client.get(`my-team/${entry}/`);
-  const active = (team.chips || []).find((c) => c.status_for_entry === 'active');
-  if (active) throw new Error(`Chip ${active.name} is active on the account; leaving the team for you to manage`);
+  const chipPlan = existsSync('model/chip-plan.json') ? JSON.parse(readFileSync('model/chip-plan.json', 'utf8')).plan : {};
+  const { chip, alreadyActive } = checkChip(decision, chipPlan, team, ev.id);
+  if (chip) say(`Chip: ${chip}${alreadyActive ? ' (already active from an earlier run)' : ' (to be played in this run)'}`);
 
   const plan = planTransfers(decision, bs, team);
   const E = new Map(bs.elements.map((e) => [e.id, e]));
@@ -288,11 +320,11 @@ async function main() {
   say(`XI: ${lineupPreview.slice(0, 11).map(label).join(', ')}`);
   say(`Bench: ${lineupPreview.slice(11).map(label).join(', ')}`);
 
-  const result = { gw: decision.gw, decision: path, applied: apply, at: new Date().toISOString(), log };
+  const result = { gw: decision.gw, decision: path, applied: apply, chip, at: new Date().toISOString(), log };
   if (apply) {
     if (plan.todo.length) {
       await client.post('transfers/', {
-        chip: null, entry, event: ev.id,
+        chip: SQUAD_CHIPS.includes(chip) && !alreadyActive ? chip : null, entry, event: ev.id,
         transfers: plan.todo.map((p) => ({
           element_in: p.in.id, element_out: p.out.id,
           purchase_price: p.in.now_cost, selling_price: sell.get(p.out.id),
@@ -302,8 +334,14 @@ async function main() {
       team = await client.get(`my-team/${entry}/`);
     }
     const lineup = buildLineup(decision, bs, team.picks.map((p) => p.element));
-    await client.post(`my-team/${entry}/`, { chip: null, picks: lineup });
+    if (SQUAD_CHIPS.includes(chip) && !alreadyActive && !plan.todo.length) throw new Error(`${chip} needs at least one transfer to be played`);
+    await client.post(`my-team/${entry}/`, { chip: LINEUP_CHIPS.includes(chip) ? chip : null, picks: lineup });
     const check = await client.get(`my-team/${entry}/`);
+    if (chip) {
+      const state = (check.chips || []).filter((c) => c.name === chip && (c.start_event ?? 1) <= ev.id && ev.id <= (c.stop_event ?? 38));
+      if (!state.some((c) => c.status_for_entry === 'active')) throw new Error(`Line-up saved but FPL does not show ${chip} as active; play it in the app before the deadline`);
+      say(`Verified on FPL: ${chip} is active for GW${ev.id}.`);
+    }
     const got = new Map(check.picks.map((p) => [p.element, p]));
     const bad = lineup.filter((p) => {
       const g = got.get(p.element);
