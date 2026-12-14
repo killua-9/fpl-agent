@@ -7,6 +7,7 @@ Read before every deadline decision.
 Regenerated after every review from reports/reviews/.
 
 - Season to date over 7 reviewed gameweek(s): lineup regret 55, captain regret 36, bench points unused 92, transfers net +13.0, minutes-miss cost 0.0.
+- Projection check over the last 6 gameweeks: the fielded side was projected 371.6 and scored 305 (-11.1 a gameweek; below projection in 5 of 6; combined z -2.14). This is systematic, not variance: the projections of the players the model selects are too high. Do not write a shortfall off as variance while this line says systematic, and treat close calls between a selected player and an alternative with extra scepticism.
 - Departures from the model: 4, net +4.0 points. A persistent negative total means judgement overrides are costing points and the bar for overriding should rise; a positive total means the news layer is adding value.
 - 10+ points left on the bench in 4 of the last 4 gameweeks. Bench spend may be too high, or the XI selection is not trusting bench players who are starting.
 - Calibration in force: GK a 0.01 b 0.99, DEF a 0.3 b 0.83, MID a 0.47 b 0.8, FWD a 0.22 b 0.91; minutes mapping active; ep_next blend 0.2. 

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T04:27:11.762Z",
+ "generated": "2026-12-14T07:20:59.543Z",
  "entry": 531300,
  "gws": [
   16,
@@ -350,6 +350,52 @@
    ]
   }
  ],
+ "wildcard": {
+  "value": 281.5,
+  "out": [
+   "Konsa",
+   "Kinsky",
+   "M.Sangaré",
+   "Tavernier",
+   "N.Jackson",
+   "Van Hecke"
+  ],
+  "in": [
+   "Vuskovic",
+   "Trafford",
+   "Rudoni",
+   "Ødegaard",
+   "Evanilson",
+   "Silva"
+  ],
+  "bank": 0.3
+ },
+ "freehit": {
+  "value": 63.41,
+  "out": [
+   "Konsa",
+   "Barry",
+   "Gabriel",
+   "M.Sangaré",
+   "Kinsky",
+   "Van Hecke",
+   "Tavernier",
+   "N.Jackson",
+   "Barnes"
+  ],
+  "in": [
+   "Silva",
+   "Calvert-Lewin",
+   "Vuskovic",
+   "Ødegaard",
+   "Trafford",
+   "Mukiele",
+   "Lewis-Potter",
+   "Evanilson",
+   "Wirtz"
+  ],
+  "bank": 0.1
+ },
  "best_plan": {
   "n_transfers": 1,
   "net": 275.22,

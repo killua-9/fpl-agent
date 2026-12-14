@@ -1,4 +1,4 @@
-Generated 2026-12-14T04:27:11.760Z | Hold My Tzoli | overall rank 2565998 | 843 pts
+Generated 2026-12-14T07:20:59.541Z | Hold My Tzoli | overall rank 2565991 | 843 pts
 GW16 deadline 2026-12-19T11:00:00Z | FT 1 (reconstructed; pending transfers already made: 0) bank 1.5 hit 4 | chips wildcard,freehit,bboost,3xc | horizon GW16-21
 SQUAD (GW pts proj next | 6GW wtd | eliteEO | fixtures):
 FWD Haaland MCI 15.8/15.6 a100 | 6.3 | 27.7 | 185% | HULH NEWa EVEa TOTH
@@ -27,6 +27,8 @@ Current squad GW16 XI proj 59.6 (C Haaland, VC Hill) vs best plan 60.4
 Captain options by armband value (projection plus vice cover if he does not play): Haaland 6.4 (proj 6.3, plays 98%, vice Hill) eEO185%, Hill 5.5 (proj 5.4, plays 98%, vice Haaland) eEO4%, Groß 5.4 (proj 5.3, plays 98%, vice Haaland) eEO87%, Verbruggen 5.1 (proj 5.0, plays 98%, vice Haaland) eEO39%
 Current-squad captain options (if no transfers): Haaland 6.4 (proj 6.3, plays 98%, vice Hill), Hill 5.5 (proj 5.4, plays 98%, vice Haaland), Groß 5.4 (proj 5.3, plays 98%, vice Haaland)
 CHIPS: TC gain GW16 ~6.4; BB gain GW16 ~12.2; WC 6GW gain vs best plan 6.3; FH GW16 gain 1.8
+WILDCARD SQUAD (6GW wtd 281.5 vs best plan 275.2, bank 0.3): Konsa(4.7)->Vuskovic(5.5 eEO39%), Kinsky(4.5)->Trafford(5.2 eEO6%), M.Sangaré(5.2)->Rudoni(5.1 eEO13%), Tavernier(6.5)->Ødegaard(6.6 eEO9%), N.Jackson(7.1)->Evanilson(6.7 eEO4%), Van Hecke(5.1)->Silva(5.2 eEO6%)
+FREE HIT SQUAD GW16 (GW16 value 63.4 vs best plan 61.6, bank 0.1): Konsa(4.7)->Silva(5.2 eEO6%), Barry(5.6)->Calvert-Lewin(6.4 eEO51%), Gabriel(8.1)->Vuskovic(5.5 eEO39%), M.Sangaré(5.2)->Ødegaard(6.6 eEO9%), Kinsky(4.5)->Trafford(5.2 eEO6%), Van Hecke(5.1)->Mukiele(5.3 eEO0%), Tavernier(6.5)->Lewis-Potter(5.6 eEO1%), N.Jackson(7.1)->Evanilson(6.7 eEO4%), Barnes(6.3)->Wirtz(8.0 eEO76%)
 Best TC GW in horizon: GW16 6.4; best BB GW: GW21 13.5; DGW/BGW: GW16 dbl0/blank0 GW17 dbl0/blank0 GW18 dbl0/blank0 GW19 dbl0/blank0 GW20 dbl0/blank0 GW21 dbl0/blank0
 LEAGUE The Mane 💰 League™ (54818): rank 31/37, 843 pts; leader The Misfit 11 954 (gap 111)
  threats not owned (current squad): De Cuyper EO76% proj4.7, Wirtz EO57% proj4.6, Calafiori EO43% proj2.6, Calvert-Lewin EO43% proj4.9, Rogers EO32% proj4.0
@@ -39,13 +41,13 @@ LEAGUE MANE LEAGUE🤑 🥊KNOCK OUT🥊 (392003): rank 21/23, 843 pts; leader T
 ELITE threats not owned after best plan (overall-rank risk): Wirtz LIV eEO76% proj4.6, De Cuyper BHA eEO75% proj4.7, Calvert-Lewin LEE eEO51% proj4.9, Jacquet LIV eEO40% proj4.1, Vuskovic BHA eEO39% proj4.8, Rogers CHE eEO36% proj4.0, Raya ARS eEO33% proj3.7, B.Fernandes MUN eEO32% proj3.9
 SET PIECES (first available taker per FPL order) in squad or plan: Barnes pens, Gibbs-White pens+direct FKs+corners, Groß pens+direct FKs+corners, Tavernier direct FKs+corners, Haaland pens, Barry pens
 Penalty role inherited because the listed taker is unavailable: Gyökeres ARS, Diarra SUN
-Learnt params v7: points calibration GK 0.01+0.99x DEF 0.3+0.83x MID 0.47+0.8x FWD 0.22+0.91x, minutes mapping on, ep_next blend 0.2. Lessons: model/lessons.md
-Elite sample: top 1000 overall requested, 1000 sampled. Model runtime 19s.
+Learnt params v7: points calibration GK 0.01+0.99x DEF 0.3+0.83x MID 0.47+0.8x FWD 0.22+0.91x, minutes mapping on, top-end correction off, ep_next blend 0.2. Lessons: model/lessons.md
+Elite sample: top 1000 overall requested, 1000 sampled. Model runtime 31s.
 PRICES (pressure = net transfers since last observed change / owners; heuristic, FPL's algorithm is not public)
- changes since previous run (2026-12-13T19:59Z): 9 players; Hill rise 5.8->5.9
- squad and plan: Barry +18.5%, Muharemović +15.7%, Gibbs-White +13.8%, Van Hecke +8.0%, Konsa -7.3%, N.Jackson -7.0%, Kinsky +5.1%, Ødegaard* -3.9%, M.Sangaré -3.1%, Verbruggen +1.4%, Haaland +1.1%, Groß +0.4%, Gabriel +0.4%, Barnes -0.4%, Tavernier +0.2%, Hill +0.0% (* = plan buy)
- strongest rise pressure (owned 0.5%+): Emegha +91.2%, Williams-Barnett +75.9%, Maddison +73.4%, Saliba +71.4%, Kroupi.Jr +70.4%, Madueke +68.1%
- strongest fall pressure (owned 0.5%+): Janelt -76.7%, Shaw -68.5%, Giles -52.9%, Dunk -46.1%, Solanke -40.9%, Mainoo -39.3%
+ changes since previous run (2026-12-14T04:27Z): none
+ squad and plan: Barry +18.4%, Muharemović +16.0%, Gibbs-White +13.8%, Van Hecke +8.0%, Konsa -7.6%, N.Jackson -6.9%, Kinsky +5.1%, Ødegaard* -3.6%, M.Sangaré -3.2%, Verbruggen +1.4%, Haaland +1.1%, Groß +0.5%, Gabriel +0.4%, Barnes -0.4%, Hill +0.3%, Tavernier +0.2% (* = plan buy)
+ strongest rise pressure (owned 0.5%+): Emegha +90.6%, Williams-Barnett +75.9%, Maddison +73.4%, Saliba +71.8%, Kroupi.Jr +70.4%, Madueke +68.0%
+ strongest fall pressure (owned 0.5%+): Janelt -76.7%, Shaw -68.5%, Giles -52.9%, Dunk -46.2%, Solanke -41.0%, Mainoo -39.3%
  calibration from observed changes (pressure measured at the run before the change): rises n130, pressure at previous run: 25th pct 8.0%, median 15.2% | falls n375, pressure at previous run: 25th pct 9.2%, median 15.0%
 BACKTEST GW8,9,10,11,12,13,14 | players projected 0.5+: n2289, mean proj 2.38 vs actual 2.61, MAE 1.98, slope 0.69 (above 1 means projections too compressed, below 1 too spread)
  calibration by projection band: 0.5-2: n1000 proj 1.18 actual 1.74 | 2-4: n1010 proj 2.91 actual 3.02 | 4-6: n263 proj 4.68 actual 4.31 | 6-+: n16 proj 6.36 actual 3.50
