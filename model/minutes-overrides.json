@@ -1,0 +1,6 @@
+{
+  "note": "Written by the deadline agent in FINAL runs from team news: for named players, the chance of any minutes (play) and optionally of starting (start) in the coming gameweek. Applied to that gameweek only; the weekly review scores these calls against the model's own estimate.",
+  "gw": 0,
+  "updated": null,
+  "players": []
+}

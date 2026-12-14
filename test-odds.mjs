@@ -16,3 +16,11 @@ assert.equal(r.priced, 2); assert.ok(r.byFixture[11].lh > 2.2 && r.byFixture[11]
 const bad = await loadOdds(bs, fx, [16], async () => { throw new Error('offline'); });
 assert.equal(bad.priced, 0); assert.equal(bad.error, 'offline');
 console.log('All odds tests passed.', JSON.stringify(g), JSON.stringify(r.byFixture));
+
+// Learnt odds weight: picks the weight that best explains goals, moves at most 0.25, needs 30 fixtures.
+import { fitOddsW } from './lib/introspect.mjs';
+const mk = (n, mh, oh, gh) => Array.from({ length: n }, () => ({ mh, ma: 1.2, oh, oa: 1.2, gh, ga: 1 }));
+assert.equal(fitOddsW(mk(10, 1, 2, 2), 0.5).w, 0.5);
+const fw = fitOddsW([...mk(20, 1.0, 2.0, 2), ...mk(20, 1.0, 2.0, 3)], 0.5);
+assert.equal(fw.best, 1); assert.equal(fw.w, 0.75);
+console.log('Odds weight tests passed.');

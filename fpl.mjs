@@ -1,9 +1,12 @@
 // FPL agent model v1.6 (Node 20+). v1.6: blends bookmaker-odds expected goals (lib/odds.mjs) into team ratings where fixtures are priced. v1.5: reads learnt calibration from model/params.json (written by review.mjs after each gameweek). v1.4: top-1000 elite sample, set-piece takers, price tracking. v1.3: armband value with vice cover, autosub bench order, league threats for current squad and plan, projection backtest. Runs on GitHub Actions from public FPL data; no login needed.
 // Usage: node fpl.mjs  -> writes reports/latest.txt and reports/latest.json
 import { writeFileSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
-import { applyPoints, applyMinutes, applyTop } from './lib/introspect.mjs';
+import { applyPoints, applyMinutes, applyTop, scaleU } from './lib/introspect.mjs';
 import { loadOdds } from './lib/odds.mjs';
 const PARAMS = (() => { try { return JSON.parse(readFileSync('model/params.json', 'utf8')); } catch (x) { return {}; } })();
+// Team news written by the deadline agent before a FINAL run: for named players, the chance of any minutes (play) and
+// optionally of starting (start) in the coming gameweek, with the source. Applied to that gameweek only.
+const NEWSFILE = (() => { try { return JSON.parse(readFileSync('model/minutes-overrides.json', 'utf8')); } catch (x) { return null; } })();
 const ENTRY = +(process.env.FPL_ENTRY || 531300);
 const LEAGUES = (process.env.FPL_LEAGUES || '54818,392003').split(',').map(Number).filter(Boolean);
 const FPLA = (() => {
@@ -118,9 +121,18 @@ const FPLA = (() => {
     const takes = (e, key) => firstTaker[key + '_' + e.team] === e.id;
     const prior = { 1: [0, .02], 2: [.04, .05], 3: [.12, .12], 4: [.32, .10] }, thr = { 2: 10, 3: 12, 4: 12 };
     // lastPA: probability the player gets any minutes in this gameweek (set by proj, read by compute).
-    let lastPA = 0, lastRaw = 0;
+    let lastPA = 0, lastRaw = 0, lastNoPPG = 0;
+    // Resolve the team-news file to player ids for the next gameweek ("Name|TEAM", or a plain name if unique).
+    const norm = x => String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
+    const NEWS = {}, NEWSBASE = {}, newsUnresolved = [];
+    if (NEWSFILE && NEWSFILE.gw === GWs[0] && Array.isArray(NEWSFILE.players)) for (const q of NEWSFILE.players) {
+      const [nmq, tq] = String(q.name || '').split('|');
+      const hits = q.id ? el.filter(e => e.id === q.id) : el.filter(e => norm(e.web_name) === norm(nmq) && (!tq || T[e.team].short_name === tq.toUpperCase()));
+      const play = Math.max(0, Math.min(1, +q.play)), start = q.start == null ? null : Math.max(0, Math.min(play, +q.start));
+      if (hits.length === 1 && Number.isFinite(play)) NEWS[hits[0].id] = { play, start, note: q.note || '' }; else newsUnresolved.push(q.name || q.id);
+    }
     function proj(e, gw, idx) {
-      lastPA = 0; lastRaw = 0;
+      lastPA = 0; lastRaw = 0; lastNoPPG = 0;
       const fs = fxBy[e.team + '_' + gw] || []; if (!fs.length || e.removed || e.status === 'u') return 0;
       const t = e.element_type, pk = PK[t], g = Math.max(gp[e.team], 1), mins = e.minutes;
       const mps = e.starts ? clamp(mins / e.starts, 0, 90) : clamp(mins / g, 0, 90);
@@ -130,10 +142,19 @@ const FPLA = (() => {
       let av = 1;
       if (c != null) av = idx === 0 ? c / 100 : (c === 0 ? (idx === 1 ? 0.3 : 0.75) : Math.min(1, c / 100 + 0.2 * idx));
       xMin *= av;
-      const share = clamp(xMin / Math.max(mps, 30), 0, 1);
-      const p60 = share * clamp((mps - 30) / 45, 0, 1);
-      const papp = xMin > 0 ? clamp(share * 1.05 + 0.05, 0, 1) : 0;
+      let share = clamp(xMin / Math.max(mps, 30), 0, 1);
+      let p60 = share * clamp((mps - 30) / 45, 0, 1);
+      let papp = xMin > 0 ? clamp(share * 1.05 + 0.05, 0, 1) : 0;
       lastPA = c != null ? Math.min(papp, av) : papp; // FPL's chance-of-playing is the probability of any minutes
+      const nw = idx === 0 ? NEWS[e.id] : null;
+      if (nw) {
+        // Team news replaces the minutes estimate: a starter plays about his usual minutes, a substitute about 20.
+        NEWSBASE[e.id] = +lastPA.toFixed(2);
+        const st = nw.start ?? Math.min(nw.play, lastPA > 0 ? nw.play * clamp(share / Math.max(lastPA, 0.01), 0, 1) : nw.play);
+        xMin = clamp(st * Math.max(mps, 60) + Math.max(0, nw.play - st) * 20, 0, 90);
+        share = clamp(xMin / Math.max(mps, 30), 0, 1); p60 = st * clamp((Math.max(mps, 60) - 30) / 45, 0, 1); papp = nw.play;
+        lastPA = nw.play;
+      }
       const w = mins / (mins + 400), cst = e.now_cost / 10, pr = { 1: [0, .02], 2: [Math.max(.02, .01 * cst - .01), Math.max(.03, .015 * cst - .03)], 3: [Math.max(.05, .04 * cst - .12), Math.max(.06, .03 * cst - .05)], 4: [Math.max(.15, .06 * cst - .1), .012 * cst] }[t];
       // A player who has only inherited the penalty role (listed below first) has no penalties in his own xG, so he gets
       // the full penalty value rather than the prior share.
@@ -159,6 +180,7 @@ const FPLA = (() => {
         if (t > 1) fp += p60 * pGE(dc90 * mps / 90, thr[t]) * sc.defensive_contribution[pk];
         fp += b90 * xMin / 90 * (0.7 + 0.3 * fac) - y90 * xMin / 90;
         pts += (1 - wp) * fp + wp * ppg * share * (t > 2 ? fac : 0.5 + 0.5 * Math.exp(-lamA) / Math.exp(-D));
+        lastNoPPG += fp;
       }
       lastRaw = pts;
       if (idx === 0) pts = (1 - ALPHA) * pts + ALPHA * (+e.ep_next || 0);
@@ -166,10 +188,13 @@ const FPLA = (() => {
     }
     // EP/PA are calibrated (what decisions use); U/UPA/RAW are the uncalibrated values the snapshot keeps so that
     // review.mjs always refits calibration on raw model output and corrections never compound.
-    let EP = {}, PA = {}, U = {}, UPA = {}, RAW = {};
+    let EP = {}, PA = {}, U = {}, UPA = {}, RAW = {}; const NOPPG = {};
     const compute = () => { EP = {}; PA = {}; U = {}; UPA = {}; RAW = {}; el.forEach(e => { EP[e.id] = []; PA[e.id] = []; U[e.id] = []; UPA[e.id] = [];
-      GWs.forEach((g, i) => { const v = proj(e, g, i); if (i === 0) RAW[e.id] = lastRaw; U[e.id].push(v); UPA[e.id].push(lastPA);
-        EP[e.id].push(applyTop(prm.top, e.element_type, applyPoints(prm.calib, e.element_type, v))); PA[e.id].push(v > 0 ? applyMinutes(prm.minutes, lastPA) : lastPA); }); }); };
+      GWs.forEach((g, i) => { const v = proj(e, g, i); if (i === 0) { RAW[e.id] = lastRaw; NOPPG[e.id] = lastNoPPG; } U[e.id].push(v); UPA[e.id].push(lastPA);
+        // A player whose minutes came from team news keeps that probability: the learnt mapping is for the model's own.
+        const paC = v > 0 && !(i === 0 && NEWS[e.id]) ? applyMinutes(prm.minutes, lastPA) : lastPA;
+        const vv = prm.minutes_in_ep && !(i === 0 && NEWS[e.id]) ? scaleU(v, lastPA, prm.minutes) : v;
+        EP[e.id].push(applyTop(prm.top, e.element_type, applyPoints(prm.calib, e.element_type, vv))); PA[e.id].push(paC); }); }); };
     const HV = id => EP[id].reduce((s, v, i) => s + W[i] * v, 0);
     compute();
 
@@ -314,11 +339,12 @@ const FPLA = (() => {
     const teamLam = fx.filter(f => f.event === n).map(f => { const hf = 1.08;
       const mh = att[f.team_h] * (def[f.team_a] / D) * hf, ma = att[f.team_a] * (def[f.team_h] / D) * (2 - hf), od = ODDS.byFixture[f.id];
       return { id: f.id, h: f.team_h, a: f.team_a, mh: +mh.toFixed(2), ma: +ma.toFixed(2), oh: od?.lh ?? null, oa: od?.la ?? null }; });
+    lines.push(`TEAM NEWS: ${Object.keys(NEWS).length ? Object.entries(NEWS).map(([id, q]) => `${nm(+id)} play ${Math.round(q.play * 100)}%${q.start != null ? ` start ${Math.round(q.start * 100)}%` : ''} (model alone ${Math.round((NEWSBASE[id] ?? 0) * 100)}%)`).join(', ') : `none applied for GW${GWs[0]}`}${newsUnresolved.length ? `; NOT MATCHED, fix the names: ${newsUnresolved.join(', ')}` : ''}`);
     lines.push(`ODDS: ${ODDS.priced} of ${fx.filter(f => GWs.includes(f.event)).length} fixtures in the horizon priced from bookmaker odds (football-data.co.uk average odds; ${ODDS.rows ?? 0} Premier League fixtures listed there now), blended at weight ${ODDS_W} with the model's ratings${ODDS.error ? `; odds unavailable: ${ODDS.error}` : ''}${ODDS.unmatched.length ? `; unmatched team names: ${ODDS.unmatched.join(', ')}` : ''}. GW${n}: ${teamLam.filter(x => x.oh != null).map(x => `${T[x.h].short_name}-${T[x.a].short_name} ${x.oh}-${x.oa} (model ${x.mh}-${x.ma})`).join(', ') || 'not yet priced'}`);
     lines.push(`Learnt params v${prm.version ?? 0}: points calibration ${prm.calib ? Object.entries(prm.calib).map(([t, c]) => `${POS[t]} ${c.a}+${c.b}x`).join(' ') : 'none'}, minutes mapping ${prm.minutes ? 'on' : 'off'}, top-end correction ${prm.top ? Object.entries(prm.top).map(([t, c]) => `${POS[t]} ${c.a}${c.b ? `${c.b}x` : ''}`).join(' ') : 'off'}, ep_next blend ${ALPHA}. Lessons: model/lessons.md`);
     lines.push(`Elite sample: top ${eliteN} overall requested, ${EEn} sampled${EEerr ? ' (error: ' + EEerr + ')' : ''}. Model runtime ${Math.round((Date.now() - t0) / 1000)}s.`);
     OUT = lines.join('\n');
-    globalThis.__FPLA_STATE = { ent, mt, EP, PA, U, UPA, RAW, P, GWs, bestPlan, plans, wcBest, fhBest, L, EE, bs, n, deadline: nx.deadline_time, r0, now, squad, EEn, teamLam, ODDS, ODDS_W };
+    globalThis.__FPLA_STATE = { ent, mt, EP, PA, U, UPA, RAW, P, GWs, bestPlan, plans, wcBest, fhBest, L, EE, bs, n, deadline: nx.deadline_time, r0, now, squad, EEn, teamLam, ODDS, ODDS_W, NEWS, NEWSBASE, newsUnresolved, NOPPG };
     return `done ${OUT.length} chars, ${Math.ceil(OUT.length / 900)} chunks`;
   }
   return { run, J, out: i => OUT.slice(i * 900, (i + 1) * 900), all: () => OUT, append: s => { OUT += '\n' + s; } };
@@ -342,10 +368,12 @@ const HIST = 'reports/history';
 const snap = { gw: st.n, deadline: st.deadline, generated: json.generated, proj: {},
   recommended: { xi: st.r0.sel.map(p => p.id), captain: st.r0.c.id, vice: st.r0.vc.id, armband_value: r2(st.r0.capVal), xi_proj: r2(st.r0.score), n_transfers: bp.d, in: bp.st.ins, out: bp.st.outs },
   current: { xi: st.now.sel.map(p => p.id), captain: st.now.c.id, vice: st.now.vc.id, armband_value: r2(st.now.capVal), xi_proj: r2(st.now.score) } };
-// proj[id] = [uncalibrated, P(play), raw before ep_next blend, ep_next, calibrated, calibrated P(play)]
-for (const id in st.U) if (st.U[id][0] > 0) snap.proj[id] = [r2(st.U[id][0]), r2(st.UPA[id][0]), r2(st.RAW[id]), r2(+st.P[id].ep_next || 0), r2(st.EP[id][0]), r2(st.PA[id][0])];
+// proj[id] = [uncalibrated, P(play), raw before ep_next blend, ep_next, calibrated, calibrated P(play), raw without the PPG blend]
+for (const id in st.U) if (st.U[id][0] > 0) snap.proj[id] = [r2(st.U[id][0]), r2(st.UPA[id][0]), r2(st.RAW[id]), r2(+st.P[id].ep_next || 0), r2(st.EP[id][0]), r2(st.PA[id][0]), r2(st.NOPPG[id] ?? 0)];
 snap.params_version = PARAMS.version ?? 0;
 snap.team_lambda = st.teamLam; snap.odds_w = st.ODDS_W;
+// Team-news calls: [news chance of any minutes, news chance of starting, the model's own chance], scored after the gameweek.
+snap.news = Object.fromEntries(Object.entries(st.NEWS).map(([id, q]) => [id, [q.play, q.start, st.NEWSBASE[id] ?? null]]));
 writeFileSync(`${HIST}/gw${String(st.n).padStart(2, '0')}.json`, JSON.stringify(snap));
 
 // Backtest step 2: for every finished, data-checked gameweek with a snapshot, compare projections with actual points.
