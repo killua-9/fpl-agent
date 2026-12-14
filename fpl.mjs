@@ -277,6 +277,9 @@ const FPLA = (() => {
     lines.push('Captain options by armband value (projection plus vice cover if he does not play): ' + capOpts.join(', '));
     lines.push('Current-squad captain options (if no transfers): ' + now.capOpts.slice(0, 3).map(o => `${nm(o.c.id)} ${f1(o.val)} (proj ${f1(o.c.v)}, plays ${pct(o.c.pa)}, vice ${nm(o.vc.id)})`).join(', '));
     lines.push(`CHIPS: TC gain GW${n} ~${f1(r0.capVal)}; BB gain GW${n} ~${f1(r0.benchSum)}; WC 6GW gain vs best plan ${f1(wcBest.v - bp.v)}; FH GW${n} gain ${f1(fhBest.v - sqVal(bp.ids, fhW))}`);
+    // Full squads for the Wildcard and Free Hit searches, so a chip week can be decided from the report alone.
+    lines.push(`WILDCARD SQUAD (6GW wtd ${f1(wcBest.v)} vs best plan ${f1(bp.v)}, bank ${m(wcBest.bank)}): ${wcBest.outs.length ? desc(wcBest) : 'no change'}`);
+    lines.push(`FREE HIT SQUAD GW${n} (GW${n} value ${f1(fhBest.v)} vs best plan ${f1(sqVal(bp.ids, fhW))}, bank ${m(fhBest.bank)}): ${fhBest.outs.length ? desc(fhBest) : 'no change'}`);
     const tcBest = GWs.map((g, k) => ({ g, v: xi(bp.ids, k).capVal })).sort((a, b) => b.v - a.v)[0], bbBest = GWs.map((g, k) => ({ g, v: xi(bp.ids, k).benchSum })).sort((a, b) => b.v - a.v)[0];
     lines.push(`Best TC GW in horizon: GW${tcBest.g} ${f1(tcBest.v)}; best BB GW: GW${bbBest.g} ${f1(bbBest.v)}; DGW/BGW: ${GWs.map(g => { const c = bs.teams.map(t => (fxBy[t.id + '_' + g] || []).length); return `GW${g} dbl${c.filter(x => x > 1).length}/blank${c.filter(x => x === 0).length}`; }).join(' ')}`);
     for (const l of L) {
@@ -314,6 +317,8 @@ const bp = st.bestPlan;
 const r2 = x => +x.toFixed(2);
 const json = { generated: new Date().toISOString(), entry: ENTRY, gws: st.GWs, transfers: st.mt.transfers, chips: st.mt.chips,
   squad: st.mt.picks.map(p => ({ id: p.element, name: nm(p.element), sell: p.selling_price / 10, proj: st.EP[p.element].map(r2), p_play: st.PA[p.element].map(r2) })),
+  wildcard: { value: r2(st.wcBest.v), out: st.wcBest.outs.map(nm), in: st.wcBest.ins.map(nm), bank: st.wcBest.bank / 10 },
+  freehit: { value: r2(st.fhBest.v), out: st.fhBest.outs.map(nm), in: st.fhBest.ins.map(nm), bank: st.fhBest.bank / 10 },
   best_plan: { n_transfers: bp.d, net: r2(bp.net), out: bp.st.outs.map(nm), in: bp.st.ins.map(nm), bank: bp.st.bank / 10,
     captain: nm(st.r0.c.id), vice: nm(st.r0.vc.id), armband_value: r2(st.r0.capVal) } };
 mkdirSync('reports/history', { recursive: true });

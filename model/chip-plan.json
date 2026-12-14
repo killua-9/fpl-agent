@@ -1,0 +1,9 @@
+{
+  "note": "Chips the executor will play, by gameweek. It plays a chip only if it is listed here for that gameweek and the decision file names the same chip, and it refuses a decision that leaves out a listed chip. First-half chips can only be played up to GW19 and one chip per gameweek. Set by Etuna's audit of 14 December 2026: Bench Boost GW16 (worth about 12 on the current squad), Wildcard GW17, Free Hit GW18 (three-day turnaround after GW17), Triple Captain GW19.",
+  "plan": {
+    "16": "bboost",
+    "17": "wildcard",
+    "18": "freehit",
+    "19": "3xc"
+  }
+}

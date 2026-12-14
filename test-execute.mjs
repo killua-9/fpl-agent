@@ -1,6 +1,6 @@
 // Offline tests for execute.mjs rule checks. Run: node test-execute.mjs
 import assert from 'node:assert/strict';
-import { planTransfers, buildLineup, resolve } from './execute.mjs';
+import { planTransfers, buildLineup, resolve, checkChip } from './execute.mjs';
 
 let id = 0;
 const teams = Array.from({ length: 20 }, (_, i) => ({ id: i + 1, short_name: `T${i + 1}` }));
@@ -65,5 +65,32 @@ assert.throws(() => buildLineup({
   starting_xi: ['F1', 'D1', 'GK1', 'D2', 'D3', 'M1', 'M2', 'M3', 'M4', 'F2', 'D4'],
   bench: ['GK2', 'M5', 'F3', 'D5'], captain: 'F3', vice: 'M1',
 }, bs, squad.map((e) => e.id)), /must start/);
+
+
+// Chips: played only when the plan schedules the same chip for that gameweek.
+const chipRow = (name, status, start = 1, stop = 19) => ({ name, status_for_entry: status, start_event: start, stop_event: stop });
+const acct = (rows) => ({ chips: rows });
+const firstHalf = acct([chipRow('wildcard', 'available', 2), chipRow('freehit', 'available', 2), chipRow('bboost', 'available'), chipRow('3xc', 'available'),
+  chipRow('wildcard', 'available', 20, 38), chipRow('bboost', 'available', 20, 38)]);
+const cplan = { 16: 'bboost', 17: 'wildcard', 18: 'freehit', 19: '3xc' };
+assert.deepEqual(checkChip({ chip: 'bboost' }, cplan, firstHalf, 16), { chip: 'bboost', alreadyActive: false });
+assert.deepEqual(checkChip({ chip: null }, {}, firstHalf, 15), { chip: null, alreadyActive: false });
+assert.throws(() => checkChip({ chip: null }, cplan, firstHalf, 16), /schedules bboost/);
+assert.throws(() => checkChip({ chip: '3xc' }, cplan, firstHalf, 16), /schedules bboost/);
+assert.throws(() => checkChip({ chip: 'bboost' }, {}, firstHalf, 15), /schedules no chip/);
+assert.throws(() => checkChip({ chip: 'triple' }, { 16: 'triple' }, firstHalf, 16), /Unknown chip/);
+// Re-run after the chip is already active is safe; a different active chip is refused.
+assert.deepEqual(checkChip({ chip: 'bboost' }, cplan, acct([chipRow('bboost', 'active')]), 16), { chip: 'bboost', alreadyActive: true });
+assert.throws(() => checkChip({ chip: 'bboost' }, cplan, acct([chipRow('bboost', 'available'), chipRow('3xc', 'active')]), 16), /already active/);
+// A played first-half chip is not replaced by the second-half one before GW20.
+assert.throws(() => checkChip({ chip: 'bboost' }, cplan, acct([chipRow('bboost', 'played'), chipRow('bboost', 'available', 20, 38)]), 16), /not available/);
+// An unplanned active chip still stops the run.
+assert.throws(() => checkChip({ chip: null }, {}, acct([chipRow('freehit', 'active', 2)]), 15), /active on the account/);
+// Wildcard lifts the transfer cap and removes hits.
+const wcTeam = myTeam(0, 1, 30);
+const eight = [{ out: 'D5', in: 'NewD' }, { out: 'M5', in: 'NewM' }, { out: 'M4', in: 'Twin|T19' }];
+r = planTransfers({ ...base, chip: 'wildcard', transfers: eight }, bs, wcTeam);
+assert.equal(r.hits, 0); assert.equal(r.todo.length, 3);
+assert.throws(() => planTransfers({ ...base, chip: null, transfers: eight }, bs, wcTeam), /hit/);
 
 console.log('All executor tests passed.');
