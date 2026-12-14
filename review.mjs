@@ -41,13 +41,21 @@ const curEv = (bs.events.find(e => e.is_current) || {}).id;
 
 // Load snapshots and fill in actuals for finished, data-checked gameweeks.
 const snaps = [];
+let fixturesAll = null;
 for (const f of readdirSync(HIST).filter(f => /^gw\d+\.json$/.test(f)).sort()) {
   const s = rd(`${HIST}/${f}`), e = ev[s.gw];
+  let dirty = false;
   if (e && e.finished && e.data_checked && !s.actual) {
     const live = await J(`/api/event/${s.gw}/live/`);
     s.actual = {}; for (const x of live.elements) s.actual[x.id] = [x.stats.total_points, x.stats.minutes];
-    writeFileSync(`${HIST}/${f}`, JSON.stringify(s));
+    dirty = true;
   }
+  // Scores for the stored team expected goals (model and bookmaker), used to learn the odds weight.
+  if (s.actual && Array.isArray(s.team_lambda) && s.team_lambda.some(x => x.gh == null)) {
+    fixturesAll = fixturesAll || await J('/api/fixtures/');
+    for (const x of s.team_lambda) { const fxr = fixturesAll.find(q => q.id === x.id); if (fxr && fxr.finished && fxr.team_h_score != null) { x.gh = fxr.team_h_score; x.ga = fxr.team_a_score; dirty = true; } }
+  }
+  if (dirty) writeFileSync(`${HIST}/${f}`, JSON.stringify(s));
   snaps.push(s);
 }
 const done = snaps.filter(s => s.actual);
@@ -184,10 +192,10 @@ function renderReview(r) {
 const PF = 'model/params.json';
 const prev = existsSync(PF) ? rd(PF) : {};
 if (todo.length || !existsSync(PF)) {
-  const next = learn(rowsFrom(done, pos), prev);
+  const next = learn(rowsFrom(done, pos), prev, done.flatMap(s => s.team_lambda || []));
   writeFileSync(PF, JSON.stringify(next, null, 1));
   const v = next.validation;
-  const vline = v.ok ? `out-of-sample MAE ${v.mae_base} raw vs ${v.mae_cal} calibrated; minutes Brier ${v.brier_base} vs ${v.brier_cal}` : v.reason;
+  const vline = v.ok ? `tested in date order on ${v.tested} gameweeks, squared error ${v.mse_base} raw, ${v.mse_cal} calibrated, ${v.mse_cal_minutes} calibrated with learnt minutes, ${v.mse_in_use} with the settings in use; minutes Brier ${v.brier_base} raw, ${v.brier_cal} calibrated, ${v.brier_in_use} in use` : v.reason;
   const entry = `## params v${next.version}, ${next.updated.slice(0, 10)} (after GW${done.map(s => s.gw).slice(-1)[0] ?? '-'})\n\nValidation over ${v.gws} gameweeks: ${vline}.\n\n${next.changes.length ? next.changes.map(c => `- ${c}`).join('\n') : 'No change adopted.'}\n`;
   const CL = 'model/changelog.md', old = existsSync(CL) ? readFileSync(CL, 'utf8') : '# Model changelog\n\nEvery learnt parameter change, newest first. Changes are adopted only if they beat the current model on gameweeks they were not fitted on, and move at most a fixed step per review.\n\n';
   const [head, ...rest] = old.split(/\n(?=## params)/);
@@ -208,6 +216,12 @@ if (reviews.length) {
     const pj = last6.reduce((a, r) => a + r.proj_fielded, 0), ac = last6.reduce((a, r) => a + (r.actual_fielded ?? r.points), 0);
     const cz = last6.reduce((a, r) => a + r.z, 0) / Math.sqrt(last6.length), under = last6.filter(r => (r.actual_fielded ?? r.points) < r.proj_fielded).length;
     F.push(`Projection check over the last ${last6.length} gameweeks: the fielded side was projected ${f1(pj)} and scored ${ac} (${sgn(Math.round((ac - pj) / last6.length * 10) / 10)} a gameweek; below projection in ${under} of ${last6.length}; combined z ${cz.toFixed(2)}). ${Math.abs(cz) >= 1.96 ? `This is systematic, not variance: the projections of the players the model selects are ${cz < 0 ? 'too high' : 'too low'}. Do not write a shortfall off as variance while this line says systematic, and treat close calls between a selected player and an alternative with extra scepticism.` : 'Within what variance can explain.'}`);
+  }
+  // Team-news calls (model/minutes-overrides.json) against the model's own chance of playing, on what happened.
+  const calls = done.flatMap(s => Object.entries(s.news || {}).filter(([id]) => s.actual[id]).map(([id, q]) => ({ play: q[0], base: q[2], o: s.actual[id][1] > 0 ? 1 : 0 })));
+  if (calls.length) {
+    const bN = calls.reduce((a, x) => a + (x.play - x.o) ** 2, 0) / calls.length, bM = calls.filter(x => x.base != null).reduce((a, x) => a + (x.base - x.o) ** 2, 0) / Math.max(1, calls.filter(x => x.base != null).length);
+    F.push(`Team-news calls: ${calls.length} so far; error ${bN.toFixed(3)} for the news calls against ${bM.toFixed(3)} for the model alone (Brier score, lower is better). ${calls.length >= 15 ? (bN < bM ? 'The news calls are adding value; keep making them.' : 'The news calls are doing worse than the model alone; only override on confirmed news.') : 'Too few calls to judge yet.'}`);
   }
   const ov = reviews.flatMap(r => [r.overrides.captain, r.overrides.transfers].filter(Boolean));
   if (ov.length) F.push(`Departures from the model: ${ov.length}, net ${sgn(ov.reduce((a, o) => a + o.d, 0))} points. A persistent negative total means judgement overrides are costing points and the bar for overriding should rise; a positive total means the news layer is adding value.`);

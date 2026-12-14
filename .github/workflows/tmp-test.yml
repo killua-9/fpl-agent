@@ -1,0 +1,36 @@
+name: TEMP test news-test
+# TEMP-TEST
+on:
+  push:
+    branches: [news-test]
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node test-execute.mjs && node test-odds.mjs
+      - name: Model with a test team-news file
+        env:
+          FPL_ENTRY: '531300'
+          FPL_LEAGUES: '54818,392003'
+          FPL_ELITE: '100'
+        run: |
+          echo '{"gw":16,"players":[{"name":"Haaland|MCI","play":0.5,"start":0.4,"note":"test"},{"name":"Gabriel|ARS","play":0.95},{"name":"Nobody|XXX","play":0.1}]}' > model/minutes-overrides.json
+          node fpl.mjs
+      - name: Re-review with the new learning step
+        env:
+          FPL_ENTRY: '531300'
+          FPL_LEAGUES: '54818,392003'
+          FPL_REVIEW_FORCE: '1'
+        run: node review.mjs
+      - name: Save outputs
+        run: |
+          mkdir -p tmp-out && cp reports/latest.txt model/params.json model/changelog.md model/lessons.md tmp-out/ && cp reports/history/gw16.json tmp-out/
+          git config user.name "fpl-agent-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f tmp-out && git commit -m "TEMP test output" && git push
