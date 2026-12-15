@@ -6,11 +6,12 @@ Read before every deadline decision.
 
 Regenerated after every review from reports/reviews/.
 
-- Season to date over 7 reviewed gameweek(s): lineup regret 55, captain regret 36, bench points unused 92, transfers net +13.0, minutes-miss cost 0.0.
-- Projection check over the last 6 gameweeks: the fielded side was projected 371.6 and scored 305 (-11.1 a gameweek; below projection in 5 of 6; combined z -2.14). This is systematic, not variance: the projections of the players the model selects are too high. Do not write a shortfall off as variance while this line says systematic, and treat close calls between a selected player and an alternative with extra scepticism.
+- Season to date over 8 reviewed gameweek(s): lineup regret 58, captain regret 50, bench points unused 97, transfers net +5.0, minutes-miss cost 0.0.
+- Projection check over the last 6 gameweeks: the fielded side was projected 367.2 and scored 332 (-5.9 a gameweek; below projection in 4 of 6; combined z -1.16). Within what variance can explain.
 - Departures from the model: 4, net +4.0 points. A persistent negative total means judgement overrides are costing points and the bar for overriding should rise; a positive total means the news layer is adding value.
-- 10+ points left on the bench in 4 of the last 4 gameweeks. Bench spend may be too high, or the XI selection is not trusting bench players who are starting.
-- Calibration in force: GK a 0.01 b 0.99, DEF a 0.3 b 0.83, MID a 0.47 b 0.8, FWD a 0.22 b 0.91; minutes mapping active; ep_next blend 0.2. 
+- Rotation risk at ARS: Konsa GW13, Konsa GW15 got no minutes when the model expected them to play. Discount ARS starters' minutes or demand a higher margin before buying them.
+- 10+ points left on the bench in 3 of the last 4 gameweeks. Bench spend may be too high, or the XI selection is not trusting bench players who are starting.
+- Calibration in force: GK a -0.05 b 1.04, DEF a -0.01 b 0.92, MID a 0.2 b 0.84, FWD a 0.09 b 0.96; minutes mapping active; ep_next blend 0.2. 
 
 ## Reflections
 

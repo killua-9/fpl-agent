@@ -2,6 +2,17 @@
 
 Every learnt parameter change, newest first. Changes are adopted only if they beat the current model on gameweeks they were not fitted on, and move at most a fixed step per review.
 
+## params v8, 2026-12-15 (after GW15)
+
+Validation over 8 gameweeks: tested in date order on 5 gameweeks, squared error 8.87 raw, 8.79 calibrated, 8.7 calibrated with learnt minutes, 8.71 with the settings in use; minutes Brier 0.1845 raw, 0.1386 calibrated, 0.1379 in use.
+
+- GK points calibration a 0->-0.05, b 1->1.04 (n 189)
+- DEF points calibration a 0->-0.01, b 1->0.92 (n 1031)
+- MID points calibration a 0->0.2, b 1->0.84 (n 1392)
+- FWD points calibration a 0->0.09, b 1->0.96 (n 318)
+- minutes calibration knots [[0,0],[0.18,0.44],[0.44,0.72],[0.73,0.86],[0.98,0.96],[1,0.98]]
+- learnt chance of playing now feeds the projections (beat the alternative in date-order testing)
+
 ## params v7, 2026-12-07 (after GW14)
 
 Validation over 7 gameweeks: out-of-sample MAE 1.98 raw vs 1.95 calibrated; minutes Brier 0.1884 vs 0.1424.
