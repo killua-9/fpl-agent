@@ -17,6 +17,16 @@ Regenerated after every review from reports/reviews/.
 
 Written by the deadline agent after each review, newest first. Each entry names what went wrong in its own judgement, the evidence, and the rule it will apply from now on. Rules here are advisory to the judgement layer; they do not change model code.
 
+### GW15 reflection (15 December 2026)
+
+Result: 71 (no hit) against 56.3 projected for the side fielded (plus 1.1 standard deviations, plausibly variance); gameweek average 55; overall rank 2,313,013 to 1,983,946; Mane League 30th to 25th, 93 behind the leader; knockout league 22nd to 18th.
+
+Judgement layer: one free transfer (Rogers to Gibbs-White), the model's best plan (273.5 against 271.1 for rolling; the best hit plan, 272.7, was below the threshold). It returned -8 against a projected +1.4: Rogers scored 10 after his sale, Gibbs-White 2. No news override was made, so there were no departures from the model. The armband followed the arithmetic (Haaland 6.5); he scored 6 (12 with the armband). The hindsight best, N.Jackson (20, projected 3.4 and benched behind Barry at 4.4), was not a credible armband or starting pick at the deadline. Goalkeeper choice followed the projection and was right (Verbruggen 2, Kinsky 0). Bench order was the model's.
+
+Evidence: Van Hecke got no minutes despite starting in the XI; the FINAL check found him unflagged and in predicted line-ups, and a post-review search found no pre-deadline report of an absence, so this was not foreseeable. N.Jackson came on as first autosub and supplied 20 points, so the minutes-miss cost was 0 and the bench order worked as intended. Konsa's 0 minutes (second time, after GW13) again cost nothing from the bench; the automated ARS rotation finding already covers this, and it should weigh in any choice between Konsa and another bench or starting defender. The six-gameweek projection check (combined z -1.16) is not systematic. No defence held three starters, so the GW12 concentration watch was not triggered.
+
+No rule change: decisions were sound and the transfer loss was variance on a marginal move. GW16 is the planned Bench Boost: Konsa's rotation risk makes him the first candidate to replace if the free transfer is best spent on the bench.
+
 ### GW14 reflection (7 December 2026)
 
 Result: 54 (no hit) against 58.4 projected for the side fielded (minus 0.4 standard deviations, variance); gameweek average 48; overall rank 2,572,042 to 2,313,013; Mane League 28th to 30th, 92 behind the leader (gap down from 98).
