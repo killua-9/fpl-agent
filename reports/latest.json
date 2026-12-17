@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T21:49:04.317Z",
+ "generated": "2026-12-17T03:33:28.528Z",
  "entry": 531300,
  "gws": [
   16,
@@ -351,7 +351,7 @@
   }
  ],
  "wildcard": {
-  "value": 281.5,
+  "value": 281.52,
   "out": [
    "Konsa",
    "Kinsky",
@@ -370,10 +370,10 @@
    "Evanilson",
    "Trafford"
   ],
-  "bank": 0.2
+  "bank": 0.1
  },
  "freehit": {
-  "value": 63.62,
+  "value": 63.63,
   "out": [
    "Van Hecke",
    "Barry",
@@ -394,18 +394,18 @@
    "Wirtz",
    "Evanilson"
   ],
-  "bank": 0.6
+  "bank": 0.5
  },
  "best_plan": {
   "n_transfers": 1,
-  "net": 275.5,
+  "net": 275.52,
   "out": [
    "M.Sangaré"
   ],
   "in": [
    "Ødegaard"
   ],
-  "bank": 0.1,
+  "bank": 0,
   "captain": "Haaland",
   "vice": "Hill",
   "armband_value": 6.5
