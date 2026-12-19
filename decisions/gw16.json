@@ -1,0 +1,36 @@
+{
+  "gw": 16,
+  "entry": 531300,
+  "apply": true,
+  "created": "2026-12-19T07:10:27Z",
+  "source": "GW16 FINAL: Bench Boost per chip plan; 1 FT Konsa->Vuskovic (+2.2 to 15-man GW16 total, removes ARS rotation risk; Konsa absent from predicted XIs); C Haaland 7.1 armband",
+  "max_hits": 0,
+  "chip": "bboost",
+  "transfers": [
+    {
+      "out": "Konsa",
+      "in": "Vuskovic|BHA"
+    }
+  ],
+  "starting_xi": [
+    "Verbruggen",
+    "Hill|BOU",
+    "Vuskovic|BHA",
+    "Muharemović",
+    "Gabriel|ARS",
+    "Groß",
+    "Gibbs-White",
+    "Tavernier|BOU",
+    "Barnes|NEW",
+    "Haaland",
+    "N.Jackson"
+  ],
+  "bench": [
+    "Kinsky",
+    "Barry|EVE",
+    "M.Sangaré",
+    "Van Hecke|TOT"
+  ],
+  "captain": "Haaland",
+  "vice": "Hill|BOU"
+}
