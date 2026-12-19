@@ -1,0 +1,18 @@
+{
+  "gw": 16,
+  "decision": "decisions/gw16.json",
+  "applied": true,
+  "chip": "bboost",
+  "at": "2026-12-19T07:10:51.040Z",
+  "log": [
+    "APPLY decisions/gw16.json: GW16, deadline 2026-12-19T11:00:00Z (229 min left)",
+    "Chip: bboost (to be played in this run)",
+    "Free transfers left 1, hits 0, bank after £0.5m",
+    "  OUT Konsa £4.6m  ->  IN Vuskovic £5.6m",
+    "XI: Verbruggen, Hill (V), Vuskovic, Muharemović, Gabriel, Groß, Gibbs-White, Tavernier, Barnes, Haaland (C), N.Jackson",
+    "Bench: Kinsky, Barry, M.Sangaré, Van Hecke",
+    "Transfers confirmed by FPL.",
+    "Verified on FPL: bboost is active for GW16.",
+    "Verified on FPL: squad, XI, bench order and armband match. Bank £0.5m."
+  ]
+}
