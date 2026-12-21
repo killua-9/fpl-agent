@@ -1,7 +1,7 @@
-Generated 2026-12-21T02:41:22.029Z | Hold My Tzoli | overall rank 1450786 | 957 pts
+Generated 2026-12-21T13:06:31.706Z | Hold My Tzoli | overall rank 1450782 | 957 pts
 GW17 deadline 2026-12-26T11:00:00Z | FT 1 (reconstructed; pending transfers already made: 0) bank 0.5 hit 4 | chips wildcard,freehit,3xc | horizon GW17-22
 SQUAD (GW pts proj next | 6GW wtd | eliteEO | fixtures):
-FWD Haaland MCI 15.9/15.7 a100 | 6.3 | 28.4 | 208% | NEWa EVEa TOTH LEEa
+FWD Haaland MCI 15.9/15.7 a100 | 6.5 | 28.6 | 208% | NEWa EVEa TOTH LEEa
 DEF Gabriel ARS 8.3/8.1 a | 4.3 | 22.2 | 31% | CRYa FULa IPSH BREH
 DEF Muharemović LEE 5.4/5.2 a | 4.2 | 21.4 | 83% | AVLa HULa EVEH MCIH
 DEF Hill BOU 5.9/5.8 a | 4.7 | 21.0 | 25% | TOTa CRYa AVLH BHAa
@@ -17,19 +17,19 @@ GK Kinsky TOT 4.5/4.5 a | 3.7 | 17.4 | 2% | BOUH BHAH MCIa FULa
 DEF Van Hecke TOT 5.2/5.1 a100 | 3.5 | 16.8 | 1% | BOUH BHAH MCIa FULa
 MID M.Sangaré BRE 5.2/5.2 a | 3.0 | 14.0 | 0% | IPSa COVa CRYH ARSa
 PLANS by net value (squad 6GW wtd value, less hits, plus value of banked FT):
-1T net 275.4 (val 275.4) bank 1.1: N.Jackson(7.1)->Calvert-Lewin(6.5 eEO80%)
-2T net 274.0 (val 278.0) bank 0.4: N.Jackson(7.1)->Calvert-Lewin(6.5 eEO80%), Kinsky(4.5)->Trafford(5.2 eEO15%)
-0T net 272.8 (val 271.3) bank 0.5: roll
-3T net 272.0 (val 280.0) bank 0.2: N.Jackson(7.1)->Calvert-Lewin(6.5 eEO80%), Kinsky(4.5)->Trafford(5.2 eEO15%), Van Hecke(5.1)->Silva(5.3 eEO70%)
-BEST PLAN XI GW17: Verbruggen 4.7, Hill 4.7, Gabriel 4.3, Vuskovic 4.2, Barnes 4.8, Gibbs-White 4.5, Haaland 6.3, Calvert-Lewin 4.9, Barry 4.5, Groß 4.5, Muharemović 4.2
-C Haaland armband 6.4 | VC Calvert-Lewin 4.9 | bench (autosub order) Kinsky 3.7 (if plays 3.8), Van Hecke 3.5 (if plays 3.8), Tavernier 3.6 (if plays 3.6), M.Sangaré 3.0 (if plays 3.2)
-Current squad GW17 XI proj 57.0 (C Haaland, VC Barnes) vs best plan 58.1
-Captain options by armband value (projection plus vice cover if he does not play): Haaland 6.4 (proj 6.3, plays 98%, vice Calvert-Lewin) eEO208%, Calvert-Lewin 5.1 (proj 4.9, plays 98%, vice Haaland) eEO80%, Barnes 4.9 (proj 4.8, plays 98%, vice Haaland) eEO29%, Verbruggen 4.9 (proj 4.7, plays 98%, vice Haaland) eEO52%
-Current-squad captain options (if no transfers): Haaland 6.4 (proj 6.3, plays 98%, vice Barnes), Barnes 4.9 (proj 4.8, plays 98%, vice Haaland), Verbruggen 4.9 (proj 4.7, plays 98%, vice Haaland)
-CHIPS: TC gain GW17 ~6.4; BB gain GW17 ~13.7; WC 6GW gain vs best plan 7.7; FH GW17 gain 1.0
-WILDCARD SQUAD (6GW wtd 283.1 vs best plan 275.4, bank 0.1): N.Jackson(7.1)->Calvert-Lewin(6.5 eEO80%), Verbruggen(4.7)->Trafford(5.2 eEO15%), Van Hecke(5.1)->Silva(5.3 eEO70%), Vuskovic(5.6)->De Cuyper(5.8 eEO93%), M.Sangaré(5.2)->Gomez(5.0 eEO9%), Gibbs-White(8.0)->Wirtz(8.1 eEO71%), Kinsky(4.5)->Tzolakis(4.7 eEO0%)
-FREE HIT SQUAD GW17 (GW17 value 60.4 vs best plan 59.4, bank 0.2): N.Jackson(7.1)->Calvert-Lewin(6.5 eEO80%), Vuskovic(5.6)->De Cuyper(5.8 eEO93%), Van Hecke(5.1)->Silva(5.3 eEO70%), M.Sangaré(5.2)->Rudoni(5.1 eEO0%), Kinsky(4.5)->Tzolakis(4.7 eEO0%), Tavernier(6.5)->Ødegaard(6.8 eEO18%), Gibbs-White(8.0)->Wirtz(8.1 eEO71%)
-Best TC GW in horizon: GW21 6.5; best BB GW: GW21 14.4; DGW/BGW: GW17 dbl0/blank0 GW18 dbl0/blank0 GW19 dbl0/blank0 GW20 dbl0/blank0 GW21 dbl0/blank0 GW22 dbl0/blank0
+1T net 275.8 (val 275.8) bank 1.1: N.Jackson(7.1)->Calvert-Lewin(6.5 eEO80%)
+2T net 274.4 (val 278.4) bank 0.4: N.Jackson(7.1)->Calvert-Lewin(6.5 eEO80%), Kinsky(4.5)->Trafford(5.2 eEO15%)
+0T net 273.2 (val 271.7) bank 0.5: roll
+3T net 272.4 (val 280.4) bank 0.2: N.Jackson(7.1)->Calvert-Lewin(6.5 eEO80%), Kinsky(4.5)->Trafford(5.2 eEO15%), Van Hecke(5.1)->Silva(5.3 eEO70%)
+BEST PLAN XI GW17: Verbruggen 4.7, Hill 4.7, Gabriel 4.3, Vuskovic 4.2, Barnes 4.8, Gibbs-White 4.5, Haaland 6.5, Calvert-Lewin 4.9, Barry 4.5, Groß 4.5, Muharemović 4.2
+C Haaland armband 6.6 | VC Calvert-Lewin 4.9 | bench (autosub order) Kinsky 3.7 (if plays 3.8), Van Hecke 3.5 (if plays 3.8), Tavernier 3.6 (if plays 3.6), M.Sangaré 3.0 (if plays 3.2)
+Current squad GW17 XI proj 57.4 (C Haaland, VC Barnes) vs best plan 58.5
+Captain options by armband value (projection plus vice cover if he does not play): Haaland 6.6 (proj 6.5, plays 98%, vice Calvert-Lewin) eEO208%, Calvert-Lewin 5.1 (proj 4.9, plays 98%, vice Haaland) eEO80%, Barnes 4.9 (proj 4.8, plays 98%, vice Haaland) eEO29%, Verbruggen 4.9 (proj 4.7, plays 98%, vice Haaland) eEO52%
+Current-squad captain options (if no transfers): Haaland 6.6 (proj 6.5, plays 98%, vice Barnes), Barnes 4.9 (proj 4.8, plays 98%, vice Haaland), Verbruggen 4.9 (proj 4.7, plays 98%, vice Haaland)
+CHIPS: TC gain GW17 ~6.6; BB gain GW17 ~13.7; WC 6GW gain vs best plan 7.7; FH GW17 gain 1.0
+WILDCARD SQUAD (6GW wtd 283.6 vs best plan 275.8, bank 0.1): N.Jackson(7.1)->Calvert-Lewin(6.5 eEO80%), Verbruggen(4.7)->Trafford(5.2 eEO15%), Van Hecke(5.1)->Silva(5.3 eEO70%), Vuskovic(5.6)->De Cuyper(5.8 eEO93%), M.Sangaré(5.2)->Gomez(5.0 eEO9%), Gibbs-White(8.0)->Wirtz(8.1 eEO71%), Kinsky(4.5)->Tzolakis(4.7 eEO0%)
+FREE HIT SQUAD GW17 (GW17 value 60.9 vs best plan 59.8, bank 0.2): N.Jackson(7.1)->Calvert-Lewin(6.5 eEO80%), Vuskovic(5.6)->De Cuyper(5.8 eEO93%), Van Hecke(5.1)->Silva(5.3 eEO70%), M.Sangaré(5.2)->Rudoni(5.1 eEO0%), Kinsky(4.5)->Tzolakis(4.7 eEO0%), Tavernier(6.5)->Ødegaard(6.8 eEO18%), Gibbs-White(8.0)->Wirtz(8.1 eEO71%)
+Best TC GW in horizon: GW17 6.6; best BB GW: GW21 14.4; DGW/BGW: GW17 dbl0/blank0 GW18 dbl0/blank0 GW19 dbl0/blank0 GW20 dbl0/blank0 GW21 dbl0/blank0 GW22 dbl0/blank0
 LEAGUE The Mane 💰 League™ (54818): rank 20/37, 957 pts; leader Pending Moderation 1061 (gap 104)
  threats not owned (current squad): De Cuyper EO86% proj4.6, Wirtz EO57% proj4.5, Evanilson EO51% proj3.5, Calvert-Lewin EO49% proj4.9, Rogers EO46% proj3.4
  threats not owned (after best plan): De Cuyper EO86% proj4.6, Wirtz EO57% proj4.5, Evanilson EO51% proj3.5, Rogers EO46% proj3.4, Calafiori EO41% proj2.8 | plan sells: N.Jackson EO32% | plan buys: Calvert-Lewin EO49%
@@ -44,12 +44,12 @@ Penalty role inherited because the listed taker is unavailable: Gyökeres ARS
 TEAM NEWS: none applied for GW17
 ODDS: 0 of 60 fixtures in the horizon priced from bookmaker odds (football-data.co.uk average odds; 10 Premier League fixtures listed there now), blended at weight 0.5 with the model's ratings. GW17: not yet priced
 Learnt params v8: points calibration GK -0.05+1.04x DEF -0.01+0.92x MID 0.2+0.84x FWD 0.09+0.96x, minutes mapping on, top-end correction off, ep_next blend 0.2. Lessons: model/lessons.md
-Elite sample: top 1000 overall requested, 1000 sampled. Model runtime 6s.
+Elite sample: top 1000 overall requested, 1000 sampled. Model runtime 25s.
 PRICES (pressure = net transfers since last observed change / owners; heuristic, FPL's algorithm is not public)
- changes since previous run (2026-12-20T17:49Z): 12 players; Calvert-Lewin rise 6.4->6.5
- squad and plan: Hill +23.3%, Barry +17.1%, Muharemović +13.5%, Gibbs-White +10.2%, N.Jackson -7.2%, M.Sangaré -5.5%, Verbruggen +4.3%, Van Hecke -4.2%, Gabriel +3.8%, Vuskovic +2.7%, Barnes -2.4%, Groß +1.1%, Tavernier +1.0%, Kinsky +0.8%, Haaland +0.2%, Calvert-Lewin* +0.0% (* = plan buy)
- strongest rise pressure (owned 0.5%+): Emegha +78.6%, Kroupi.Jr +78.1%, Saliba +77.4%, Williams-Barnett +74.4%, Van den Berg +72.2%, Maddison +67.7%
- strongest fall pressure (owned 0.5%+): Janelt -78.9%, Shaw -73.1%, Giles -67.9%, Dunk -61.5%, Solanke -55.2%, E.Le Fée -41.1%
+ changes since previous run (2026-12-21T02:41Z): none
+ squad and plan: Hill +23.4%, Barry +17.0%, Muharemović +13.9%, Gibbs-White +9.8%, N.Jackson -7.2%, M.Sangaré -5.6%, Verbruggen +4.5%, Van Hecke -4.3%, Gabriel +3.9%, Vuskovic +2.8%, Barnes -1.9%, Groß +1.1%, Kinsky +0.8%, Calvert-Lewin* +0.7%, Tavernier +0.6%, Haaland +0.2% (* = plan buy)
+ strongest rise pressure (owned 0.5%+): Emegha +77.5%, Kroupi.Jr +77.4%, Saliba +77.1%, Williams-Barnett +73.8%, Van den Berg +72.8%, Maddison +68.1%
+ strongest fall pressure (owned 0.5%+): Janelt -79.0%, Shaw -73.1%, Giles -68.3%, Dunk -61.8%, Solanke -55.2%, E.Le Fée -43.9%
  calibration from observed changes (pressure measured at the run before the change): rises n145, pressure at previous run: 25th pct 7.5%, median 14.9% | falls n414, pressure at previous run: 25th pct 9.3%, median 15.0%
 BACKTEST GW8,9,10,11,12,13,14,15 | players projected 0.5+: n2615, mean proj 2.38 vs actual 2.63, MAE 2.00, slope 0.70 (above 1 means projections too compressed, below 1 too spread)
  calibration by projection band: 0.5-2: n1139 proj 1.19 actual 1.74 | 2-4: n1163 proj 2.91 actual 3.07 | 4-6: n296 proj 4.68 actual 4.26 | 6-+: n17 proj 6.39 actual 3.65

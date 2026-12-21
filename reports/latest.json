@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T02:41:22.032Z",
+ "generated": "2026-12-21T13:06:31.709Z",
  "entry": 531300,
  "gws": [
   17,
@@ -228,7 +228,7 @@
    "name": "Haaland",
    "sell": 15.7,
    "proj": [
-    6.34,
+    6.55,
     6.39,
     5.88,
     5.33,
@@ -351,7 +351,7 @@
   }
  ],
  "wildcard": {
-  "value": 283.14,
+  "value": 283.56,
   "out": [
    "N.Jackson",
    "Verbruggen",
@@ -373,7 +373,7 @@
   "bank": 0.1
  },
  "freehit": {
-  "value": 60.44,
+  "value": 60.85,
   "out": [
    "N.Jackson",
    "Vuskovic",
@@ -396,7 +396,7 @@
  },
  "best_plan": {
   "n_transfers": 1,
-  "net": 275.43,
+  "net": 275.84,
   "out": [
    "N.Jackson"
   ],
@@ -406,6 +406,6 @@
   "bank": 1.1,
   "captain": "Haaland",
   "vice": "Calvert-Lewin",
-  "armband_value": 6.44
+  "armband_value": 6.65
  }
 }
