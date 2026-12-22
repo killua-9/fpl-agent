@@ -1,0 +1,329 @@
+{
+ "gw": 16,
+ "generated": "2026-12-22T12:45:59.268Z",
+ "chip": "bboost",
+ "points": 96,
+ "hits": 0,
+ "net": 96,
+ "gw_rank": 817196,
+ "overall_rank": 1532813,
+ "prev_overall_rank": 1983946,
+ "average": 68,
+ "highest": 155,
+ "reconcile": "reconciles with FPL",
+ "proj_fielded": 75.9,
+ "actual_fielded": 96,
+ "z": 1.28,
+ "rolling": {
+  "gws": 6,
+  "combined_z": -1.19,
+  "systematic": false
+ },
+ "verdict": "a notable deviation, but plausibly variance",
+ "attribution": {
+  "lineup_regret": 0,
+  "captain_regret": 5,
+  "bench_points": 0,
+  "transfers_net": 5,
+  "minutes_miss_cost": 0
+ },
+ "captain": {
+  "used": 411,
+  "effective": 411,
+  "hindsight_best": 453
+ },
+ "transfers": [
+  {
+   "out": 31,
+   "in": 504,
+   "d": 5,
+   "pd": 2.1899999999999995
+  }
+ ],
+ "overrides": {
+  "captain": null,
+  "transfers": {
+   "model": [
+    [
+     565,
+     15
+    ]
+   ],
+   "used": [
+    [
+     31,
+     504
+    ]
+   ],
+   "d": 5
+  }
+ },
+ "model_view": {
+  "recommended_actual": 83,
+  "recommended_proj": 62.19,
+  "current_actual": 83,
+  "current_proj": 61.41
+ },
+ "players": [
+  {
+   "id": 109,
+   "name": "Verbruggen",
+   "team": "BHA",
+   "pos": "GK",
+   "role": "XI",
+   "proj": 5.3,
+   "p_play": 98,
+   "pts": 8,
+   "mins": 90,
+   "resid": 2.7,
+   "flags": []
+  },
+  {
+   "id": 60,
+   "name": "Hill",
+   "team": "BOU",
+   "pos": "DEF",
+   "role": "XI",
+   "proj": 5.6,
+   "p_play": 98,
+   "pts": 5,
+   "mins": 90,
+   "resid": -0.6,
+   "flags": []
+  },
+  {
+   "id": 504,
+   "name": "Vuskovic",
+   "team": "BHA",
+   "pos": "DEF",
+   "role": "XI",
+   "proj": 5.1,
+   "p_play": 98,
+   "pts": 6,
+   "mins": 90,
+   "resid": 0.9,
+   "flags": []
+  },
+  {
+   "id": 334,
+   "name": "Muharemović",
+   "team": "LEE",
+   "pos": "DEF",
+   "role": "XI",
+   "proj": 4.8,
+   "p_play": 98,
+   "pts": 6,
+   "mins": 90,
+   "resid": 1.2,
+   "flags": []
+  },
+  {
+   "id": 4,
+   "name": "Gabriel",
+   "team": "ARS",
+   "pos": "DEF",
+   "role": "XI",
+   "proj": 4.7,
+   "p_play": 98,
+   "pts": 3,
+   "mins": 90,
+   "resid": -1.7,
+   "flags": []
+  },
+  {
+   "id": 124,
+   "name": "Groß",
+   "team": "BHA",
+   "pos": "MID",
+   "role": "XI",
+   "proj": 5.2,
+   "p_play": 98,
+   "pts": 8,
+   "mins": 90,
+   "resid": 2.8,
+   "flags": []
+  },
+  {
+   "id": 480,
+   "name": "Gibbs-White",
+   "team": "NFO",
+   "pos": "MID",
+   "role": "XI",
+   "proj": 4.5,
+   "p_play": 98,
+   "pts": 2,
+   "mins": 90,
+   "resid": -2.5,
+   "flags": [
+    "blank"
+   ]
+  },
+  {
+   "id": 68,
+   "name": "Tavernier",
+   "team": "BOU",
+   "pos": "MID",
+   "role": "XI",
+   "proj": 4.5,
+   "p_play": 92,
+   "pts": 3,
+   "mins": 80,
+   "resid": -1.5,
+   "flags": []
+  },
+  {
+   "id": 453,
+   "name": "Barnes",
+   "team": "NEW",
+   "pos": "MID",
+   "role": "XI",
+   "proj": 4.3,
+   "p_play": 98,
+   "pts": 18,
+   "mins": 90,
+   "resid": 13.7,
+   "flags": [
+    "haul"
+   ]
+  },
+  {
+   "id": 411,
+   "name": "Haaland",
+   "team": "MCI",
+   "pos": "FWD",
+   "role": "C",
+   "proj": 7,
+   "p_play": 98,
+   "pts": 13,
+   "mins": 90,
+   "resid": 6,
+   "flags": [
+    "haul"
+   ]
+  },
+  {
+   "id": 166,
+   "name": "N.Jackson",
+   "team": "AVL",
+   "pos": "FWD",
+   "role": "XI",
+   "proj": 4.4,
+   "p_play": 98,
+   "pts": 2,
+   "mins": 87,
+   "resid": -2.4,
+   "flags": []
+  },
+  {
+   "id": 496,
+   "name": "Kinsky",
+   "team": "TOT",
+   "pos": "GK",
+   "role": "bench",
+   "proj": 3.4,
+   "p_play": 98,
+   "pts": 2,
+   "mins": 90,
+   "resid": -1.4,
+   "flags": []
+  },
+  {
+   "id": 249,
+   "name": "Barry",
+   "team": "EVE",
+   "pos": "FWD",
+   "role": "bench",
+   "proj": 4,
+   "p_play": 98,
+   "pts": 2,
+   "mins": 90,
+   "resid": -2,
+   "flags": []
+  },
+  {
+   "id": 565,
+   "name": "M.Sangaré",
+   "team": "BRE",
+   "pos": "MID",
+   "role": "bench",
+   "proj": 3,
+   "p_play": 93,
+   "pts": 2,
+   "mins": 62,
+   "resid": -1,
+   "flags": []
+  },
+  {
+   "id": 112,
+   "name": "Van Hecke",
+   "team": "TOT",
+   "pos": "DEF",
+   "role": "bench",
+   "proj": 2.9,
+   "p_play": 88,
+   "pts": 3,
+   "mins": 90,
+   "resid": 0.1,
+   "flags": []
+  },
+  {
+   "id": 31,
+   "name": "Konsa",
+   "team": "ARS",
+   "pos": "DEF",
+   "role": "sold",
+   "proj": 2.9,
+   "p_play": 79,
+   "pts": 1,
+   "mins": 90,
+   "resid": -1.9,
+   "flags": []
+  },
+  {
+   "id": 15,
+   "name": "Ødegaard",
+   "team": "ARS",
+   "pos": "MID",
+   "role": "model buy",
+   "proj": 4.8,
+   "p_play": 98,
+   "pts": 2,
+   "mins": 82,
+   "resid": -2.7,
+   "flags": [
+    "blank"
+   ]
+  }
+ ],
+ "leagues": [
+  {
+   "id": 54818,
+   "name": "The Mane 💰 League™",
+   "rank": 22,
+   "last": 25,
+   "gw": 96,
+   "leader": "Pending Moderation",
+   "gap": 104,
+   "best": "Pending Moderation",
+   "bestPts": 119
+  },
+  {
+   "id": 392003,
+   "name": "MANE LEAGUE🤑 🥊KNOCK OUT🥊",
+   "rank": 15,
+   "last": 18,
+   "gw": 96,
+   "leader": "Pending Moderation",
+   "gap": 104,
+   "best": "Pending Moderation",
+   "bestPts": 119
+  }
+ ],
+ "variance_model": {
+  "c0": 3.36,
+  "c1": 2.05,
+  "n": 2941,
+  "bias": 0.25,
+  "fitted": true
+ }
+}

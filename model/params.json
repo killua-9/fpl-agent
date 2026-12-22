@@ -1,16 +1,16 @@
 {
- "version": 8,
- "updated": "2026-12-15T17:03:23.825Z",
+ "version": 9,
+ "updated": "2026-12-22T12:45:59.301Z",
  "validation": {
-  "gws": 8,
-  "tested": 5,
-  "mse_base": 8.87,
-  "mse_cal": 8.79,
-  "mse_cal_minutes": 8.7,
-  "mse_in_use": 8.71,
-  "brier_base": 0.1845,
-  "brier_cal": 0.1386,
-  "brier_in_use": 0.1379,
+  "gws": 9,
+  "tested": 6,
+  "mse_base": 8.78,
+  "mse_cal": 8.72,
+  "mse_cal_minutes": 8.62,
+  "mse_in_use": 8.57,
+  "brier_base": 0.1841,
+  "brier_cal": 0.1378,
+  "brier_in_use": 0.1372,
   "minutes_in_ep": true,
   "points_ok": true,
   "points_keep": true,
@@ -21,111 +21,111 @@
  "evidence": {
   "points": {
    "1": {
-    "a": -0.05,
-    "b": 1.04,
-    "n": 189,
-    "ols_a": -0.57,
-    "ols_b": 1.16
+    "a": -0.07,
+    "b": 1.03,
+    "n": 213,
+    "ols_a": -0.49,
+    "ols_b": 1.1
    },
    "2": {
-    "a": -0.01,
-    "b": 0.92,
-    "n": 1031,
-    "ols_a": 0.09,
-    "ols_b": 0.88
+    "a": -0.06,
+    "b": 0.95,
+    "n": 1167,
+    "ols_a": -0.03,
+    "ols_b": 0.92
    },
    "3": {
-    "a": 0.2,
-    "b": 0.84,
-    "n": 1392,
-    "ols_a": 0.45,
-    "ols_b": 0.77
+    "a": 0.18,
+    "b": 0.87,
+    "n": 1578,
+    "ols_a": 0.37,
+    "ols_b": 0.81
    },
    "4": {
-    "a": 0.09,
-    "b": 0.96,
-    "n": 318,
-    "ols_a": 0.46,
-    "ols_b": 0.88
+    "a": 0.07,
+    "b": 0.97,
+    "n": 359,
+    "ols_a": 0.3,
+    "ols_b": 0.92
    }
   },
   "minutes": [
    {
     "band": "0-0.3",
-    "n": 900,
-    "pred": 0.18,
+    "n": 1009,
+    "pred": 0.17,
     "obs": 0.45,
     "adj": 0.44
    },
    {
     "band": "0.3-0.6",
-    "n": 761,
+    "n": 864,
     "pred": 0.44,
     "obs": 0.73,
     "adj": 0.72
    },
    {
     "band": "0.6-0.85",
-    "n": 568,
+    "n": 647,
     "pred": 0.73,
-    "obs": 0.86,
+    "obs": 0.87,
     "adj": 0.86
    },
    {
     "band": "0.85-1",
-    "n": 1031,
+    "n": 1150,
     "pred": 0.98,
     "obs": 0.96,
     "adj": 0.96
    }
   ],
   "blend": {
-   "alpha": 0.2,
-   "n": 2125,
-   "ols": 0.19
+   "alpha": 0.21,
+   "n": 2474,
+   "ols": 0.22
   },
   "top": {
    "tried": [
     {
      "lam": 0,
-     "mse": 11.41
+     "mse": 11.69
     },
     {
      "lam": 0.5,
-     "mse": 11.37
+     "mse": 11.62
     },
     {
      "lam": 2,
-     "mse": 11.35
+     "mse": 11.6
     }
    ],
-   "mse_none": 11.34,
-   "n": 478,
+   "mse_none": 11.59,
+   "n": 625,
    "lam": null,
    "reason": "does not beat no correction out of sample"
   },
   "odds": {
    "w": 0.5,
-   "n": 0,
-   "reason": "needs 30 priced, finished fixtures, has 0"
+   "n": 10,
+   "reason": "needs 30 priced, finished fixtures, has 10"
   }
  },
  "calib": {
   "1": {
-   "a": -0.05,
-   "b": 1.04
+   "a": -0.07,
+   "b": 1.03
   },
   "2": {
-   "a": -0.01,
-   "b": 0.92
+   "a": -0.06,
+   "b": 0.95
   },
   "3": {
-   "a": 0.2,
-   "b": 0.84
+   "a": 0.18,
+   "b": 0.87
   },
   "4": {
-   "a": 0.09,
-   "b": 0.96
+   "a": 0.07,
+   "b": 0.97
   }
  },
  "minutes": [
@@ -134,7 +134,7 @@
    0
   ],
   [
-   0.18,
+   0.17,
    0.44
   ],
   [
@@ -156,14 +156,14 @@
  ],
  "minutes_in_ep": true,
  "top": null,
- "ep_blend": 0.2,
+ "ep_blend": 0.21,
  "odds_w": 0.5,
  "changes": [
-  "GK points calibration a 0->-0.05, b 1->1.04 (n 189)",
-  "DEF points calibration a 0->-0.01, b 1->0.92 (n 1031)",
-  "MID points calibration a 0->0.2, b 1->0.84 (n 1392)",
-  "FWD points calibration a 0->0.09, b 1->0.96 (n 318)",
-  "minutes calibration knots [[0,0],[0.18,0.44],[0.44,0.72],[0.73,0.86],[0.98,0.96],[1,0.98]]",
-  "learnt chance of playing now feeds the projections (beat the alternative in date-order testing)"
+  "GK points calibration a -0.05->-0.07, b 1.04->1.03 (n 213)",
+  "DEF points calibration a -0.01->-0.06, b 0.92->0.95 (n 1167)",
+  "MID points calibration a 0.2->0.18, b 0.84->0.87 (n 1578)",
+  "FWD points calibration a 0.09->0.07, b 0.96->0.97 (n 359)",
+  "minutes calibration knots [[0,0],[0.17,0.44],[0.44,0.72],[0.73,0.86],[0.98,0.96],[1,0.98]]",
+  "ep_next blend weight 0.2->0.21 (least squares 0.22, n 2474)"
  ]
 }

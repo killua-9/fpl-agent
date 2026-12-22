@@ -2,6 +2,17 @@
 
 Every learnt parameter change, newest first. Changes are adopted only if they beat the current model on gameweeks they were not fitted on, and move at most a fixed step per review.
 
+## params v9, 2026-12-22 (after GW16)
+
+Validation over 9 gameweeks: tested in date order on 6 gameweeks, squared error 8.78 raw, 8.72 calibrated, 8.62 calibrated with learnt minutes, 8.57 with the settings in use; minutes Brier 0.1841 raw, 0.1378 calibrated, 0.1372 in use.
+
+- GK points calibration a -0.05->-0.07, b 1.04->1.03 (n 213)
+- DEF points calibration a -0.01->-0.06, b 0.92->0.95 (n 1167)
+- MID points calibration a 0.2->0.18, b 0.84->0.87 (n 1578)
+- FWD points calibration a 0.09->0.07, b 0.96->0.97 (n 359)
+- minutes calibration knots [[0,0],[0.17,0.44],[0.44,0.72],[0.73,0.86],[0.98,0.96],[1,0.98]]
+- ep_next blend weight 0.2->0.21 (least squares 0.22, n 2474)
+
 ## params v8, 2026-12-15 (after GW15)
 
 Validation over 8 gameweeks: tested in date order on 5 gameweeks, squared error 8.87 raw, 8.79 calibrated, 8.7 calibrated with learnt minutes, 8.71 with the settings in use; minutes Brier 0.1845 raw, 0.1386 calibrated, 0.1379 in use.

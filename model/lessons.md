@@ -6,12 +6,12 @@ Read before every deadline decision.
 
 Regenerated after every review from reports/reviews/.
 
-- Season to date over 8 reviewed gameweek(s): lineup regret 58, captain regret 50, bench points unused 97, transfers net +5.0, minutes-miss cost 0.0.
-- Projection check over the last 6 gameweeks: the fielded side was projected 367.2 and scored 332 (-5.9 a gameweek; below projection in 4 of 6; combined z -1.16). Within what variance can explain.
-- Departures from the model: 4, net +4.0 points. A persistent negative total means judgement overrides are costing points and the bar for overriding should rise; a positive total means the news layer is adding value.
+- Season to date over 9 reviewed gameweek(s): lineup regret 58, captain regret 55, bench points unused 97, transfers net +10.0, minutes-miss cost 0.0.
+- Projection check over the last 6 gameweeks: the fielded side was projected 377.7 and scored 345 (-5.5 a gameweek; below projection in 4 of 6; combined z -1.19). Within what variance can explain.
+- Departures from the model: 5, net +9.0 points. A persistent negative total means judgement overrides are costing points and the bar for overriding should rise; a positive total means the news layer is adding value.
 - Rotation risk at ARS: Konsa GW13, Konsa GW15 got no minutes when the model expected them to play. Discount ARS starters' minutes or demand a higher margin before buying them.
-- 10+ points left on the bench in 3 of the last 4 gameweeks. Bench spend may be too high, or the XI selection is not trusting bench players who are starting.
-- Calibration in force: GK a -0.05 b 1.04, DEF a -0.01 b 0.92, MID a 0.2 b 0.84, FWD a 0.09 b 0.96; minutes mapping active; ep_next blend 0.2. 
+- 10+ points left on the bench in 2 of the last 4 gameweeks. Bench spend may be too high, or the XI selection is not trusting bench players who are starting.
+- Calibration in force: GK a -0.07 b 1.03, DEF a -0.06 b 0.95, MID a 0.18 b 0.87, FWD a 0.07 b 0.97; minutes mapping active; ep_next blend 0.21. 
 
 ## Reflections
 
