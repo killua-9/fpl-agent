@@ -17,6 +17,16 @@ Regenerated after every review from reports/reviews/.
 
 Written by the deadline agent after each review, newest first. Each entry names what went wrong in its own judgement, the evidence, and the rule it will apply from now on. Rules here are advisory to the judgement layer; they do not change model code.
 
+### GW16 reflection (22 December 2026)
+
+Result: 96 with the Bench Boost (no hit) against 75.9 projected for the side fielded (plus 1.3 standard deviations, plausibly variance); gameweek average 68; overall rank 1,983,946 to 1,532,813; Mane League 25th to 22nd, 104 behind the leader (gap up from 93, as the leader scored 119); knockout league 18th to 15th.
+
+Judgement layer: the planned Bench Boost was played and verified. The one free transfer departed from the model's last view (M.Sangaré to Ødegaard) and went Konsa to Vuskovic, because in a Bench Boost week the 15-player total is what scores (+2.2 on that total) and Konsa was missing from predicted line-ups after two blank-minute weeks at Arsenal. Vuskovic scored 6 and Konsa 1, so the transfer returned +5; the model's alternative would have returned 0 (Ødegaard 2, Sangaré 2). The model's own recommended XI would have scored 83 against our 96. The armband followed the arithmetic (Haaland 7.0); he scored 13 (26 with the armband). The hindsight best, Barnes (18, projected 4.3), was not a credible armband pick. The bench scored 9, all of it counted.
+
+Evidence: the Konsa minutes call was wrong in itself (he played 90 minutes), so the gain came from Vuskovic's clean-sheet return rather than from the rotation read; the 15-player arithmetic alone justified the move. Every one of the 15 played, which is what a Bench Boost needs. The six-gameweek projection check (combined z -1.19) is not systematic, and departures from the model now total +9 over 5.
+
+No rule change: decisions were sound and followed the chip plan. Arsenal rotation remains an automated watch item, but Konsa's 90 minutes this week weakens it; weigh it only alongside predicted line-ups. GW17 is the planned Wildcard: build from the WILDCARD SQUAD line, favour nailed starters, and keep no more than two starters from one defence.
+
 ### GW15 reflection (15 December 2026)
 
 Result: 71 (no hit) against 56.3 projected for the side fielded (plus 1.1 standard deviations, plausibly variance); gameweek average 55; overall rank 2,313,013 to 1,983,946; Mane League 30th to 25th, 93 behind the leader; knockout league 22nd to 18th.
