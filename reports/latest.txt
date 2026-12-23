@@ -1,4 +1,4 @@
-Generated 2026-12-23T03:39:56.153Z | Hold My Tzoli | overall rank 1532811 | 959 pts
+Generated 2026-12-23T12:24:20.498Z | Hold My Tzoli | overall rank 1532811 | 959 pts
 GW17 deadline 2026-12-26T11:00:00Z | FT 1 (reconstructed; pending transfers already made: 0) bank 0.5 hit 4 | chips wildcard,freehit,3xc | horizon GW17-22
 SQUAD (GW pts proj next | 6GW wtd | eliteEO | fixtures):
 FWD Haaland MCI 15.9/15.7 a100 | 6.6 | 28.8 | 207% | NEWa EVEa TOTH LEEa
@@ -46,10 +46,10 @@ ODDS: 0 of 60 fixtures in the horizon priced from bookmaker odds (football-data.
 Learnt params v9: points calibration GK -0.07+1.03x DEF -0.06+0.95x MID 0.18+0.87x FWD 0.07+0.97x, minutes mapping on, top-end correction off, ep_next blend 0.21. Lessons: model/lessons.md
 Elite sample: top 1000 overall requested, 1000 sampled. Model runtime 7s.
 PRICES (pressure = net transfers since last observed change / owners; heuristic, FPL's algorithm is not public)
- changes since previous run (2026-12-22T19:56Z): 15 players; N.Jackson fall 7.1->7.0, Hill rise 5.9->6.0, Muharemović rise 5.4->5.5, Barnes rise 6.5->6.6
- squad and plan: Barry +16.8%, Trafford* +9.3%, Gibbs-White +7.9%, M.Sangaré -6.2%, Van Hecke -5.5%, Gabriel +4.6%, Vuskovic +3.6%, Tavernier -2.0%, Groß +1.4%, Verbruggen +0.5%, Kinsky +0.5%, Haaland +0.3%, Hill +0.0%, Muharemović +0.0%, Barnes +0.0%, N.Jackson +0.0% (* = plan buy)
- strongest rise pressure (owned 0.5%+): Williams-Barnett +83.4%, Emegha +81.6%, Van den Berg +77.4%, Saliba +76.6%, Kroupi.Jr +72.7%, Elvedi +70.3%
- strongest fall pressure (owned 0.5%+): Janelt -79.9%, Shaw -73.2%, Giles -70.4%, Solanke -56.0%, E.Le Fée -45.3%, Mainoo -41.2%
+ changes since previous run (2026-12-23T03:39Z): none
+ squad and plan: Barry +16.9%, Trafford* +9.4%, Gibbs-White +7.7%, M.Sangaré -6.2%, Van Hecke -5.6%, Gabriel +4.6%, Vuskovic +3.7%, Tavernier -2.5%, Groß +1.5%, Verbruggen +0.6%, Kinsky +0.4%, Haaland +0.3%, Muharemović +0.2%, N.Jackson -0.2%, Barnes +0.2%, Hill +0.0% (* = plan buy)
+ strongest rise pressure (owned 0.5%+): Williams-Barnett +82.9%, Emegha +80.6%, Van den Berg +78.0%, Saliba +76.5%, Kroupi.Jr +72.3%, Elvedi +70.7%
+ strongest fall pressure (owned 0.5%+): Janelt -79.9%, Shaw -73.2%, Giles -70.7%, Solanke -56.1%, E.Le Fée -45.4%, Castagne -43.9%
  calibration from observed changes (pressure measured at the run before the change): rises n153, pressure at previous run: 25th pct 7.5%, median 15.2% | falls n426, pressure at previous run: 25th pct 9.3%, median 15.0%
 BACKTEST GW8,9,10,11,12,13,14,15,16 | players projected 0.5+: n2941, mean proj 2.38 vs actual 2.63, MAE 1.99, slope 0.73 (above 1 means projections too compressed, below 1 too spread)
  calibration by projection band: 0.5-2: n1287 proj 1.19 actual 1.72 | 2-4: n1297 proj 2.90 actual 3.08 | 4-6: n337 proj 4.68 actual 4.29 | 6-+: n20 proj 6.41 actual 4.40
