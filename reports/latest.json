@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T12:24:20.500Z",
+ "generated": "2026-12-23T19:37:47.359Z",
  "entry": 531300,
  "gws": [
   17,
@@ -165,12 +165,12 @@
    "name": "Gibbs-White",
    "sell": 8,
    "proj": [
-    4.69,
-    4.25,
-    4.82,
     4.68,
-    3.84,
-    4.38
+    4.23,
+    4.8,
+    4.66,
+    3.82,
+    4.36
    ],
    "p_play": [
     0.98,
@@ -373,14 +373,14 @@
   "bank": 0
  },
  "freehit": {
-  "value": 62.27,
+  "value": 62.23,
   "out": [
    "N.Jackson",
    "Vuskovic",
-   "M.Sangaré",
    "Kinsky",
    "Van Hecke",
    "Tavernier",
+   "M.Sangaré",
    "Muharemović",
    "Groß",
    "Gabriel",
@@ -389,10 +389,10 @@
   "in": [
    "Calvert-Lewin",
    "De Cuyper",
-   "Rudoni",
    "Tzolakis",
    "Silva",
    "Ødegaard",
+   "Rudoni",
    "Jacquet",
    "Gomez",
    "Hall",
@@ -402,7 +402,7 @@
  },
  "best_plan": {
   "n_transfers": 1,
-  "net": 280.53,
+  "net": 280.46,
   "out": [
    "Verbruggen"
   ],
