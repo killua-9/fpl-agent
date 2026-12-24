@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T19:37:47.359Z",
+ "generated": "2026-12-24T03:43:06.970Z",
  "entry": 531300,
  "gws": [
   17,
@@ -291,7 +291,7 @@
    "name": "Barry",
    "sell": 5.6,
    "proj": [
-    4.53,
+    4.59,
     4.31,
     3.77,
     4.52,
@@ -312,7 +312,7 @@
    "name": "M.Sangaré",
    "sell": 5.2,
    "proj": [
-    3.04,
+    3.09,
     3.08,
     3.41,
     2.78,
@@ -351,15 +351,14 @@
   }
  ],
  "wildcard": {
-  "value": 287.85,
+  "value": 287.53,
   "out": [
    "Verbruggen",
    "N.Jackson",
    "Van Hecke",
    "Vuskovic",
    "M.Sangaré",
-   "Gibbs-White",
-   "Kinsky"
+   "Gibbs-White"
   ],
   "in": [
    "Trafford",
@@ -367,19 +366,18 @@
    "Silva",
    "De Cuyper",
    "Gomez",
-   "Wirtz",
-   "Tzolakis"
+   "Wirtz"
   ],
-  "bank": 0
+  "bank": 0.1
  },
  "freehit": {
-  "value": 62.23,
+  "value": 62.35,
   "out": [
    "N.Jackson",
    "Vuskovic",
    "Kinsky",
-   "Van Hecke",
    "Tavernier",
+   "Van Hecke",
    "M.Sangaré",
    "Muharemović",
    "Groß",
@@ -389,20 +387,20 @@
   "in": [
    "Calvert-Lewin",
    "De Cuyper",
-   "Tzolakis",
+   "Trafford",
+   "O.Dango",
    "Silva",
-   "Ødegaard",
    "Rudoni",
    "Jacquet",
    "Gomez",
    "Hall",
    "B.Fernandes"
   ],
-  "bank": 0.2
+  "bank": 0
  },
  "best_plan": {
   "n_transfers": 1,
-  "net": 280.46,
+  "net": 280.53,
   "out": [
    "Verbruggen"
   ],
