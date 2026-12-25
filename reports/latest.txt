@@ -1,4 +1,4 @@
-Generated 2026-12-25T12:18:47.898Z | Hold My Tzoli | overall rank 1532815 | 959 pts
+Generated 2026-12-25T19:21:35.222Z | Hold My Tzoli | overall rank 1532812 | 959 pts
 GW17 deadline 2026-12-26T11:00:00Z | FT 1 (reconstructed; pending transfers already made: 0) bank 0.5 hit 4 | chips wildcard,freehit,3xc | horizon GW17-22
 SQUAD (GW pts proj next | 6GW wtd | eliteEO | fixtures):
 FWD Haaland MCI 15.9/15.7 a100 | 6.7 | 28.9 | 207% | NEWa EVEa TOTH LEEa
@@ -44,12 +44,12 @@ Penalty role inherited because the listed taker is unavailable: Gyökeres ARS, N
 TEAM NEWS: none applied for GW17
 ODDS: 10 of 60 fixtures in the horizon priced from bookmaker odds (football-data.co.uk average odds; 10 Premier League fixtures listed there now), blended at weight 0.5 with the model's ratings. GW17: AVL-LEE 1.5-1.2 (model 1.36-1.36), EVE-SUN 1.5-0.9 (model 1.53-1.37), FUL-BHA 1.1-1.65 (model 1.37-1.83), IPS-BRE 1.1-1.9 (model 1.4-1.94), TOT-BOU 1.55-1.3 (model 1.38-1.29), HUL-LIV 1.05-2.1 (model 1.12-1.61), NEW-MCI 1.3-1.9 (model 1.24-1.76), COV-CHE 1.15-2.05 (model 1.39-1.53), MUN-NFO 1.7-1.3 (model 1.79-1.82), CRY-ARS 0.9-2.2 (model 1.18-2.08)
 Learnt params v9: points calibration GK -0.07+1.03x DEF -0.06+0.95x MID 0.18+0.87x FWD 0.07+0.97x, minutes mapping on, top-end correction off, ep_next blend 0.21. Lessons: model/lessons.md
-Elite sample: top 1000 overall requested, 1000 sampled. Model runtime 8s.
+Elite sample: top 1000 overall requested, 1000 sampled. Model runtime 16s.
 PRICES (pressure = net transfers since last observed change / owners; heuristic, FPL's algorithm is not public)
- changes since previous run (2026-12-25T03:23Z): none
- squad and plan: Barry +17.3%, Van Hecke -6.7%, M.Sangaré -6.7%, Gibbs-White +6.0%, Tavernier -5.9%, Gabriel +5.1%, Vuskovic +4.3%, Silva* +3.4%, Muharemović +1.8%, N.Jackson -1.7%, Groß +1.7%, Barnes +1.3%, Verbruggen +1.2%, Haaland +0.3%, Kinsky +0.1%, Hill -0.0% (* = plan buy)
- strongest rise pressure (owned 0.5%+): Williams-Barnett +82.4%, Van den Berg +81.8%, Saliba +76.6%, Emegha +73.7%, Maddison +70.7%, Kroupi.Jr +69.4%
- strongest fall pressure (owned 0.5%+): Janelt -86.4%, Giles -76.6%, Shaw -73.3%, Solanke -56.5%, Okafor -48.2%, E.Le Fée -46.5%
+ changes since previous run (2026-12-25T12:18Z): none
+ squad and plan: Barry +17.5%, Tavernier -7.4%, Van Hecke -7.2%, M.Sangaré -6.8%, Gibbs-White +5.4%, Gabriel +5.3%, Vuskovic +4.5%, Silva* +3.6%, Muharemović +2.3%, N.Jackson -2.2%, Groß +1.8%, Barnes +1.6%, Verbruggen +1.4%, Haaland +0.3%, Hill -0.1%, Kinsky -0.0% (* = plan buy)
+ strongest rise pressure (owned 0.5%+): Van den Berg +83.5%, Williams-Barnett +82.2%, Saliba +76.6%, Emegha +71.4%, Maddison +71.2%, Madueke +68.9%
+ strongest fall pressure (owned 0.5%+): Janelt -86.5%, Giles -77.1%, Shaw -73.4%, Solanke -56.7%, Okafor -50.7%, E.Le Fée -46.9%
  calibration from observed changes (pressure measured at the run before the change): rises n154, pressure at previous run: 25th pct 7.5%, median 15.3% | falls n433, pressure at previous run: 25th pct 9.3%, median 15.0%
 BACKTEST GW8,9,10,11,12,13,14,15,16 | players projected 0.5+: n2941, mean proj 2.38 vs actual 2.63, MAE 1.99, slope 0.73 (above 1 means projections too compressed, below 1 too spread)
  calibration by projection band: 0.5-2: n1287 proj 1.19 actual 1.72 | 2-4: n1297 proj 2.90 actual 3.08 | 4-6: n337 proj 4.68 actual 4.29 | 6-+: n20 proj 6.41 actual 4.40
