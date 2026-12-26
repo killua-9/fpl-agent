@@ -1,0 +1,21 @@
+{
+  "gw": 17,
+  "entry": 531300,
+  "apply": true,
+  "created": "2026-12-26T07:11:26Z",
+  "source": "GW17 FINAL: Wildcard per chip plan, model WILDCARD SQUAD (6GW 286.8 vs 279.6 best plan); all incoming predicted to start; C Haaland 6.4 armband (rest-risk override applied), VC Barnes",
+  "max_hits": 0,
+  "chip": "wildcard",
+  "transfers": [
+    {"out": "Verbruggen", "in": "Trafford|LEE"},
+    {"out": "N.Jackson", "in": "Calvert-Lewin|LEE"},
+    {"out": "Van Hecke", "in": "Silva|BOU"},
+    {"out": "Vuskovic", "in": "De Cuyper|BHA"},
+    {"out": "Gibbs-White", "in": "Wirtz|LIV"},
+    {"out": "M.Sangaré", "in": "Gomez|BHA"}
+  ],
+  "starting_xi": ["Trafford|LEE", "Gabriel|ARS", "De Cuyper|BHA", "Hill|BOU", "Muharemović", "Barnes|NEW", "Wirtz|LIV", "Groß", "Haaland", "Calvert-Lewin|LEE", "Barry|EVE"],
+  "bench": ["Kinsky", "Silva|BOU", "Tavernier|BOU", "Gomez|BHA"],
+  "captain": "Haaland",
+  "vice": "Barnes|NEW"
+}
