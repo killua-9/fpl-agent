@@ -1,0 +1,23 @@
+{
+  "gw": 17,
+  "decision": "decisions/gw17.json",
+  "applied": true,
+  "chip": "wildcard",
+  "at": "2026-12-26T07:11:45.832Z",
+  "log": [
+    "APPLY decisions/gw17.json: GW17, deadline 2026-12-26T11:00:00Z (228 min left)",
+    "Chip: wildcard (to be played in this run)",
+    "Free transfers left unlimited, hits 0, bank after £0.1m",
+    "  OUT Verbruggen £4.7m  ->  IN Trafford £5.2m",
+    "  OUT N.Jackson £7.0m  ->  IN Calvert-Lewin £6.5m",
+    "  OUT Van Hecke £5.1m  ->  IN Silva £5.3m",
+    "  OUT Vuskovic £5.6m  ->  IN De Cuyper £5.8m",
+    "  OUT Gibbs-White £8.0m  ->  IN Wirtz £8.1m",
+    "  OUT M.Sangaré £5.2m  ->  IN Gomez £5.1m",
+    "XI: Trafford, Gabriel, De Cuyper, Hill, Muharemović, Barnes (V), Wirtz, Groß, Haaland (C), Calvert-Lewin, Barry",
+    "Bench: Kinsky, Silva, Tavernier, Gomez",
+    "Transfers confirmed by FPL.",
+    "Verified on FPL: wildcard is active for GW17.",
+    "Verified on FPL: squad, XI, bench order and armband match. Bank £0.1m."
+  ]
+}
