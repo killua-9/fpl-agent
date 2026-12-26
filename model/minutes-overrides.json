@@ -1,6 +1,14 @@
 {
   "note": "Written by the deadline agent in FINAL runs from team news: for named players, the chance of any minutes (play) and optionally of starting (start) in the coming gameweek. Applied to that gameweek only; the weekly review scores these calls against the model's own estimate.",
-  "gw": 16,
-  "updated": "2026-12-19T07:10:27Z",
-  "players": []
+  "gw": 17,
+  "updated": "2026-12-26T07:10:39Z",
+  "players": [
+    {
+      "name": "Haaland|MCI",
+      "play": 0.93,
+      "start": 0.8,
+      "note": "Maresca (23 Dec): 'we need to think about giving him some rest', match not named; predicted XIs still have him starting at Newcastle",
+      "source": "https://britbrief.co.uk/sports/football/maresca-hints-haaland-could-be-rested-for-newcastle-clash.html"
+    }
+  ]
 }
