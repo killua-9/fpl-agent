@@ -6,12 +6,12 @@ Read before every deadline decision.
 
 Regenerated after every review from reports/reviews/.
 
-- Season to date over 9 reviewed gameweek(s): lineup regret 58, captain regret 55, bench points unused 97, transfers net +10.0, minutes-miss cost 0.0.
-- Projection check over the last 6 gameweeks: the fielded side was projected 377.7 and scored 345 (-5.5 a gameweek; below projection in 4 of 6; combined z -1.19). Within what variance can explain.
-- Departures from the model: 5, net +9.0 points. A persistent negative total means judgement overrides are costing points and the bar for overriding should rise; a positive total means the news layer is adding value.
-- Rotation risk at ARS: Konsa GW13, Konsa GW15 got no minutes when the model expected them to play. Discount ARS starters' minutes or demand a higher margin before buying them.
+- Season to date over 10 reviewed gameweek(s): lineup regret 68, captain regret 55, bench points unused 113, transfers net -7.0, minutes-miss cost 0.0.
+- Projection check over the last 6 gameweeks: the fielded side was projected 368.9 and scored 364 (-0.8 a gameweek; below projection in 4 of 6; combined z -0.34). Within what variance can explain.
+- Team-news calls: 1 so far; error 0.005 for the news calls against 0.000 for the model alone (Brier score, lower is better). Too few calls to judge yet.
+- Departures from the model: 6, net -1.0 points. A persistent negative total means judgement overrides are costing points and the bar for overriding should rise; a positive total means the news layer is adding value.
 - 10+ points left on the bench in 2 of the last 4 gameweeks. Bench spend may be too high, or the XI selection is not trusting bench players who are starting.
-- Calibration in force: GK a -0.07 b 1.03, DEF a -0.06 b 0.95, MID a 0.18 b 0.87, FWD a 0.07 b 0.97; minutes mapping active; ep_next blend 0.21. 
+- Calibration in force: GK a -0.06 b 1.03, DEF a -0.04 b 0.95, MID a 0.2 b 0.85, FWD a 0.06 b 0.98; minutes mapping active; ep_next blend 0.22. 
 
 ## Reflections
 

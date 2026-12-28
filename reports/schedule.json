@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-28T03:21:09Z",
+ "generated": "2026-12-28T14:26:42Z",
  "current": {
   "gw": 17,
   "deadline": "2026-12-26T11:00:00Z",
   "last_kickoff": "2026-12-27T19:00:00Z",
-  "finished": false,
-  "data_checked": false,
-  "review_exists": false
+  "finished": true,
+  "data_checked": true,
+  "review_exists": true
  },
  "next": {
   "gw": 18,
@@ -15,12 +15,6 @@
   "last_kickoff": "2026-12-30T20:15:00Z"
  },
  "wakes": [
-  {
-   "at": "2026-12-28T11:00:00Z",
-   "windhoek": "2026-12-28 13:00 Windhoek",
-   "purpose": "review",
-   "gw": 17
-  },
   {
    "at": "2026-12-28T16:00:00Z",
    "windhoek": "2026-12-28 18:00 Windhoek",
