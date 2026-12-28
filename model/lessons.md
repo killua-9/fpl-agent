@@ -17,6 +17,16 @@ Regenerated after every review from reports/reviews/.
 
 Written by the deadline agent after each review, newest first. Each entry names what went wrong in its own judgement, the evidence, and the rule it will apply from now on. Rules here are advisory to the judgement layer; they do not change model code.
 
+### GW17 reflection (28 December 2026)
+
+Result: 53 with the Wildcard (no hit) against 59.1 projected for the side fielded (minus 0.5 standard deviations, variance); gameweek average 60; overall rank 1,532,813 to 1,907,665; Mane League 22nd to 25th, 114 behind the leader; knockout league 15th to 17th.
+
+Judgement layer: the planned Wildcard was played and verified, built from the model's WILDCARD SQUAD line (6-GW 286.8 against 279.6 for the best ordinary plan). The review records six departures worth -10 because it compares the Wildcard with the model's one-transfer view (Van Hecke to Silva); that comparison is a chip artefact, not a news override, and a Wildcard is judged over six gameweeks, not one. In this gameweek the outgoing players hauled (Van Hecke 9, N.Jackson 9, Vuskovic 8, Verbruggen 7) and the incoming ones blanked, so transfers returned -17; the model's own final XI would have scored 64. The armband followed the arithmetic: Haaland 12 with the armband, captain regret 0. Goalkeeper choice followed the projection (Trafford 4.6 against Kinsky 3.5); Kinsky scored 10 on the bench, which with Gomez, Silva and Tavernier left 16 unused and lineup regret of 10.
+
+Evidence: Wirtz's 19 minutes came from illness; he was left on the bench at Hull, and Iraola said he could not train the day before. That news surfaced with the team sheet on 26 December, after the 11:00 UTC deadline, so it was not foreseeable. Every other starter played 70 minutes or more. The six-gameweek projection check (combined z -0.34) is not systematic. The reserve goalkeeper outscoring the starter is now a recurring pattern (GW8, GW9, GW11, GW12, GW13, GW17), but every choice followed the projection and the direction has flipped often enough that it would not have changed a decision.
+
+No rule change: decisions were sound and followed the chip plan; the one-week loss is variance on a six-week move. Note that the automated departures total is now -1.0 over 6, solely because of the Wildcard comparison; the deadline rule still applies as written, so from GW18 only confirmed absences, not doubts, justify overriding the model. GW18 is the planned Free Hit: start from the FREE HIT SQUAD line, value only GW18, and expect the review to record the Free Hit squad as departures in the same way.
+
 ### GW16 reflection (22 December 2026)
 
 Result: 96 with the Bench Boost (no hit) against 75.9 projected for the side fielded (plus 1.3 standard deviations, plausibly variance); gameweek average 68; overall rank 1,983,946 to 1,532,813; Mane League 25th to 22nd, 104 behind the leader (gap up from 93, as the leader scored 119); knockout league 18th to 15th.
