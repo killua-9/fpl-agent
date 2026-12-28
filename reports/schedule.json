@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T14:26:42Z",
+ "generated": "2026-12-28T23:25:06Z",
  "current": {
   "gw": 17,
   "deadline": "2026-12-26T11:00:00Z",
@@ -15,12 +15,6 @@
   "last_kickoff": "2026-12-30T20:15:00Z"
  },
  "wakes": [
-  {
-   "at": "2026-12-28T16:00:00Z",
-   "windhoek": "2026-12-28 18:00 Windhoek",
-   "purpose": "draft",
-   "gw": 18
-  },
   {
    "at": "2026-12-29T14:00:00Z",
    "windhoek": "2026-12-29 16:00 Windhoek",

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T14:26:42.037Z",
+ "generated": "2026-12-28T23:25:05.919Z",
  "entry": 531300,
  "gws": [
   18,
@@ -39,7 +39,7 @@
    "name": "Trafford",
    "sell": 5.2,
    "proj": [
-    4.91,
+    4.82,
     5.04,
     4.38,
     4.64,
@@ -123,7 +123,7 @@
    "name": "Muharemović",
    "sell": 5.2,
    "proj": [
-    4.71,
+    4.57,
     4.96,
     4.1,
     4.4,
@@ -228,7 +228,7 @@
    "name": "Calvert-Lewin",
    "sell": 6.5,
    "proj": [
-    4.97,
+    4.93,
     5.21,
     4.58,
     3.98,
@@ -351,7 +351,7 @@
   }
  ],
  "wildcard": {
-  "value": 289.62,
+  "value": 289.52,
   "out": [
    "Wirtz",
    "Barry"
@@ -363,7 +363,7 @@
   "bank": 0
  },
  "freehit": {
-  "value": 63.42,
+  "value": 63.39,
   "out": [
    "Wirtz",
    "Barry",
@@ -384,7 +384,7 @@
  },
  "best_plan": {
   "n_transfers": 2,
-  "net": 289.62,
+  "net": 289.52,
   "out": [
    "Wirtz",
    "Barry"
@@ -395,7 +395,7 @@
   ],
   "bank": 0,
   "captain": "Haaland",
-  "vice": "Calvert-Lewin",
+  "vice": "N.Jackson",
   "armband_value": 7.15
  }
 }
