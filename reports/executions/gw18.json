@@ -1,0 +1,22 @@
+{
+  "gw": 18,
+  "decision": "decisions/gw18.json",
+  "applied": true,
+  "chip": "freehit",
+  "at": "2026-12-29T13:16:20.485Z",
+  "log": [
+    "APPLY decisions/gw18.json: GW18, deadline 2026-12-29T18:00:00Z (284 min left)",
+    "Chip: freehit (to be played in this run)",
+    "Free transfers left unlimited, hits 0, bank after £0.5m",
+    "  OUT Wirtz £8.1m  ->  IN Ødegaard £6.8m",
+    "  OUT Barry £5.6m  ->  IN N.Jackson £7.0m",
+    "  OUT Gabriel £8.2m  ->  IN Vuskovic £5.6m",
+    "  OUT Groß £5.9m  ->  IN Manzambi £6.3m",
+    "  OUT Tavernier £6.4m  ->  IN Rogers £8.1m",
+    "XI: Trafford, De Cuyper, Hill, Muharemović, Vuskovic, Barnes, Ødegaard, Rogers, Haaland (C), N.Jackson (V), Calvert-Lewin",
+    "Bench: Kinsky, Silva, Manzambi, Gomez",
+    "Transfers confirmed by FPL.",
+    "Verified on FPL: freehit is active for GW18.",
+    "Verified on FPL: squad, XI, bench order and armband match. Bank £0.5m."
+  ]
+}
