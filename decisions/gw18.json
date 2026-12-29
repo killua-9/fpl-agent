@@ -1,0 +1,20 @@
+{
+  "gw": 18,
+  "entry": 531300,
+  "apply": true,
+  "created": "2026-12-29T13:15:44Z",
+  "source": "GW18 FINAL: Free Hit per chip plan, model FREE HIT SQUAD less Rudoni (start unconfirmed) and Verbruggen (avoids three Brighton defensive starters; Trafford equal projection); Rogers started to cover 54% Mane / 64% elite threat; C Haaland 7.4 armband, VC N.Jackson",
+  "max_hits": 0,
+  "chip": "freehit",
+  "transfers": [
+    {"out": "Wirtz", "in": "Ødegaard|ARS"},
+    {"out": "Barry", "in": "N.Jackson|AVL"},
+    {"out": "Gabriel", "in": "Vuskovic|BHA"},
+    {"out": "Groß", "in": "Manzambi|AVL"},
+    {"out": "Tavernier", "in": "Rogers|CHE"}
+  ],
+  "starting_xi": ["Trafford|LEE", "De Cuyper|BHA", "Hill|BOU", "Muharemović|LEE", "Vuskovic|BHA", "Barnes|NEW", "Ødegaard|ARS", "Rogers|CHE", "Haaland|MCI", "N.Jackson|AVL", "Calvert-Lewin|LEE"],
+  "bench": ["Kinsky|TOT", "Silva|BOU", "Manzambi|AVL", "Gomez|BHA"],
+  "captain": "Haaland|MCI",
+  "vice": "N.Jackson|AVL"
+}
