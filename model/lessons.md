@@ -17,6 +17,16 @@ Regenerated after every review from reports/reviews/.
 
 Written by the deadline agent after each review, newest first. Each entry names what went wrong in its own judgement, the evidence, and the rule it will apply from now on. Rules here are advisory to the judgement layer; they do not change model code.
 
+### GW18 reflection (31 December 2026)
+
+Result: 65 with the Free Hit (no hit) against 62.5 projected for the side fielded (plus 0.2 standard deviations, variance); gameweek average 56; overall rank 1,907,665 to 1,815,841; Mane League 25th to 23rd, 132 behind the leader (the leader extended the gap from 114).
+
+Judgement layer: the planned Free Hit was played and verified, built from the model's FREE HIT SQUAD line with four news or rule-based changes. Maddison was dropped on predicted line-ups (written as 75% play, 30% start): he played 17 minutes for 0 points, a correct call. Verbruggen was left out to avoid three Brighton defensive starters; Trafford scored 6 against Verbruggen's 2 (+4). Rogers was started over Silva under the Mane League cover rule (54% league, 64% elite ownership, within 0.4 projected points): Rogers 16, Silva 9 on the bench (+7 on the XI). Rudoni was left out because his start was unconfirmed; he started and scored 9, but as the fifth midfielder he would have sat on the bench, so the cost was nil in counted points. That last exclusion was a doubt rather than a confirmed absence and did not meet the bar set in the GW17 reflection. The armband followed the arithmetic (Haaland 7.4 against N.Jackson 5.4) and Haaland blanked with 2; Rogers at 4.2 projected was not a credible captain, so the 14-point captain regret is variance. Wirtz, sold in the Free Hit squad, scored 16 after missing GW17 through illness; the brief named this risk, and the sale came from the model's own Free Hit line.
+
+Evidence: departures from the model returned +16 this week and the automated total is now +15 over 7. Team-news calls score 0.034 against 0.106 for the model alone (two calls). The six-gameweek projection check (combined z 0.18) is not systematic. The 19 points left on the bench came mainly from Silva (9) behind Hill, who was withdrawn at half-time after 44 minutes, which was not foreseeable before the deadline.
+
+No rule change: decisions were sound and the overrides added value. Keep to the GW17 bar: leave a model pick out only for a confirmed absence or a confirmed bench role, not an unconfirmed start. GW19 is the planned Triple Captain, the last first-half chip: captain the highest armband value, re-check his fitness and start in the FINAL run, and use the two free transfers on the reverted squad.
+
 ### GW17 reflection (28 December 2026)
 
 Result: 53 with the Wildcard (no hit) against 59.1 projected for the side fielded (minus 0.5 standard deviations, variance); gameweek average 60; overall rank 1,532,813 to 1,907,665; Mane League 22nd to 25th, 114 behind the leader; knockout league 15th to 17th.
