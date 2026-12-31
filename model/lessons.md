@@ -6,12 +6,12 @@ Read before every deadline decision.
 
 Regenerated after every review from reports/reviews/.
 
-- Season to date over 10 reviewed gameweek(s): lineup regret 68, captain regret 55, bench points unused 113, transfers net -7.0, minutes-miss cost 0.0.
-- Projection check over the last 6 gameweeks: the fielded side was projected 368.9 and scored 364 (-0.8 a gameweek; below projection in 4 of 6; combined z -0.34). Within what variance can explain.
-- Team-news calls: 1 so far; error 0.005 for the news calls against 0.000 for the model alone (Brier score, lower is better). Too few calls to judge yet.
-- Departures from the model: 6, net -1.0 points. A persistent negative total means judgement overrides are costing points and the bar for overriding should rise; a positive total means the news layer is adding value.
+- Season to date over 11 reviewed gameweek(s): lineup regret 80, captain regret 69, bench points unused 132, transfers net -2.0, minutes-miss cost 0.0.
+- Projection check over the last 6 gameweeks: the fielded side was projected 370.7 and scored 382 (+1.9 a gameweek; below projection in 3 of 6; combined z 0.18). Within what variance can explain.
+- Team-news calls: 2 so far; error 0.034 for the news calls against 0.106 for the model alone (Brier score, lower is better). Too few calls to judge yet.
+- Departures from the model: 7, net +15.0 points. A persistent negative total means judgement overrides are costing points and the bar for overriding should rise; a positive total means the news layer is adding value.
 - 10+ points left on the bench in 2 of the last 4 gameweeks. Bench spend may be too high, or the XI selection is not trusting bench players who are starting.
-- Calibration in force: GK a -0.06 b 1.03, DEF a -0.04 b 0.95, MID a 0.2 b 0.85, FWD a 0.06 b 0.98; minutes mapping active; ep_next blend 0.22. 
+- Calibration in force: GK a -0.07 b 1.02, DEF a -0.06 b 0.95, MID a 0.16 b 0.88, FWD a 0.06 b 0.97; minutes mapping active; ep_next blend 0.21. 
 
 ## Reflections
 

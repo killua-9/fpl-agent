@@ -1,15 +1,15 @@
 {
- "version": 10,
- "updated": "2026-12-28T14:26:34.715Z",
+ "version": 11,
+ "updated": "2026-12-31T13:12:27.620Z",
  "validation": {
-  "gws": 10,
-  "tested": 7,
-  "mse_base": 8.73,
-  "mse_cal": 8.66,
-  "mse_cal_minutes": 8.56,
-  "mse_in_use": 8.51,
-  "brier_base": 0.1848,
-  "brier_cal": 0.1381,
+  "gws": 11,
+  "tested": 8,
+  "mse_base": 8.82,
+  "mse_cal": 8.75,
+  "mse_cal_minutes": 8.67,
+  "mse_in_use": 8.63,
+  "brier_base": 0.185,
+  "brier_cal": 0.138,
   "brier_in_use": 0.1374,
   "minutes_in_ep": true,
   "points_ok": true,
@@ -21,111 +21,133 @@
  "evidence": {
   "points": {
    "1": {
-    "a": -0.06,
-    "b": 1.03,
-    "n": 236,
-    "ols_a": -0.44,
-    "ols_b": 1.1
+    "a": -0.07,
+    "b": 1.02,
+    "n": 260,
+    "ols_a": -0.38,
+    "ols_b": 1.07
    },
    "2": {
-    "a": -0.04,
+    "a": -0.06,
     "b": 0.95,
-    "n": 1298,
-    "ols_a": 0.01,
+    "n": 1431,
+    "ols_a": -0.02,
     "ols_b": 0.92
    },
    "3": {
-    "a": 0.2,
-    "b": 0.85,
-    "n": 1753,
-    "ols_a": 0.4,
-    "ols_b": 0.8
+    "a": 0.16,
+    "b": 0.88,
+    "n": 1929,
+    "ols_a": 0.3,
+    "ols_b": 0.85
    },
    "4": {
     "a": 0.06,
-    "b": 0.98,
-    "n": 395,
-    "ols_a": 0.23,
-    "ols_b": 0.95
+    "b": 0.97,
+    "n": 432,
+    "ols_a": 0.25,
+    "ols_b": 0.93
    }
   },
   "minutes": [
    {
     "band": "0-0.3",
-    "n": 1120,
+    "n": 1235,
     "pred": 0.17,
     "obs": 0.45,
     "adj": 0.44
    },
    {
     "band": "0.3-0.6",
-    "n": 975,
+    "n": 1079,
     "pred": 0.44,
     "obs": 0.73,
     "adj": 0.72
    },
    {
     "band": "0.6-0.85",
-    "n": 711,
+    "n": 781,
     "pred": 0.73,
     "obs": 0.87,
     "adj": 0.86
    },
    {
     "band": "0.85-1",
-    "n": 1268,
+    "n": 1391,
     "pred": 0.98,
     "obs": 0.96,
     "adj": 0.96
    }
   ],
   "blend": {
-   "alpha": 0.22,
-   "n": 2819,
-   "ols": 0.22
+   "alpha": 0.21,
+   "n": 3175,
+   "ols": 0.21
   },
   "top": {
    "tried": [
     {
      "lam": 0,
-     "mse": 11.46
+     "mse": 12.08
     },
     {
      "lam": 0.5,
-     "mse": 11.4
+     "mse": 12.01
     },
     {
      "lam": 2,
-     "mse": 11.39
+     "mse": 11.99
     }
    ],
-   "mse_none": 11.38,
-   "n": 704,
+   "mse_none": 11.98,
+   "n": 825,
    "lam": null,
    "reason": "does not beat no correction out of sample"
   },
   "odds": {
-   "w": 0.5,
-   "n": 20,
-   "reason": "needs 30 priced, finished fixtures, has 20"
+   "w": 0.75,
+   "best": 1,
+   "n": 30,
+   "tried": [
+    {
+     "w": 0,
+     "ll": -3.0464
+    },
+    {
+     "w": 0.25,
+     "ll": -3.0195
+    },
+    {
+     "w": 0.5,
+     "ll": -2.9973
+    },
+    {
+     "w": 0.75,
+     "ll": -2.9802
+    },
+    {
+     "w": 1,
+     "ll": -2.9684
+    }
+   ]
   }
  },
  "calib": {
   "1": {
-   "a": -0.06,
-   "b": 1.03
+   "a": -0.07,
+   "b": 1.02
   },
   "2": {
-   "a": -0.04,
+   "a": -0.06,
    "b": 0.95
   },
   "3": {
-   "a": 0.2,
-   "b": 0.85
+   "a": 0.16,
+   "b": 0.88
   },
   "4": {
    "a": 0.06,
-   "b": 0.98
+   "b": 0.97
   }
  },
  "minutes": [
@@ -156,13 +178,14 @@
  ],
  "minutes_in_ep": true,
  "top": null,
- "ep_blend": 0.22,
- "odds_w": 0.5,
+ "ep_blend": 0.21,
+ "odds_w": 0.75,
  "changes": [
-  "GK points calibration a -0.07->-0.06, b 1.03->1.03 (n 236)",
-  "DEF points calibration a -0.06->-0.04, b 0.95->0.95 (n 1298)",
-  "MID points calibration a 0.18->0.2, b 0.87->0.85 (n 1753)",
-  "FWD points calibration a 0.07->0.06, b 0.97->0.98 (n 395)",
-  "ep_next blend weight 0.21->0.22 (least squares 0.22, n 2819)"
+  "GK points calibration a -0.06->-0.07, b 1.03->1.02 (n 260)",
+  "DEF points calibration a -0.04->-0.06, b 0.95->0.95 (n 1431)",
+  "MID points calibration a 0.2->0.16, b 0.85->0.88 (n 1929)",
+  "FWD points calibration a 0.06->0.06, b 0.98->0.97 (n 432)",
+  "ep_next blend weight 0.22->0.21 (least squares 0.21, n 3175)",
+  "bookmaker odds weight 0.5->0.75 (best 1 on 30 fixtures)"
  ]
 }

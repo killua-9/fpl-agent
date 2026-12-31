@@ -2,6 +2,17 @@
 
 Every learnt parameter change, newest first. Changes are adopted only if they beat the current model on gameweeks they were not fitted on, and move at most a fixed step per review.
 
+## params v11, 2026-12-31 (after GW18)
+
+Validation over 11 gameweeks: tested in date order on 8 gameweeks, squared error 8.82 raw, 8.75 calibrated, 8.67 calibrated with learnt minutes, 8.63 with the settings in use; minutes Brier 0.185 raw, 0.138 calibrated, 0.1374 in use.
+
+- GK points calibration a -0.06->-0.07, b 1.03->1.02 (n 260)
+- DEF points calibration a -0.04->-0.06, b 0.95->0.95 (n 1431)
+- MID points calibration a 0.2->0.16, b 0.85->0.88 (n 1929)
+- FWD points calibration a 0.06->0.06, b 0.98->0.97 (n 432)
+- ep_next blend weight 0.22->0.21 (least squares 0.21, n 3175)
+- bookmaker odds weight 0.5->0.75 (best 1 on 30 fixtures)
+
 ## params v10, 2026-12-28 (after GW17)
 
 Validation over 10 gameweeks: tested in date order on 7 gameweeks, squared error 8.73 raw, 8.66 calibrated, 8.56 calibrated with learnt minutes, 8.51 with the settings in use; minutes Brier 0.1848 raw, 0.1381 calibrated, 0.1374 in use.
