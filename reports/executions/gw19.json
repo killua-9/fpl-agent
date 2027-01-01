@@ -1,0 +1,18 @@
+{
+  "gw": 19,
+  "decision": "decisions/gw19.json",
+  "applied": true,
+  "chip": "3xc",
+  "at": "2027-01-01T16:21:38.301Z",
+  "log": [
+    "APPLY decisions/gw19.json: GW19, deadline 2027-01-01T18:30:00Z (128 min left)",
+    "Chip: 3xc (to be played in this run)",
+    "Free transfers left 1, hits 0, bank after £0.8m",
+    "  OUT Hill £5.8m  ->  IN Van Hecke £5.1m",
+    "XI: Trafford, Gabriel (V), De Cuyper, Muharemović, Silva, Wirtz, Barnes, Groß, Gomez, Haaland (C), Calvert-Lewin",
+    "Bench: Kinsky, Barry, Tavernier, Van Hecke",
+    "Transfers confirmed by FPL.",
+    "Verified on FPL: 3xc is active for GW19.",
+    "Verified on FPL: squad, XI, bench order and armband match. Bank £0.8m."
+  ]
+}
