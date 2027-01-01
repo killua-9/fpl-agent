@@ -1,0 +1,17 @@
+{
+  "gw": 19,
+  "entry": 531300,
+  "apply": true,
+  "created": "2027-01-01T16:10:08Z",
+  "source": "GW19 FINAL: Triple Captain per chip plan; model best plan 2T (net 287.7 vs 1T 287.1, roll 285.8): Hill (75% head injury) to Van Hecke, Tavernier to Szoboszlai; no team-news overrides (all starters fit per FPL and predicted line-ups); C Haaland 6.9 armband, VC Gabriel",
+  "max_hits": 0,
+  "chip": "3xc",
+  "transfers": [
+    {"out": "Hill", "in": "Van Hecke|TOT"},
+    {"out": "Tavernier", "in": "Szoboszlai|LIV"}
+  ],
+  "starting_xi": ["Trafford|LEE", "Gabriel|ARS", "De Cuyper|BHA", "Muharemović|LEE", "Silva|BOU", "Wirtz|LIV", "Barnes|NEW", "Szoboszlai|LIV", "Groß|BHA", "Haaland|MCI", "Calvert-Lewin|LEE"],
+  "bench": ["Kinsky|TOT", "Gomez|BHA", "Barry|EVE", "Van Hecke|TOT"],
+  "captain": "Haaland|MCI",
+  "vice": "Gabriel|ARS"
+}
