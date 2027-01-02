@@ -1,8 +1,9 @@
-// FPL agent model v1.7 (Node 20+). v1.7: team-news minutes overrides; learnt minutes can feed projections. v1.6: blends bookmaker-odds expected goals (lib/odds.mjs) into team ratings where fixtures are priced. v1.5: reads learnt calibration from model/params.json (written by review.mjs after each gameweek). v1.4: top-1000 elite sample, set-piece takers, price tracking. v1.3: armband value with vice cover, autosub bench order, league threats for current squad and plan, projection backtest. Runs on GitHub Actions from public FPL data; no login needed.
+// FPL agent model v1.8 (Node 20+). v1.8: chip planner (lib/chips.mjs) values every remaining chip in each of the next 8 gameweeks, reports the best schedule (CHIP PLANNER line, chip_planner in latest.json) and writes model/chip-plan.json when a chip clears the bar. v1.7: team-news minutes overrides; learnt minutes can feed projections. v1.6: blends bookmaker-odds expected goals (lib/odds.mjs) into team ratings where fixtures are priced. v1.5: reads learnt calibration from model/params.json (written by review.mjs after each gameweek). v1.4: top-1000 elite sample, set-piece takers, price tracking. v1.3: armband value with vice cover, autosub bench order, league threats for current squad and plan, projection backtest. Runs on GitHub Actions from public FPL data; no login needed.
 // Usage: node fpl.mjs  -> writes reports/latest.txt and reports/latest.json
 import { writeFileSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { applyPoints, applyMinutes, applyTop, scaleU } from './lib/introspect.mjs';
 import { loadOdds } from './lib/odds.mjs';
+import { bestSchedule, planEntries, applyAutoPlan, NAMES as CHIPNAMES } from './lib/chips.mjs';
 const PARAMS = (() => { try { return JSON.parse(readFileSync('model/params.json', 'utf8')); } catch (x) { return {}; } })();
 // Team news written by the deadline agent before a FINAL run: for named players, the chance of any minutes (play) and
 // optionally of starting (start) in the coming gameweek, with the source. Applied to that gameweek only.
@@ -62,13 +63,15 @@ const FPLA = (() => {
 
   async function run(o = {}) {
     const t0 = Date.now();
-    const entry = o.entry || 531300, H = o.H || 6, prm = o.params || {}, ALPHA = prm.ep_blend ?? 0.2, leagues = o.leagues || [], eliteN = o.elite ?? 50;
+    // H = decision horizon (transfers, wildcard and free hit squads); HC = chip-planner horizon. Gameweeks beyond H are
+    // projected but carry zero weight in every decision, so extending HC changes no transfer or line-up advice.
+    const entry = o.entry || 531300, H = o.H || 6, HC = Math.max(H, o.HC || 8), prm = o.params || {}, ALPHA = prm.ep_blend ?? 0.2, leagues = o.leagues || [], eliteN = o.elite ?? 50;
     const [bs, fx, hist, ent] = await Promise.all([J('/api/bootstrap-static/'), J('/api/fixtures/'), J(`/api/entry/${entry}/history/`), J(`/api/entry/${entry}/`)]);
     const mt = await publicTeam(entry, bs, hist);
     const sc = bs.game_config.scoring, ev = bs.events;
     const nx = ev.find(e => e.is_next), n = nx.id, cur = (ev.find(e => e.is_current) || {}).id || n - 1;
-    const GWs = []; for (let g = n; g < n + H && g <= 38; g++) GWs.push(g);
-    const W = GWs.map((g, i) => Math.pow(0.9, i));
+    const GWs = []; for (let g = n; g < n + HC && g <= 38; g++) GWs.push(g);
+    const W = GWs.map((g, i) => i < H ? Math.pow(0.9, i) : 0);
     const T = {}; bs.teams.forEach(t => T[t.id] = t);
     const el = bs.elements, P = {}; el.forEach(e => P[e.id] = e);
     const done = fx.filter(f => f.finished || f.finished_provisional);
@@ -270,6 +273,30 @@ const FPLA = (() => {
     const fhW = W.map((x, i) => i === 0 ? 1 : 0), fh = beam(15, 5, fhW), fhBest = fh.filter(Boolean).reduce((a, b) => b.v > a.v ? b : a);
     const chips = mt.chips.filter(c => c.status_for_entry === 'available').map(c => c.name);
 
+    // Chip planner inputs: every chip valued in every gameweek of the chip horizon (see lib/chips.mjs).
+    const tChip = Date.now(), K = GWs.length;
+    const oneHot = k => GWs.map((_, i) => i === k ? 1 : 0);
+    const win6 = k => GWs.map((_, i) => i >= k && i < k + 6 ? Math.pow(0.9, i - k) : 0);
+    const full6 = [0, 1, 2, 3, 4, 5].reduce((s, i) => s + Math.pow(0.9, i), 0);
+    const bpIds = bestPlan.st.ids;
+    const fhSq = GWs.map((g, k) => k === 0 ? fhBest : fh0(k)), wcSq = GWs.map((g, k) => k === 0 ? wcBest : wc0(k));
+    function fh0(k) { return beam(15, 5, oneHot(k)).filter(Boolean).reduce((a, b) => b.v > a.v ? b : a); }
+    function wc0(k) { return beam(15, 5, win6(k)).filter(Boolean).reduce((a, b) => b.v > a.v ? b : a); }
+    const wcGain = k => { const w = win6(k), cov = w.reduce((s, x) => s + x, 0); return (sqVal(wcSq[k].ids, w) - sqVal(bpIds, w)) * full6 / cov; };
+    const vals = (ids, k) => { const r = xi(ids, k); return { tc: r.capVal, bb: r.benchSum, fh: fhSq[k].v - sqVal(ids, oneHot(k)) }; };
+    const base = GWs.map((g, k) => vals(bpIds, k));
+    const afterWC = { '3xc': [], bboost: [], freehit: [] };
+    for (let w = 0; w < K; w++) { afterWC['3xc'][w] = []; afterWC.bboost[w] = []; afterWC.freehit[w] = [];
+      for (let k = w + 1; k < K; k++) { const x = vals(wcSq[w].ids, k); afterWC['3xc'][w][k] = x.tc; afterWC.bboost[w][k] = x.bb; afterWC.freehit[w][k] = x.fh; } }
+    const chipWin = (bs.chips || []).filter(c => n >= (c.start_event ?? 1) && n <= (c.stop_event ?? 38));
+    const chipLast = Object.fromEntries(chipWin.map(c => [c.name, c.stop_event ?? 38]));
+    const halfStart = Math.min(...chipWin.map(c => c.start_event ?? 1), n);
+    const chipIn = { gws: GWs, chips: chips.filter(c => ['wildcard', 'freehit', 'bboost', '3xc'].includes(c)), last: chipLast,
+      single: { '3xc': base.map(x => x.tc), bboost: base.map(x => x.bb), freehit: base.map(x => x.fh), wildcard: GWs.map((g, k) => wcGain(k)) }, afterWC };
+    const chipRes = bestSchedule(chipIn);
+    const dgw = GWs.map(g => { const c = bs.teams.map(t => (fxBy[t.id + '_' + g] || []).length); return { gw: g, doubles: c.filter(x => x > 1).length, blanks: c.filter(x => x === 0).length }; });
+    const chipSecs = Math.round((Date.now() - tChip) / 1000);
+
     // Ownership: leagues and elite
     async function standings(id, pages = 1) { const r = []; let meta = null; for (let p = 1; p <= pages; p++) { const d = await J(`/api/leagues-classic/${id}/standings/?page_standings=${p}`); meta = d.league; r.push(...d.standings.results); if (!d.standings.has_next) break; } return { meta, r }; }
     async function picksOf(ids) { const out = {}; for (let i = 0; i < ids.length; i += 10) await Promise.all(ids.slice(i, i + 10).map(async e => { try { out[e] = await J(`/api/entry/${e}/event/${cur}/picks/`); } catch (x) { } })); return out; }
@@ -294,7 +321,7 @@ const FPLA = (() => {
     const now = xi(squad, 0);
     const lines = [];
     lines.push(`Generated ${new Date().toISOString()} | ${ent.name} | overall rank ${ent.summary_overall_rank} | ${ent.summary_overall_points} pts`);
-    lines.push(`GW${n} deadline ${nx.deadline_time} | FT ${FT} (reconstructed; pending transfers already made: ${mt.transfers.pending}) bank ${m(bank)} hit ${hitCost} | chips ${chips.join(',') || 'none'} | horizon GW${GWs[0]}-${GWs[GWs.length - 1]}`);
+    lines.push(`GW${n} deadline ${nx.deadline_time} | FT ${FT} (reconstructed; pending transfers already made: ${mt.transfers.pending}) bank ${m(bank)} hit ${hitCost} | chips ${chips.join(',') || 'none'} | horizon GW${GWs[0]}-${GWs[Math.min(H, GWs.length) - 1]} (chip planner to GW${GWs[GWs.length - 1]})`);
     lines.push('SQUAD (GW pts proj next | 6GW wtd | eliteEO | fixtures):');
     [...squad].sort((a, b) => HV(b) - HV(a)).forEach(id => lines.push(`${POS[P[id].element_type]} ${nm(id)} ${tm(id)} ${m(P[id].now_cost)}/${m(sell[id])} ${P[id].status}${P[id].chance_of_playing_next_round ?? ''} | ${f1(EP[id][0])} | ${f1(HV(id))} | ${Math.round((EE[id] || 0) * 100)}% | ${fixStr(id)}`));
     const desc = st => st.outs.map((o, i) => `${nm(o)}(${m(sell[o])})->${nm(st.ins[i])}(${m(P[st.ins[i]].now_cost)} eEO${Math.round((EE[st.ins[i]] || 0) * 100)}%)`).join(', ') || 'roll';
@@ -313,6 +340,12 @@ const FPLA = (() => {
     lines.push(`WILDCARD SQUAD (6GW wtd ${f1(wcBest.v)} vs best plan ${f1(bp.v)}, bank ${m(wcBest.bank)}): ${wcBest.outs.length ? desc(wcBest) : 'no change'}`);
     lines.push(`FREE HIT SQUAD GW${n} (GW${n} value ${f1(fhBest.v)} vs best plan ${f1(sqVal(bp.ids, fhW))}, bank ${m(fhBest.bank)}): ${fhBest.outs.length ? desc(fhBest) : 'no change'}`);
     const tcBest = GWs.map((g, k) => ({ g, v: xi(bp.ids, k).capVal })).sort((a, b) => b.v - a.v)[0], bbBest = GWs.map((g, k) => ({ g, v: xi(bp.ids, k).benchSum })).sort((a, b) => b.v - a.v)[0];
+    {
+      const f = x => (Math.round(x * 10) / 10).toFixed(1), row = c => GWs.map((g, k) => `${g}:${f(chipIn.single[c][k])}`).join(' ');
+      const sch = chipRes.schedule.map(s => s.held ? `${CHIPNAMES[s.chip]} hold (worth ~${f(s.holdValue)} later; last GW${s.last})` : `${CHIPNAMES[s.chip]} GW${s.gw} ${f(s.value)}${s.afterWildcard ? ' (on wildcard squad)' : ''}`);
+      lines.push(`CHIP PLANNER GW${GWs[0]}-${GWs[K - 1]}: best schedule ${sch.join(', ') || 'no chips left'} | total ${f(chipRes.total)} | holding each: ${chipRes.schedule.map(s => `${CHIPNAMES[s.chip]} hold value ${f(s.holdValue)}, cost of holding ${s.costOfHolding == null ? 'n/a (must play)' : f(s.costOfHolding)}`).join('; ')}`);
+      lines.push(` chip values by GW (current squad after best plan; Wildcard = 6GW gain from that GW): TC ${row('3xc')} | BB ${row('bboost')} | FH ${row('freehit')} | WC ${row('wildcard')} | DGW/BGW ${dgw.filter(d => d.doubles || d.blanks).map(d => `GW${d.gw} dbl${d.doubles}/blank${d.blanks}`).join(' ') || 'none in horizon'} | planner ${chipSecs}s`);
+    }
     lines.push(`Best TC GW in horizon: GW${tcBest.g} ${f1(tcBest.v)}; best BB GW: GW${bbBest.g} ${f1(bbBest.v)}; DGW/BGW: ${GWs.map(g => { const c = bs.teams.map(t => (fxBy[t.id + '_' + g] || []).length); return `GW${g} dbl${c.filter(x => x > 1).length}/blank${c.filter(x => x === 0).length}`; }).join(' ')}`);
     for (const l of L) {
       if (l.err) { lines.push(`LEAGUE ${l.id} error ${l.err}`); continue; }
@@ -344,7 +377,7 @@ const FPLA = (() => {
     lines.push(`Learnt params v${prm.version ?? 0}: points calibration ${prm.calib ? Object.entries(prm.calib).map(([t, c]) => `${POS[t]} ${c.a}+${c.b}x`).join(' ') : 'none'}, minutes mapping ${prm.minutes ? 'on' : 'off'}, top-end correction ${prm.top ? Object.entries(prm.top).map(([t, c]) => `${POS[t]} ${c.a}${c.b ? `${c.b}x` : ''}`).join(' ') : 'off'}, ep_next blend ${ALPHA}. Lessons: model/lessons.md`);
     lines.push(`Elite sample: top ${eliteN} overall requested, ${EEn} sampled${EEerr ? ' (error: ' + EEerr + ')' : ''}. Model runtime ${Math.round((Date.now() - t0) / 1000)}s.`);
     OUT = lines.join('\n');
-    globalThis.__FPLA_STATE = { ent, mt, EP, PA, U, UPA, RAW, P, GWs, bestPlan, plans, wcBest, fhBest, L, EE, bs, n, deadline: nx.deadline_time, r0, now, squad, EEn, teamLam, ODDS, ODDS_W, NEWS, NEWSBASE, newsUnresolved, NOPPG };
+    globalThis.__FPLA_STATE = { ent, mt, EP, PA, U, UPA, RAW, P, GWs, bestPlan, plans, wcBest, fhBest, L, EE, bs, n, deadline: nx.deadline_time, r0, now, squad, EEn, teamLam, ODDS, ODDS_W, NEWS, NEWSBASE, newsUnresolved, NOPPG, chipIn, chipRes, dgw, halfStart };
     return `done ${OUT.length} chars, ${Math.ceil(OUT.length / 900)} chunks`;
   }
   return { run, J, out: i => OUT.slice(i * 900, (i + 1) * 900), all: () => OUT, append: s => { OUT += '\n' + s; } };
@@ -361,6 +394,31 @@ const json = { generated: new Date().toISOString(), entry: ENTRY, gws: st.GWs, t
   best_plan: { n_transfers: bp.d, net: r2(bp.net), out: bp.st.outs.map(nm), in: bp.st.ins.map(nm), bank: bp.st.bank / 10,
     captain: nm(st.r0.c.id), vice: nm(st.r0.vc.id), armband_value: r2(st.r0.capVal) } };
 mkdirSync('reports/history', { recursive: true });
+
+// Chip planner: report the best schedule, and write model/chip-plan.json entries for chips that clear the bar
+// (lib/chips.mjs planEntries and applyAutoPlan hold the rule and its guards). The deadline agent never edits the plan;
+// the executor plays what it lists.
+{
+  const CP = 'model/chip-plan.json', ci = st.chipIn, cr = st.chipRes, r = x => x == null ? null : r2(x);
+  let planFile = { plan: {} }; try { planFile = JSON.parse(readFileSync(CP, 'utf8')); } catch (x) { }
+  const locked = new Set();
+  for (const d of ['decisions', 'reports/executions']) { try { for (const f of readdirSync(d)) { const m = f.match(/^gw(\d+)\.json$/); if (!m) continue;
+    if (d === 'decisions') locked.add(+m[1]); else { try { if (JSON.parse(readFileSync(`${d}/${f}`, 'utf8')).applied) locked.add(+m[1]); } catch (x) { } } } } catch (x) { } }
+  const deadlines = Object.fromEntries(st.bs.events.map(e => [e.id, e.deadline_time]));
+  const wcPlanned = Object.entries(planFile.plan || {}).find(([g, c]) => c === 'wildcard' && +g >= st.halfStart && ci.gws.includes(+g));
+  const entries = planEntries(ci, cr, st.n, { wildcardGw: wcPlanned ? +wcPlanned[0] : null });
+  let auto = { changes: [], skipped: [] };
+  try {
+    auto = applyAutoPlan(planFile, entries, { now: Date.now(), deadlines, halfStart: st.halfStart, locked });
+    if (auto.changes.length) writeFileSync(CP, JSON.stringify(auto.file, null, 2) + '\n');
+  } catch (x) { auto.error = String(x); }
+  json.chip_planner = { horizon: ci.gws, chips: ci.chips, last_playable: ci.last, total: r(cr.total),
+    schedule: cr.schedule.map(x => ({ chip: x.chip, gw: x.gw, held: x.held, value: r(x.value), on_wildcard_squad: x.afterWildcard, hold_value: r(x.holdValue), cost_of_holding: r(x.costOfHolding), last: x.last })),
+    values: Object.fromEntries(Object.entries(ci.single).map(([c, v]) => [c, v.map(r2)])), dgw: st.dgw,
+    bar: { points: 3, window: 4, lock_hours: 30 }, clears_bar: entries, plan_changes: auto.changes, plan_skipped: auto.skipped, plan_error: auto.error ?? null,
+    plan: (auto.file || planFile).plan };
+  FPLA.append(`CHIP PLAN (model/chip-plan.json, written only when a chip beats its best later week by 3+ points within the next 4 GWs, or its last GW is near): ${auto.error ? 'ERROR ' + auto.error : auto.changes.length ? auto.changes.join('; ') : entries.length ? 'no change (already planned)' : 'no chip clears the bar; all held'}${auto.skipped.length ? ' | skipped: ' + auto.skipped.join('; ') : ''} | plan now ${Object.entries((auto.file || planFile).plan || {}).filter(([g]) => +g >= st.halfStart).map(([g, c]) => `GW${g} ${c}`).join(', ') || 'empty for this half'}`);
+}
 
 // Backtest step 1: snapshot this gameweek's projections. Each run overwrites the file until the deadline passes,
 // so the file left behind is the last projection made before the deadline.
