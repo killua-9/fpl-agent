@@ -1,0 +1,61 @@
+Generated 2027-01-02T08:04:31.065Z | Hold My Tzoli | overall rank 1593691 | 1093 pts
+GW20 deadline 2027-01-05T18:00:00Z | FT 3 (reconstructed; pending transfers already made: 0) bank 0.8 hit 4 | chips wildcard,freehit,bboost,3xc | horizon GW20-25 (chip planner to GW27)
+SQUAD (GW pts proj next | 6GW wtd | eliteEO | fixtures):
+FWD Haaland MCI 15.9/15.7 a100 | 4.9 | 24.0 | 138% | LEEa NFOH BHAa ARSH
+FWD Calvert-Lewin LEE 6.6/6.5 a100 | 5.2 | 22.6 | 85% | MCIH TOTa CHEH COVa
+GK Trafford LEE 5.3/5.2 a | 4.5 | 21.7 | 22% | MCIH TOTa CHEH COVa
+DEF Muharemović LEE 5.6/5.3 a | 4.2 | 20.9 | 76% | MCIH TOTa CHEH COVa
+MID Barnes NEW 6.8/6.5 a | 4.6 | 19.6 | 27% | MUNa FULH ARSa BHAH
+MID Groß BHA 6.4/5.9 a | 4.1 | 19.3 | 73% | BOUH BREa MCIH NEWa
+DEF De Cuyper BHA 5.9/5.8 a | 4.2 | 18.8 | 85% | BOUH BREa MCIH NEWa
+DEF Van Hecke TOT 5.1/5.1 a100 | 3.6 | 18.7 | 1% | FULa LEEH CRYa SUNH
+MID Wirtz LIV 8.2/8.1 a100 | 4.0 | 18.6 | 147% | SUNa CRYH MUNa EVEH
+DEF Gabriel ARS 8.4/8.2 a | 3.8 | 18.5 | 34% | BREH HULa NEWH MCIa
+DEF Silva BOU 5.3/5.3 a | 3.3 | 18.0 | 12% | BHAa IPSH NFOa FULH
+FWD Barry EVE 5.6/5.6 a | 3.6 | 17.1 | 0% | AVLH COVa BREH LIVa
+MID Gomez BHA 5.1/5.1 a | 3.9 | 16.7 | 4% | BOUH BREa MCIH NEWa
+MID Tavernier BOU 6.5/6.3 a | 3.0 | 16.7 | 2% | BHAa IPSH NFOa FULH
+GK Kinsky TOT 4.5/4.5 a | 3.4 | 16.6 | 3% | FULa LEEH CRYa SUNH
+PLANS by net value (squad 6GW wtd value, less hits, plus value of banked FT):
+2T net 259.8 (val 258.3) bank 0.6: Wirtz(8.1)->Szoboszlai(6.9 eEO26%), Barry(5.6)->N.Jackson(7.0 eEO4%)
+1T net 259.7 (val 257.2) bank 0.2: Tavernier(6.3)->Szoboszlai(6.9 eEO26%)
+0T net 259.1 (val 255.9) bank 0.8: roll
+3T net 258.7 (val 258.7) bank 0.0: Wirtz(8.1)->Szoboszlai(6.9 eEO26%), Barry(5.6)->N.Jackson(7.0 eEO4%), Tavernier(6.3)->Ødegaard(6.9 eEO26%)
+4T net 254.7 (val 258.7) bank 0.2: Wirtz(8.1)->Szoboszlai(6.9 eEO26%), Barry(5.6)->N.Jackson(7.0 eEO4%), Tavernier(6.3)->Manzambi(6.4 eEO5%), Kinsky(4.5)->Tzolakis(4.8 eEO1%)
+BEST PLAN XI GW20: Trafford 4.5, De Cuyper 4.2, Muharemović 4.2, Gabriel 3.8, Barnes 4.6, Groß 4.1, Calvert-Lewin 5.2, Haaland 4.9, N.Jackson 4.3, Szoboszlai 3.9, Gomez 3.9
+C Calvert-Lewin armband 5.3 | VC Haaland 4.9 | bench (autosub order) Kinsky 3.4 (if plays 3.7), Van Hecke 3.6 (if plays 3.9), Silva 3.3 (if plays 3.6), Tavernier 3.0 (if plays 3.5)
+Current squad GW20 XI proj 52.2 (C Calvert-Lewin, VC Haaland) vs best plan 52.8
+Captain options by armband value (projection plus vice cover if he does not play): Calvert-Lewin 5.3 (proj 5.2, plays 98%, vice Haaland) eEO85%, Haaland 5.3 (proj 4.9, plays 93%, vice Calvert-Lewin) eEO138%, Barnes 5.0 (proj 4.6, plays 93%, vice Calvert-Lewin) eEO27%, N.Jackson 4.7 (proj 4.3, plays 92%, vice Calvert-Lewin) eEO4%
+Current-squad captain options (if no transfers): Calvert-Lewin 5.3 (proj 5.2, plays 98%, vice Haaland), Haaland 5.3 (proj 4.9, plays 93%, vice Calvert-Lewin), Barnes 5.0 (proj 4.6, plays 93%, vice Calvert-Lewin)
+CHIPS: TC gain GW20 ~5.3; BB gain GW20 ~13.4; WC 6GW gain vs best plan 0.5; FH GW20 gain 2.5
+WILDCARD SQUAD (6GW wtd 258.7 vs best plan 258.3, bank 0.2): Wirtz(8.1)->Szoboszlai(6.9 eEO26%), Barry(5.6)->N.Jackson(7.0 eEO4%), Tavernier(6.3)->Manzambi(6.4 eEO5%), Kinsky(4.5)->Tzolakis(4.8 eEO1%)
+FREE HIT SQUAD GW20 (GW20 value 56.7 vs best plan 54.2, bank 1.8): Tavernier(6.3)->Ødegaard(6.9 eEO26%), Wirtz(8.1)->Rogers(8.2 eEO66%), Haaland(15.7)->João Pedro(7.9 eEO43%), Gomez(5.1)->B.Fernandes(11.8 eEO11%), Gabriel(8.2)->Vuskovic(5.7 eEO8%), Barry(5.6)->N.Jackson(7.0 eEO4%), Kinsky(4.5)->Tzolakis(4.8 eEO1%), Silva(5.3)->Murillo(5.5 eEO0%)
+CHIP PLANNER GW20-27: best schedule Free Hit GW20 2.5, Bench Boost GW23 14.5, Triple Captain GW24 6.2, Wildcard GW26 4.1 | total 27.3 | holding each: Free Hit hold value 1.2, cost of holding 1.3; Bench Boost hold value 13.7, cost of holding 0.8; Triple Captain hold value 5.6, cost of holding 0.5; Wildcard hold value 2.0, cost of holding 1.9
+ chip values by GW (current squad after best plan; Wildcard = 6GW gain from that GW): TC 20:5.3 21:5.8 22:5.3 23:5.3 24:6.2 25:4.9 26:6.4 27:5.8 | BB 20:13.4 21:14.3 22:13.6 23:14.5 24:13.5 25:13.8 26:12.8 27:13.7 | FH 20:2.5 21:0.9 22:1.1 23:0.5 24:1.6 25:0.5 26:1.5 27:0.8 | WC 20:0.5 21:0.1 22:1.1 23:1.9 24:3.0 25:1.1 26:4.1 27:3.9 | DGW/BGW none in horizon | planner 3s
+Best TC GW in horizon: GW26 6.4; best BB GW: GW23 14.5; DGW/BGW: GW20 dbl0/blank0 GW21 dbl0/blank0 GW22 dbl0/blank0 GW23 dbl0/blank0 GW24 dbl0/blank0 GW25 dbl0/blank0 GW26 dbl0/blank0 GW27 dbl0/blank0
+LEAGUE The Mane 💰 League™ (54818): rank 22/37, 1093 pts; leader Pending Moderation 1223 (gap 130)
+ threats not owned (current squad): Rogers EO59% proj4.3, Raya EO41% proj3.1, João Pedro EO30% proj4.3, Jacquet EO30% proj3.1, Ødegaard EO27% proj4.0
+ threats not owned (after best plan): Wirtz EO105% proj4.0, Rogers EO59% proj4.3, Raya EO41% proj3.1, João Pedro EO30% proj4.3, Jacquet EO30% proj3.1 | plan sells: Wirtz EO105%, Barry EO0% | plan buys: Szoboszlai EO22%, N.Jackson EO24%
+ differentials after best plan (league EO under 15%): Silva EO14%, Gomez EO11%, Kinsky EO8%, Tavernier EO11%, Van Hecke EO5% | rival captains: Haaland 21, Wirtz 11, Isak 2
+LEAGUE MANE LEAGUE🤑 🥊KNOCK OUT🥊 (392003): rank undefined/20, undefined pts; leader Pending Moderation 1223 (gap 1223)
+ threats not owned (current squad): Rogers EO60% proj4.3, Verbruggen EO40% proj3.9, Raya EO35% proj3.1, Jacquet EO35% proj3.1, Ødegaard EO30% proj4.0
+ threats not owned (after best plan): Wirtz EO125% proj4.0, Rogers EO60% proj4.3, Verbruggen EO40% proj3.9, Raya EO35% proj3.1, Jacquet EO35% proj3.1 | plan sells: Wirtz EO125%, Barry EO0% | plan buys: Szoboszlai EO25%, N.Jackson EO20%
+ differentials after best plan (league EO under 15%): Gomez EO10%, Kinsky EO5%, Tavernier EO5%, Van Hecke EO5% | rival captains: Haaland 11, Wirtz 7, Ødegaard 1
+ELITE threats not owned after best plan (overall-rank risk): Wirtz LIV eEO147% proj4.0, Rogers CHE eEO66% proj4.3, Jacquet LIV eEO61% proj3.1, Thiago BRE eEO54% proj3.6, Gibbs-White NFO eEO54% proj4.1, João Pedro CHE eEO43% proj4.3, Raya ARS eEO37% proj3.1, Verbruggen BHA eEO33% proj3.9
+SET PIECES (first available taker per FPL order) in squad or plan: Barnes pens, Groß pens+direct FKs+corners, Haaland pens, Calvert-Lewin pens, Barry pens, Tavernier direct FKs+corners, Szoboszlai pens+direct FKs+corners
+Penalty role inherited because the listed taker is unavailable: Nketiah CRY
+TEAM NEWS: none applied for GW20
+ODDS: 0 of 80 fixtures in the horizon priced from bookmaker odds (football-data.co.uk average odds; 10 Premier League fixtures listed there now), blended at weight 0.75 with the model's ratings. GW20: not yet priced
+Learnt params v11: points calibration GK -0.07+1.02x DEF -0.06+0.95x MID 0.16+0.88x FWD 0.06+0.97x, minutes mapping on, top-end correction off, ep_next blend 0.21. Lessons: model/lessons.md
+Elite sample: top 1000 overall requested, 1000 sampled. Model runtime 15s.
+CHIP PLAN (model/chip-plan.json, written only when a chip beats its best later week by 3+ points within the next 4 GWs, or its last GW is near): no chip clears the bar; all held | plan now empty for this half
+PRICES (pressure = net transfers since last observed change / owners; heuristic, FPL's algorithm is not public)
+ changes since previous run (2027-01-02T03:42Z): none
+ squad and plan: Gomez +22.6%, Barry -15.9%, Silva +12.5%, N.Jackson* -7.1%, Calvert-Lewin +5.9%, Barnes +4.8%, Trafford +3.3%, Muharemović +2.9%, Van Hecke -2.6%, Szoboszlai* +2.2%, Kinsky -1.0%, De Cuyper +1.0%, Groß +0.8%, Gabriel -0.6%, Haaland +0.4%, Tavernier -0.1%, Wirtz +0.0% (* = plan buy)
+ strongest rise pressure (owned 0.5%+): Van den Berg +92.8%, Fernandez-Pardo +90.8%, Williams-Barnett +81.4%, Anthony +66.9%, Kroupi.Jr +59.0%, Madueke +56.1%
+ strongest fall pressure (owned 0.5%+): Giles -92.9%, Janelt -89.7%, Okafor -80.0%, Solanke -71.4%, Shaw -67.7%, Mateta -59.4%
+ calibration from observed changes (pressure measured at the run before the change): rises n188, pressure at previous run: 25th pct 7.5%, median 14.2% | falls n511, pressure at previous run: 25th pct 10.2%, median 15.4%
+BACKTEST GW8,9,10,11,12,13,14,15,16,17,18 | players projected 0.5+: n3600, mean proj 2.37 vs actual 2.64, MAE 1.99, slope 0.74 (above 1 means projections too compressed, below 1 too spread)
+ calibration by projection band: 0.5-2: n1585 proj 1.19 actual 1.73 | 2-4: n1582 proj 2.90 actual 3.08 | 4-6: n410 proj 4.67 actual 4.37 | 6-+: n23 proj 6.46 actual 4.78
+ recommended XI incl. armband: proj 677.4 vs actual 587 over 11 GW; armband proj 73.0 vs actual 68
+ current XI incl. armband: proj 651.8 vs actual 603 over 11 GW; armband proj 73.0 vs actual 68
